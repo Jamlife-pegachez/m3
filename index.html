@@ -7,7 +7,7 @@
 <meta name="description" content="Showing kids, and adults, that they really can do maths, in 5-minute bites, so confidence grows in small wins.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Nunito:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Nunito:wght@400;500;600;700;800&family=Inconsolata:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ============================================================================
    M³  -  styles (the look).
@@ -15,7 +15,7 @@
    content lives in the big labelled block further down in the <script>.
    ============================================================================ */
 :root{
-  /* ===== M³ brand palette — 4 key colours + soft neutrals =====
+  /* ===== M³ brand palette - 4 key colours + soft neutrals =====
      1. blue  #3A7CB5  primary / headings / buttons (AA on white)
      2. teal  #5A9DAC  success / secondary
      3. coral #E8765A  warm accent (gentle "slip" notes)
@@ -65,7 +65,7 @@ body{background:var(--paper);color:var(--ink);
   border:1px solid var(--line);border-radius:16px;padding:12px 16px;font-weight:600;font-size:14.5px;
   line-height:1.5;box-shadow:var(--shadow);max-width:34rem}
 .streak b{color:var(--amber)}
-.pick-label{font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:.14em;
+.pick-label{font-family:'Inconsolata',monospace;font-size:12px;letter-spacing:.14em;
   text-transform:uppercase;color:var(--ink-soft);margin:0 0 14px}
 .topics{display:grid;gap:14px}
 .topic{display:flex;align-items:center;gap:16px;text-align:left;width:100%;background:var(--card);
@@ -81,10 +81,40 @@ body{background:var(--paper);color:var(--ink);
 .topic .t-sum{color:var(--ink-soft);font-size:14px;margin-top:2px}
 .topic .t-go{margin-left:auto;color:var(--ink-soft);font-size:22px}
 .unit-note{margin:26px 0 0;font-size:13px;color:var(--ink-soft);text-align:center;
-  font-family:'Spline Sans Mono',monospace;letter-spacing:.02em}
-.year-head{font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+  font-family:'Inconsolata',monospace;letter-spacing:.02em}
+.year-head{font-family:'Inconsolata',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;
   color:var(--ink-soft);margin:24px 0 12px;padding-top:14px;border-top:1px solid var(--line)}
 .year-head:first-of-type{border-top:none;padding-top:0;margin-top:6px}
+.sub-head{font-family:'Inconsolata',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);opacity:.72;margin:16px 0 9px 2px}
+.year-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 9px;margin:2px -2px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.year-tabs::-webkit-scrollbar{display:none}
+.ytab{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink-soft);border-radius:999px;padding:8px 15px;font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s,box-shadow .15s}
+.ytab:hover{background:#EEF4FB}
+.ytab.on{background:var(--plum);color:#fff;border-color:transparent;box-shadow:0 3px 10px rgba(58,124,181,.28)}
+.ytab .dot{display:inline-block;margin-left:6px;font-size:11px;opacity:.85}
+.select-box{position:relative;margin:4px 0 0}
+.select-box::after{content:"";position:absolute;right:20px;top:50%;width:11px;height:11px;margin-top:-7px;border-right:2.5px solid var(--plum);border-bottom:2.5px solid var(--plum);transform:rotate(45deg);pointer-events:none}
+.topic-select{width:100%;-webkit-appearance:none;appearance:none;font-family:'Nunito',sans-serif;font-weight:800;font-size:17px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px 44px 18px 20px;cursor:pointer;box-shadow:0 2px 10px rgba(74,101,131,.07);transition:border-color .15s,box-shadow .15s}
+.topic-select:focus{outline:none;border-color:var(--plum);box-shadow:0 3px 12px rgba(58,124,181,.18)}
+.topic-select option{font-weight:700;color:var(--ink)}
+.topic-select option:disabled{color:var(--ink-soft)}
+.pick-hint{font-size:13.5px;color:var(--ink-soft);margin:11px 2px 0;text-align:center}
+.ws-card{margin:18px 0 4px;border:1.5px solid var(--line);border-radius:16px;padding:15px 16px;background:var(--card);box-shadow:0 2px 10px rgba(74,101,131,.06)}
+.ws-card.ws-open{border-color:var(--plum);background:#F5FAFF}
+.ws-top{display:flex;gap:11px;align-items:flex-start}
+.ws-ic{font-size:22px;line-height:1.1;flex:none}
+.ws-t{font-family:'Nunito',sans-serif;font-weight:800;font-size:15.5px;color:var(--ink)}
+.ws-s{font-size:13px;color:var(--ink-soft);margin-top:2px;line-height:1.45}
+.ws-row{display:flex;gap:8px;margin-top:12px}
+.ws-input{flex:1;font-family:'Nunito',sans-serif;font-weight:700;font-size:15px;color:var(--ink);background:#fff;
+  border:1.5px solid var(--line);border-radius:12px;padding:11px 14px}
+.ws-input:focus{outline:none;border-color:var(--plum)}
+.ws-btn{flex:none;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;color:#fff;background:var(--plum);
+  border:none;border-radius:12px;padding:11px 20px;cursor:pointer}
+.ws-btn:hover{filter:brightness(1.05)}
+.ws-msg{font-size:12.5px;color:var(--coral,#E8765A);font-weight:700;margin-top:8px;min-height:2px}
+.ws-dl{display:inline-block;margin-top:12px;font-family:'Nunito',sans-serif;font-weight:800;font-size:14.5px;
+  color:#fff;background:var(--plum);border-radius:12px;padding:11px 18px;text-decoration:none}
 .topic.soon{opacity:1;cursor:default;box-shadow:none;background:#FAFCFE;border-style:dashed}
 .topic.soon .t-name{color:var(--ink-soft)}
 .topic.soon .emoji{filter:grayscale(.25);opacity:.85}
@@ -105,15 +135,16 @@ body{background:var(--paper);color:var(--ink);
 .res-kofi p{font-size:14.5px;color:var(--ink);font-weight:600;max-width:34ch;margin:0 auto 14px;line-height:1.5}
 /* interactive graph explorer */
 .explorer{margin:8px auto 2px;max-width:320px}
-.exp-eq{font-family:'Spline Sans Mono',monospace;font-size:16px;font-weight:600;color:var(--plum);margin:0 0 8px;min-height:22px}
+.exp-eq{font-family:'Inconsolata',monospace;font-size:16px;font-weight:600;color:var(--plum);margin:0 0 8px;min-height:22px}
 .exp-svg{display:block;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:14px;max-width:100%;height:auto}
 .exp-sliders{display:grid;gap:9px;margin:12px 2px 0}
 .exp-row{margin-bottom:9px}
 .exp-hint{font-size:13px;color:var(--ink-soft);margin:10px 2px 0;text-align:center}
 .q-plot{display:block;margin:2px auto;background:#fff;border:1px solid var(--line);border-radius:12px;max-width:100%;height:auto}
-.eqn{display:block;text-align:center;font-family:'Spline Sans Mono',monospace;font-size:19px;font-weight:600;color:var(--plum);background:#F2F6FC;border:1px solid #DBE6F5;border-radius:12px;padding:11px 16px;margin:14px auto;width:max-content;max-width:100%;white-space:nowrap;overflow-x:auto}
+.eqn{display:block;text-align:center;font-family:'Inconsolata',monospace;font-size:19px;font-weight:600;color:var(--plum);background:#F2F6FC;border:1px solid #DBE6F5;border-radius:12px;padding:11px 16px;margin:14px auto;width:max-content;max-width:100%;white-space:nowrap;overflow-x:auto}
 .eqn i,.mi i,.q-ask i,.lc-plain i,.exp-eq i,.match-opt i,.match-q i{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:700}
-.mi{font-family:'Spline Sans Mono',monospace;color:var(--plum);font-weight:600;white-space:normal}
+.mi{font-family:'Inconsolata',monospace;color:var(--plum);font-weight:600;white-space:nowrap}
+.nb{white-space:nowrap}
 .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;line-height:1.05}
 .frac .num{border-bottom:2px solid currentColor;padding:0 5px}
 .frac .den{padding:0 5px}
@@ -143,17 +174,17 @@ body{background:var(--paper);color:var(--ink);
 .dgm-pair figure{margin:0;max-width:150px}
 .dgm-pair figcaption{font-size:13px;font-weight:700;color:var(--ink-soft);text-align:center;margin-top:3px}
 .dgm-pair .dgm{margin:0 auto;max-width:150px}
-.sup-btn{flex:0 0 auto;font-family:'Spline Sans Mono',monospace;font-size:17px;font-weight:700;color:var(--plum);background:#F2F6FC;border:1px solid #DBE6F5;border-radius:14px;padding:0 15px;cursor:pointer}
+.sup-btn{flex:0 0 auto;font-family:'Inconsolata',monospace;font-size:17px;font-weight:700;color:var(--plum);background:#F2F6FC;border:1px solid #DBE6F5;border-radius:14px;padding:0 15px;cursor:pointer}
 .sup-btn:active{transform:translateY(1px)}
 .exp-lab{font-size:13px;font-weight:800;color:var(--plum);margin-bottom:3px}
 .exp-ctl{display:flex;align-items:center;gap:10px}
 .exp-ctl input[type=range]{flex:1;accent-color:var(--plum);height:22px}
-.exp-ctl .val{width:46px;text-align:right;font-family:'Spline Sans Mono',monospace;font-size:13px;color:var(--ink-soft)}
+.exp-ctl .val{width:46px;text-align:right;font-family:'Inconsolata',monospace;font-size:13px;color:var(--ink-soft)}
 .lc-ex-h{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--plum);text-align:center;margin:18px 0 2px}
 .ic{margin:12px auto 2px;max-width:340px;text-align:left}
 .match-q{font-size:15px;font-weight:700;color:var(--ink);text-align:center;margin:0 0 6px}
 .match-opts{display:grid;gap:8px;margin-top:8px}
-.match-opt{font-family:'Spline Sans Mono',monospace;font-size:15px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;color:var(--ink);text-align:left}
+.match-opt{font-family:'Inconsolata',monospace;font-size:15px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;color:var(--ink);text-align:left}
 .match-opt:hover:not(:disabled){border-color:var(--plum)}
 .match-opt.correct{border-color:#5A9DAC;background:#E8F1F4;color:#3F7684}
 .match-opt.wrong{border-color:#E0876F;background:#FBEDE8;color:#B55038}
@@ -171,9 +202,9 @@ body{background:var(--paper);color:var(--ink);
 @keyframes hfburst{0%{transform:translate(-50%,-50%) scale(0);opacity:0}30%{transform:translate(-50%,-50%) scale(1.3);opacity:1}100%{transform:translate(-50%,-50%) scale(2);opacity:0}}
 .hf-label{margin-top:8px;font-weight:700;font-size:14.5px;color:var(--plum)}
 .coeffmap{display:flex;justify-content:center;align-items:flex-start;gap:8px;flex-wrap:wrap;margin:14px auto}
-.cm-pre,.cm-op{font-family:'Spline Sans Mono',monospace;font-size:20px;font-weight:600;color:var(--ink);padding-top:2px}
+.cm-pre,.cm-op{font-family:'Inconsolata',monospace;font-size:20px;font-weight:600;color:var(--ink);padding-top:2px}
 .cm-col{display:flex;flex-direction:column;align-items:center;gap:6px}
-.cm-t{font-family:'Spline Sans Mono',monospace;font-size:20px;font-weight:700;color:var(--plum)}
+.cm-t{font-family:'Inconsolata',monospace;font-size:20px;font-weight:700;color:var(--plum)}
 .cm-t i{font-family:Georgia,serif;font-style:italic}
 .cm-badge{width:24px;height:24px;border-radius:50%;background:var(--plum);color:#fff;font-size:14px;display:grid;place-items:center;font-family:Georgia,serif;font-style:italic;font-weight:700}
 .cm-cap{font-family:'Nunito',sans-serif;font-size:11.5px;color:var(--ink-soft);text-align:center;max-width:10ch;line-height:1.25}
@@ -193,7 +224,7 @@ body{background:var(--paper);color:var(--ink);
 .work-actions{margin-left:auto;display:flex;gap:8px}
 #calcView{max-width:380px;margin:0 auto}
 /* scientific calculator */
-.calc-disp{width:100%;font-family:'Spline Sans Mono',monospace;font-size:20px;text-align:right;padding:9px 12px;
+.calc-disp{width:100%;font-family:'Inconsolata',monospace;font-size:20px;text-align:right;padding:9px 12px;
   border:1px solid var(--line);border-radius:12px;background:#F7FAFD;min-height:42px;margin-bottom:8px;overflow-x:auto;white-space:nowrap;color:var(--ink)}
 .calc-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .calc-key{padding:9px 0;border:1px solid var(--line);border-radius:11px;background:var(--card);
@@ -219,7 +250,7 @@ body{background:var(--paper);color:var(--ink);
 .dot.now{background:var(--ink)}
 
 /* learn screen */
-.learn-tag{font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:.12em;
+.learn-tag{font-family:'Inconsolata',monospace;font-size:12px;letter-spacing:.12em;
   text-transform:uppercase;color:var(--ink-soft);margin:0 0 6px}
 .learn-h{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(26px,6vw,34px);
   letter-spacing:-.01em;margin:0 0 4px}
@@ -237,11 +268,11 @@ body{background:var(--paper);color:var(--ink);
 .lc-term{font-family:'Fraunces',serif;font-weight:600;font-size:29px;margin:12px 0 6px;letter-spacing:-.01em}
 .lc-plain{color:var(--ink);font-size:17px;line-height:1.5;max-width:34ch;margin:0 auto 16px}
 .lc-plain b{font-weight:800;color:var(--plum)}
-.lc-formula{display:inline-block;font-family:'Spline Sans Mono',monospace;font-size:14px;font-weight:600;
+.lc-formula{display:inline-block;font-family:'Inconsolata',monospace;font-size:14px;font-weight:600;
   background:var(--plum);color:#fff;padding:8px 15px;border-radius:999px;margin:0 0 16px}
 .lc-ex{background:#F2F6FC;border:1px dashed #D4E0F2;border-radius:14px;padding:12px 15px;font-size:15px;
   color:var(--ink-soft);text-align:left;display:flex;gap:9px;align-items:flex-start;max-width:36ch;margin:0 auto;line-height:1.5}
-.lc-ex .mono{font-family:'Spline Sans Mono',monospace;color:var(--plum);font-weight:600}
+.lc-ex .mono{font-family:'Inconsolata',monospace;color:var(--plum);font-weight:600}
 .learn-dots{display:flex;gap:7px;justify-content:center;margin:20px 0 20px}
 .learn-dots .ld{width:8px;height:8px;border-radius:50%;background:#D4E0F2;transition:all .3s}
 .learn-dots .ld.now{background:var(--plum);width:22px;border-radius:999px}
@@ -270,7 +301,7 @@ body{background:var(--paper);color:var(--ink);
 .lq-why{margin-top:14px;text-align:left}
 .lc-rich{margin:2px auto 4px}
 .tax-tbl{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 10px;text-align:left}
-.tax-tbl th{font-family:'Spline Sans Mono',monospace;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);padding:6px 8px;border-bottom:2px solid var(--line);font-weight:600}
+.tax-tbl th{font-family:'Inconsolata',monospace;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);padding:6px 8px;border-bottom:2px solid var(--line);font-weight:600}
 .tax-tbl td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink);line-height:1.4}
 .tax-tbl td:first-child{font-weight:700;white-space:nowrap}
 .tax-tbl tr:last-child td{border-bottom:none}
@@ -287,22 +318,22 @@ body{background:var(--paper);color:var(--ink);
 .jar{flex:1;text-align:center}
 .jar svg{display:block;margin:0 auto}
 .jar-size{font-weight:800;font-size:14px;margin-top:3px}
-.jar-price{font-family:'Spline Sans Mono',monospace;font-size:12.5px;color:var(--ink-soft)}
+.jar-price{font-family:'Inconsolata',monospace;font-size:12.5px;color:var(--ink-soft)}
 
 /* practice */
-.q-topic{font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:.12em;
+.q-topic{font-family:'Inconsolata',monospace;font-size:12px;letter-spacing:.12em;
   text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px}
 .q-ask{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(22px,5vw,28px);
   line-height:1.3;letter-spacing:-.01em;margin:0 0 6px}
 .q-ask sup{font-size:.62em}
-.q-ask .mono{font-family:'Spline Sans Mono',monospace;font-weight:500;font-size:.92em;
+.q-ask .mono{font-family:'Inconsolata',monospace;font-weight:500;font-size:.92em;
   background:#F6F0EA;padding:.05em .28em;border-radius:7px}
 .q-extra{margin:14px 0 2px;background:#EDF2FA;border:1px solid #D6E2F2;border-radius:12px;
   padding:12px 15px;font-size:15px;line-height:1.55}
-.q-extra .mono{font-family:'Spline Sans Mono',monospace}
+.q-extra .mono{font-family:'Inconsolata',monospace}
 
 .answer-row{display:flex;gap:10px;margin:22px 0 8px;flex-wrap:wrap}
-.answer-row input{flex:1;min-width:0;font-family:'Spline Sans Mono',monospace;font-size:19px;
+.answer-row input{flex:1;min-width:0;font-family:'Inconsolata',monospace;font-size:19px;
   padding:15px 18px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);outline:none}
 .answer-row input:focus{border-color:var(--teal)}
 .answer-row input::placeholder{color:#c3b9b0;font-family:'Nunito',sans-serif;font-size:16px}
@@ -328,16 +359,16 @@ body{background:var(--paper);color:var(--ink);
 .fb-head{font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;
   display:flex;align-items:center;gap:7px}
 .fb-body{font-size:16px;line-height:1.5}
-.fb-body .mono{font-family:'Spline Sans Mono',monospace;background:#fff;padding:.05em .3em;border-radius:6px;font-size:.92em}
+.fb-body .mono{font-family:'Inconsolata',monospace;background:#fff;padding:.05em .3em;border-radius:6px;font-size:.92em}
 
 .steps{margin:16px 0 0;background:var(--card);border:1px solid var(--line);border-radius:14px;
   padding:6px 18px;display:none}
 .steps.is-on{display:block}
-.steps h4{font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+.steps h4{font-family:'Inconsolata',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
   color:var(--ink-soft);margin:14px 0 4px}
 .steps ol{margin:0 0 12px;padding-left:22px}
 .steps li{margin:7px 0;line-height:1.5}
-.steps li .mono{font-family:'Spline Sans Mono',monospace;background:#F6F0EA;padding:.05em .28em;border-radius:6px;font-size:.92em}
+.steps li .mono{font-family:'Inconsolata',monospace;background:#F6F0EA;padding:.05em .28em;border-radius:6px;font-size:.92em}
 .tip{margin:10px 0 14px;background:#FFF8E9;border:1px solid #F3E2BD;border-radius:11px;padding:11px 14px;
   font-size:15px;display:flex;gap:9px;align-items:flex-start}
 .tip b{color:#B07E12}
@@ -389,13 +420,14 @@ body{background:var(--paper);color:var(--ink);
     <p class="sub">Showing kids, and adults, that they really can do maths, in <em>5-minute bites</em>, so confidence grows in small wins.</p>
     <div class="streak">🌱 <span id="motive"></span></div>
     <p class="pick-label">Pick a topic</p>
+    <div id="yearTabs" class="year-tabs"></div>
     <div id="topicList"></div>
 
     <!-- KO-FI: your support link. To change it later, edit the href below. -->
     <footer class="foot">
-      <p class="made">M³, made by <b>Cheryl Mah</b></p>
-      <p class="kofi-line">Shout me a virtual coffee and tell me what topic you'd love to see next.</p>
-      <a class="kofi" href="https://ko-fi.com/pegachez" target="_blank" rel="noopener">☕ Buy me a coffee</a>
+      <p class="made">M³, made by <b>Cheryl & Brad</b></p>
+      <p class="kofi-line">I hope M³ helps. If it's made things easier and you'd like to say thanks, a coffee is lovely but never expected.</p>
+      <a class="kofi" href="https://ko-fi.com/pegachez" target="_blank" rel="noopener">☕ Say thanks</a>
       <p class="share">Free to use and share, with credit.</p>
     </footer>
   </section>
@@ -407,6 +439,7 @@ body{background:var(--paper);color:var(--ink);
     <h2 class="learn-h" id="topicName" style="margin:0 0 18px"></h2>
     <div class="topics" id="partList"></div>
     <div id="topicNote"></div>
+    <div id="worksheetBox"></div>
   </section>
 
   <!-- ================= LEARN ================= -->
@@ -472,8 +505,8 @@ body{background:var(--paper);color:var(--ink);
       <button class="btn btn-next" onclick="goParts()">Pick another part</button>
     </div>
     <div class="res-kofi">
-      <p>Shout me a virtual coffee and tell me what topic you'd love to see next.</p>
-      <a class="kofi" href="https://ko-fi.com/pegachez" target="_blank" rel="noopener">☕ Buy me a coffee</a>
+      <p>Hope that helped. M³ is free and always will be. If you'd like to say thanks, a coffee is lovely, but never expected.</p>
+      <a class="kofi" href="https://ko-fi.com/pegachez" target="_blank" rel="noopener">☕ Say thanks</a>
     </div>
   </section>
 
@@ -540,7 +573,7 @@ body{background:var(--paper);color:var(--ink);
    ----------------------------------------------------------------------------
 */
 
-const TAXTABLE = "<table class='tax-tbl'><tr><th>Taxable income</th><th>Tax on this income</th></tr><tr><td>0 – $18,200</td><td>Nil</td></tr><tr><td>$18,201 – $45,000</td><td>15c per $1 over $18,200</td></tr><tr><td>$45,000 – $135,000</td><td>$4,288 + 30c per $1 over $45,000</td></tr><tr><td>$135,000 – $190,000</td><td>$31,288 + 37c per $1 over $135,000</td></tr><tr><td>over $190,000</td><td>$51,638 + 45c per $1 over $190,000</td></tr></table>";
+const TAXTABLE = "<table class='tax-tbl'><tr><th>Taxable income</th><th>Tax on this income</th></tr><tr><td>0 - $18,200</td><td>Nil</td></tr><tr><td>$18,201 - $45,000</td><td>15c per $1 over $18,200</td></tr><tr><td>$45,000 - $135,000</td><td>$4,288 + 30c per $1 over $45,000</td></tr><tr><td>$135,000 - $190,000</td><td>$31,288 + 37c per $1 over $135,000</td></tr><tr><td>over $190,000</td><td>$51,638 + 45c per $1 over $190,000</td></tr></table>";
 
 const LESSONS = [
 
@@ -673,7 +706,7 @@ const LESSONS = [
        example:"Someone on $50 000 pays the 30c rate only on the $5000 above $45 000, not on all $50 000.",
        check:{q:"You move into a higher tax bracket. What gets taxed at the higher rate?", options:["Only the income inside that higher band","All of your income","None of your income"], answer:0, why:"Only the part of your income inside the higher band is taxed at that rate, not the whole lot."}},
       {m:["steps","mint"], term:"The tax brackets", plain:"Australia uses a <b>sliding scale</b>. The first $18,200 is tax-free, and each rate only applies to the income <b>inside</b> that band, not your whole income.",
-       rich:"<table class='tax-tbl'><tr><th>Taxable income</th><th>Tax on this income</th></tr><tr><td>0 – $18,200</td><td>Nil (tax-free)</td></tr><tr><td>$18,201 – $45,000</td><td>15c per $1 over $18,200</td></tr><tr><td>$45,000 – $135,000</td><td>$4,288 + 30c per $1 over $45,000</td></tr><tr><td>$135,000 – $190,000</td><td>$31,288 + 37c per $1 over $135,000</td></tr><tr><td>over $190,000</td><td>$51,638 + 45c per $1 over $190,000</td></tr></table><p class='tax-note'>The fixed dollar amount (like $4,288) is all the tax from the lower bands already added up. You just add the rate for the part inside your own band.</p>",
+       rich:"<table class='tax-tbl'><tr><th>Taxable income</th><th>Tax on this income</th></tr><tr><td>0 - $18,200</td><td>Nil (tax-free)</td></tr><tr><td>$18,201 - $45,000</td><td>15c per $1 over $18,200</td></tr><tr><td>$45,000 - $135,000</td><td>$4,288 + 30c per $1 over $45,000</td></tr><tr><td>$135,000 - $190,000</td><td>$31,288 + 37c per $1 over $135,000</td></tr><tr><td>over $190,000</td><td>$51,638 + 45c per $1 over $190,000</td></tr></table><p class='tax-note'>The fixed dollar amount (like $4,288) is all the tax from the lower bands already added up. You just add the rate for the part inside your own band.</p>",
        check:{q:"On a taxable income of $50,000, the 30c rate applies to…", options:["Only the $5,000 over $45,000","The whole $50,000","Nothing, it's all tax-free"], answer:0, why:"You only pay 30c on the part inside that band, the $5,000 above $45,000. The rest is taxed at the lower bands below."}}
     ],
     questions:[
@@ -701,13 +734,13 @@ const LESSONS = [
         working:["Taxable income = gross − deductions = 61 500 − 1500 = $60 000."] },
 
       { ask:"Use the tax table to find the <b>tax Ella pays</b> on a taxable income of $60 000.",
-        extra:"<b>Tax table</b><table class='tax-tbl'><tr><th>Taxable income</th><th>Tax on this income</th></tr><tr><td>0 – $18,200</td><td>Nil</td></tr><tr><td>$18,201 – $45,000</td><td>15c per $1 over $18,200</td></tr><tr><td>$45,000 – $135,000</td><td>$4,288 + 30c per $1 over $45,000</td></tr><tr><td>$135,000 – $190,000</td><td>$31,288 + 37c per $1 over $135,000</td></tr><tr><td>over $190,000</td><td>$51,638 + 45c per $1 over $190,000</td></tr></table>",
+        extra:"<b>Tax table</b><table class='tax-tbl'><tr><th>Taxable income</th><th>Tax on this income</th></tr><tr><td>0 - $18,200</td><td>Nil</td></tr><tr><td>$18,201 - $45,000</td><td>15c per $1 over $18,200</td></tr><tr><td>$45,000 - $135,000</td><td>$4,288 + 30c per $1 over $45,000</td></tr><tr><td>$135,000 - $190,000</td><td>$31,288 + 37c per $1 over $135,000</td></tr><tr><td>over $190,000</td><td>$51,638 + 45c per $1 over $190,000</td></tr></table>",
         answer:"8788", correctNote:"$60 000 sits in the third band: a fixed amount plus a rate on the part over $45 000.",
         slips:[
           {ifTheyType:"18000", say:"Looks like 30c was charged on the whole $60 000. The 30c only applies to the part OVER $45 000: 60 000 − 45 000 = 15 000, then 0.30 × 15 000 = $4500, plus the fixed $4288 = $8788."},
           {ifTheyType:"4500", say:"That's the 30c part (0.30 × 15 000). Don't forget to add the fixed $4288 from the table: 4288 + 4500 = $8788."}
         ],
-        working:["$60 000 is in the $45 000 – $135 000 band.","Amount over 45 000 = 60 000 − 45 000 = $15 000.","30c part = 0.30 × 15 000 = $4500.","Tax = 4288 + 4500 = $8788."],
+        working:["$60 000 is in the $45 000 - $135 000 band.","Amount over 45 000 = 60 000 − 45 000 = $15 000.","30c part = 0.30 × 15 000 = $4500.","Tax = 4288 + 4500 = $8788."],
         examTip:"Find your band first, then add the rate only on the part above that band's starting point, never on the whole income." },
 
       { ask:"Lily paid $8788 tax on a taxable income of $60 000. What <b>percentage</b> of her taxable income was tax? (nearest 0.1%)",
@@ -838,7 +871,7 @@ const LESSONS = [
           {ifTheyType:"51800", say:"Looks like 37c on the whole $140 000. It's only on the part over $135 000: 140 000 − 135 000 = 5000, then 0.37 × 5000 = 1850, plus the fixed $31 288 = $33 138."},
           {ifTheyType:"1850", say:"That's the 37c part (0.37 × 5000). Add the fixed $31 288 from the table: 31 288 + 1850 = $33 138."}
         ],
-        working:["$140 000 is in the $135 000 – $190 000 band.","Over 135 000 = 140 000 − 135 000 = $5000.","37c part = 0.37 × 5000 = $1850.","Tax = 31 288 + 1850 = $33 138."] },
+        working:["$140 000 is in the $135 000 - $190 000 band.","Over 135 000 = 140 000 − 135 000 = $5000.","37c part = 0.37 × 5000 = $1850.","Tax = 31 288 + 1850 = $33 138."] },
 
       { ask:"Which juice is the <b>best value</b>?",
         options:[
@@ -879,7 +912,7 @@ const LESSONS = [
           {ifTheyType:"8548", say:"Looks like the tax was worked out on the gross ($59 200). Take deductions off first: taxable = 59 200 − 1200 = $58 000, then 4288 + 0.30 × (58 000 − 45 000) = 4288 + 3900 = $8188."},
           {ifTheyType:"17400", say:"That's 30c on the whole $58 000. The 30c only applies over $45 000: 0.30 × 13 000 = 3900, plus the fixed $4288 = $8188."}
         ],
-        working:["Gross income = 58 000 + 1200 = $59 200.","Taxable = 59 200 − 1200 = $58 000.","$58 000 is in the $45 000 – $135 000 band.","30c part = 0.30 × (58 000 − 45 000) = 0.30 × 13 000 = $3900.","Tax = 4288 + 3900 = $8188."],
+        working:["Gross income = 58 000 + 1200 = $59 200.","Taxable = 59 200 − 1200 = $58 000.","$58 000 is in the $45 000 - $135 000 band.","30c part = 0.30 × (58 000 − 45 000) = 0.30 × 13 000 = $3900.","Tax = 4288 + 3900 = $8188."],
         examTip:"Always work out taxable income (gross − deductions) BEFORE using the tax table." }
     ]
   }
@@ -1579,7 +1612,7 @@ const COMPLEX = [
       {m:["note","lilac"], term:"The form z = x + iy",
        def:"Every complex number can be written as a real part plus an imaginary part.",
        plain:"We write $z = x + iy$, where $x$ and $y$ are ordinary real numbers.",
-       plain2:"$x$ is the real part, written $Re(z)$.<br>$y$ is the imaginary part, written $Im(z)$ — the number multiplying i, not the whole $iy$.",
+       plain2:"$x$ is the real part, written $Re(z)$.<br>$y$ is the imaginary part, written $Im(z)$ - the number multiplying i, not the whole $iy$.",
        example:"For $z = 3 + 4i$: the real part is $Re(z) = 3$ and the imaginary part is $Im(z) = 4$.",
        checksHead:"Your turn",
        checks:[{q:"For $z = 7 − 5i$, the imaginary part $Im(z)$ is…", options:["−5","5","−5i"], answer:0, why:"Im(z) is the real number multiplying i, including its sign: −5."}]}
@@ -2008,25 +2041,342 @@ const BEARINGS = [
 ];
 
 
+/* ========================================================================
+   COORDINATE GEOMETRY  ·  Year 9 & 10
+   Linear functions and lines: gradient, equations, distance & midpoint,
+   parallel & perpendicular, intersections.
+   ======================================================================== */
+const COORDGEO = [
+
+  /* ===== 1. GRADIENT (SLOPE) ===== */
+  { id:"gradient", name:"Gradient (slope)", icon:["slope","blue"], summary:"How steep a line is", sessionSize:5,
+    learn:[
+      {m:["slope","blue"], term:"What gradient means",
+       def:"The gradient (slope) measures how steep a line is.",
+       plain:"It is the <b>rise</b> (how far up) over the <b>run</b> (how far across): $m = [rise/run]$. Slide the gradient and watch the line tilt.",
+       graph:"line",
+       checksHead:"Quick check",
+       checks:[{q:"A bigger gradient makes the line…", options:["Steeper","Flatter","Longer"], answer:0, why:"The larger m is, the steeper the line climbs."}]},
+      {m:["slope","peach"], term:"Up, down, flat or vertical",
+       def:"The sign of the gradient tells you which way the line goes.",
+       plain:"Uphill left to right is <b>positive</b>; downhill is <b>negative</b>. A flat line has gradient <b>0</b>, and a vertical line has an <b>undefined</b> gradient (you can't divide by a run of 0).",
+       pair:[{d:"gradPos",cap:"positive · uphill"},{d:"gradNeg",cap:"negative · downhill"}],
+       checksHead:"Your turn",
+       checks:[{q:"A line going downhill from left to right has a gradient that is…", options:["Negative","Positive","Zero"], answer:0, why:"Downhill means the rise is negative, so m is negative."}]},
+      {m:["line2pt","mint"], term:"The two-point formula",
+       def:"Given two points, the gradient is the change in y over the change in x.",
+       plain:"$m = [y₂ − y₁/x₂ − x₁]$. Pick either point as the first one, just keep the order the same on top and bottom.",
+       diagram:"gradRiseRun",
+       example:"Through (1, 1) and (4, 3): $m = [3 − 1/4 − 1] = [2/3]$.",
+       checksHead:"Your turn",
+       checks:[{q:"Through (0, 0) and (2, 6), the gradient is…", options:["3","2","6"], answer:0, why:"m = (6 − 0) ÷ (2 − 0) = 6 ÷ 2 = 3."}]}
+    ],
+    questions:[
+      { tag:"Gradient",
+        ask:"Find the gradient of the line through (1, 2) and (3, 8).",
+        answer:"3", correctNote:"Change in y over change in x.",
+        slips:[{ifTheyType:"0.33", say:"Put the change in y on top: (8 − 2) ÷ (3 − 1) = 6 ÷ 2 = 3."},{ifTheyType:"4", say:"Divide, don't subtract the gaps: 6 ÷ 2 = 3."}],
+        working:["m = (8 − 2) ÷ (3 − 1).","= 6 ÷ 2 = 3."] },
+      { tag:"Gradient",
+        ask:"Find the gradient of the line through (−1, 3) and (−5, −12).",
+        answer:"3.75", alsoAccept:["15/4"], correctNote:"Keep the order the same on top and bottom.",
+        slips:[{ifTheyType:"-3.75", say:"Both differences are negative, so they divide to a positive: (−12 − 3) ÷ (−5 − −1) = −15 ÷ −4 = 3.75."}],
+        working:["m = (−12 − 3) ÷ (−5 − (−1)).","= −15 ÷ −4.","= 3.75 (or 15/4)."] },
+      { tag:"Gradient",
+        ask:"A line goes downhill from left to right. Its gradient is…",
+        options:[{label:"Negative",key:"neg"},{label:"Positive",key:"pos"},{label:"Zero",key:"zero"}],
+        answer:"neg", correctNote:"Downhill means a negative rise.",
+        slips:[{ifTheyType:"pos", say:"Positive gradients go uphill. Downhill is negative."}],
+        working:["Left to right and dropping means the rise is negative.","So the gradient is negative."] },
+      { tag:"Gradient",
+        ask:"What is the gradient of a flat (horizontal) line?",
+        answer:"0", correctNote:"No rise, so the gradient is 0.",
+        slips:[{ifTheyType:"1", say:"A flat line has zero rise, so m = 0 ÷ run = 0."}],
+        working:["A horizontal line has rise = 0.","m = 0 ÷ run = 0."] },
+      { tag:"Gradient",
+        ask:"Which line is steeper: one with gradient 2, or one with gradient 5?",
+        options:[{label:"Gradient 5",key:"5"},{label:"Gradient 2",key:"2"},{label:"Same steepness",key:"same"}],
+        answer:"5", correctNote:"The bigger the gradient, the steeper.",
+        slips:[{ifTheyType:"2", say:"Steeper means a larger gradient: 5 is steeper than 2."}],
+        working:["Steepness grows with the size of the gradient.","5 > 2, so gradient 5 is steeper."] }
+    ]
+  },
+
+  /* ===== 2. ANGLE OF INCLINATION ===== */
+  { id:"angleincl", name:"Angle of inclination", icon:["incline","teal"], summary:"The angle a line makes with the x-axis", sessionSize:5,
+    learn:[
+      {m:["incline","teal"], term:"Angle of inclination",
+       def:"The angle of inclination is the angle a line makes with the positive x-axis, measured anticlockwise.",
+       plain:"It links straight to the gradient: $m = tan θ$. A steeper line means a bigger angle. Uphill lines have an angle between 0° and 90°; a downhill line has an obtuse angle (between 90° and 180°) and a negative gradient.",
+       example:"A line at 45° to the x-axis has gradient $m = tan 45° = 1$.",
+       checksHead:"Your turn",
+       checks:[{q:"A line makes a 45° angle with the x-axis. Its gradient is…", options:["1","0","45"], answer:0, why:"m = tan 45° = 1."}]},
+      {m:["slope","blue"], term:"Finding the angle",
+       def:"If you know the gradient, work backwards with inverse tan.",
+       plain:"$θ = tan⁻¹(m)$. If the gradient is negative the line is downhill, so add 180° to land in the 90°–180° range.",
+       example:"Gradient 1 gives $θ = tan⁻¹(1) = 45°$. Gradient −1 gives 135°.",
+       checksHead:"Your turn",
+       checks:[{q:"A line has gradient 1. Its angle of inclination is…", options:["45°","1°","90°"], answer:0, why:"θ = tan⁻¹(1) = 45°."}]}
+    ],
+    questions:[
+      { tag:"Angle of inclination",
+        ask:"A line has an angle of inclination of 45°. Find its gradient.",
+        answer:"1", correctNote:"m = tan 45° = 1.",
+        slips:[{ifTheyType:"45", say:"The angle isn't the gradient. Use m = tan 45° = 1."}],
+        working:["m = tan θ.","m = tan 45° = 1."] },
+      { tag:"Angle of inclination",
+        ask:"Find the gradient of a line at 60° to the x-axis, to two decimal places.",
+        answer:"1.73", alsoAccept:["1.732","1.7","√3"], correctNote:"m = tan 60° = √3 ≈ 1.73.",
+        slips:[{ifTheyType:"60", say:"Use m = tan 60°, which is √3 ≈ 1.73."}],
+        working:["m = tan θ = tan 60°.","= √3 ≈ 1.73."] },
+      { tag:"Angle of inclination",
+        ask:"A line slopes downhill from left to right. Its angle of inclination is…",
+        options:[{label:"Between 90° and 180°",key:"ob"},{label:"Between 0° and 90°",key:"ac"},{label:"Exactly 90°",key:"rt"}],
+        answer:"ob", correctNote:"Downhill means an obtuse angle and a negative gradient.",
+        slips:[{ifTheyType:"ac", say:"That's an uphill line. A downhill line has an obtuse angle, between 90° and 180°."}],
+        working:["A downhill line has a negative gradient.","Its angle with the positive x-axis is obtuse: between 90° and 180°."] },
+      { tag:"Angle of inclination",
+        ask:"A line has gradient 1. Find its angle of inclination, in degrees.",
+        answer:"45", alsoAccept:["45°"], correctNote:"θ = tan⁻¹(1) = 45°.",
+        slips:[{ifTheyType:"1", say:"1 is the gradient. The angle is θ = tan⁻¹(1) = 45°."}],
+        working:["θ = tan⁻¹(m) = tan⁻¹(1).","= 45°."] },
+      { tag:"Angle of inclination",
+        ask:"Find the angle of inclination of a line with gradient 2, to the nearest degree.",
+        answer:"63", alsoAccept:["63°","63.4","63.43"], correctNote:"θ = tan⁻¹(2) ≈ 63°.",
+        slips:[{ifTheyType:"2", say:"Use θ = tan⁻¹(2) ≈ 63°, not the gradient itself."}],
+        working:["θ = tan⁻¹(m) = tan⁻¹(2).","≈ 63.43°, which rounds to 63°."] }
+    ]
+  },
+
+  /* ===== 3. EQUATION OF A LINE ===== */
+  { id:"lineeqn", name:"Equation of a line", icon:["linefn","lilac"], summary:"y = mx + b and friends", sessionSize:5,
+    learn:[
+      {m:["linefn","lilac"], term:'<span class="nb"><i>y</i> = <i>mx</i> + <i>b</i></span>',
+       def:"Every straight line can be written as $y = mx + b$.",
+       plain:"$m$ is the gradient and $b$ is the y-intercept (where it crosses the y-axis). Slide them and read the equation.",
+       graph:"line",
+       checksHead:"Quick check",
+       checks:[{q:"In $y = 4x − 1$, the y-intercept is…", options:["−1","4","1"], answer:0, why:"b is the number on its own: −1."}]},
+      {m:["linefn","blue"], term:"General form",
+       def:"A line is often written as $ax + by + c = 0$.",
+       plain:"To find the gradient and intercept, rearrange it into $y = mx + b$ by making y the subject.",
+       example:"$2x + y − 6 = 0$ becomes $y = −2x + 6$, so the gradient is −2 and the y-intercept is 6.",
+       checksHead:"Your turn",
+       checks:[{q:"Rearrange $x + y − 5 = 0$. It becomes…", options:["y = −x + 5","y = x + 5","y = x − 5"], answer:0, why:"Move x and −5 across: y = −x + 5."}]},
+      {m:["linefn","mint"], term:"Point-gradient form",
+       def:"Use this when you know the gradient and one point on the line.",
+       plain:"$y − y₁ = m(x − x₁)$, where $(x₁, y₁)$ is the point. Then tidy it into y = mx + b.",
+       example:"Gradient 3 through (−5, 7): $y − 7 = 3(x + 5)$, which tidies to $y = 3x + 22$.",
+       checksHead:"Your turn",
+       checks:[{q:"A line has gradient 2 through (0, 4). Its equation is…", options:["y = 2x + 4","y = 4x + 2","y = 2x − 4"], answer:0, why:"m = 2 and it cuts the y-axis at 4, so y = 2x + 4."}]}
+    ],
+    questions:[
+      { tag:"Equation of a line",
+        ask:"What is the gradient of $y = −2x + 5$?",
+        answer:"-2", correctNote:"m is the number in front of x.",
+        slips:[{ifTheyType:"5", say:"5 is the y-intercept. The gradient is the number multiplying x: −2."},{ifTheyType:"2", say:"Keep the sign: the gradient is −2."}],
+        working:["In y = mx + b, m is the gradient.","Here m = −2."] },
+      { tag:"Equation of a line",
+        ask:"Rearrange $2x + y − 6 = 0$ into the form y = mx + b.",
+        options:[{label:"y = −2x + 6",key:"a"},{label:"y = 2x + 6",key:"b"},{label:"y = 2x − 6",key:"c"}],
+        answer:"a", correctNote:"Make y the subject.",
+        slips:[{ifTheyType:"b", say:"Moving 2x across flips its sign: y = −2x + 6."}],
+        working:["2x + y − 6 = 0.","y = −2x + 6."] },
+      { tag:"Equation of a line",
+        ask:"A line has gradient 3 and crosses the y-axis at 2. What is its equation?",
+        options:[{label:"y = 3x + 2",key:"a"},{label:"y = 2x + 3",key:"b"},{label:"y = 3x − 2",key:"c"}],
+        answer:"a", correctNote:"y = mx + b with m = 3, b = 2.",
+        slips:[{ifTheyType:"b", say:"The gradient goes in front of x: y = 3x + 2."}],
+        working:["m = 3 and b = 2.","y = 3x + 2."] },
+      { tag:"Equation of a line",
+        ask:"A line has gradient 3 and passes through (−5, 7). What is its y-intercept (b)?",
+        answer:"22", correctNote:"Put the point into y = 3x + b and solve.",
+        slips:[{ifTheyType:"7", say:"7 is the y-value at x = −5, not the intercept. 7 = 3(−5) + b gives b = 22."},{ifTheyType:"-8", say:"3 × (−5) = −15, so 7 = −15 + b and b = 22."}],
+        working:["y = 3x + b, and (−5, 7) is on the line.","7 = 3(−5) + b = −15 + b.","b = 22."] },
+      { tag:"Equation of a line",
+        ask:"Does the point (2, 5) lie on the line $y = 2x + 1$?",
+        options:[{label:"Yes",key:"yes"},{label:"No",key:"no"}],
+        answer:"yes", correctNote:"Check by substituting x = 2.",
+        slips:[{ifTheyType:"no", say:"Put x = 2 in: y = 2(2) + 1 = 5, which matches, so yes."}],
+        working:["Substitute x = 2: y = 2(2) + 1 = 5.","That matches the point, so yes."] }
+    ]
+  },
+
+  /* ===== 3. DISTANCE & MIDPOINT ===== */
+  { id:"distmid", name:"Distance & midpoint", icon:["linemid","mint"], summary:"How far apart, and the middle", sessionSize:5,
+    learn:[
+      {m:["line2pt","blue"], term:"Distance between two points",
+       def:"The distance is just Pythagoras on the coordinate plane.",
+       plain:"For points $(x₁, y₁)$ and $(x₂, y₂)$, the across-gap is $(x₂ − x₁)$ and the up-gap is $(y₂ − y₁)$. The distance is the hypotenuse: $d = √((x₂ − x₁)^2 + (y₂ − y₁)^2)$.",
+       diagram:"distPts",
+       example:"From (−2, −1) to (1, 3): across = 3, up = 4, so $d = √((x₂ − x₁)^2 + (y₂ − y₁)^2) = √(3^2 + 4^2) = √25 = 5$.",
+       checksHead:"Your turn",
+       checks:[{q:"From (0, 0) to (3, 4), the distance is…", options:["5","7","12"], answer:0, why:"√(3² + 4²) = √25 = 5."}]},
+      {m:["linemid","mint"], term:"Midpoint",
+       def:"The midpoint is the exact middle of a segment: average the x's and average the y's.",
+       plain:"$M = ([x₁ + x₂/2], [y₁ + y₂/2])$.",
+       diagram:"midPt",
+       example:"Midpoint of (−3, −1) and (3, 3): $x = [−3 + 3/2] = 0$, $y = [−1 + 3/2] = 1$, so M = (0, 1).",
+       checksHead:"Your turn",
+       checks:[{q:"The midpoint of (2, 4) and (6, 8) is…", options:["(4, 6)","(8, 12)","(2, 2)"], answer:0, why:"Average each: ((2+6)/2, (4+8)/2) = (4, 6)."}]}
+    ],
+    questions:[
+      { tag:"Distance & midpoint",
+        ask:"Find the distance between (−2, −1) and (1, 3).",
+        answer:"5", correctNote:"Gaps of 3 and 4 give 5.",
+        slips:[{ifTheyType:"7", say:"The gaps are 3 and 4. d = √(3² + 4²) = 5, not 3 + 4."}],
+        working:["Across = 1 − (−2) = 3, up = 3 − (−1) = 4.","d = √(3² + 4²) = √25 = 5."] },
+      { tag:"Distance & midpoint",
+        ask:"Find the distance between (0, 0) and (6, 8).",
+        answer:"10", correctNote:"A 6-8-10 triangle.",
+        slips:[{ifTheyType:"14", say:"Use Pythagoras, not addition: √(6² + 8²) = √100 = 10."}],
+        working:["Across = 6, up = 8.","d = √(6² + 8²) = √100 = 10."] },
+      { tag:"Distance & midpoint",
+        ask:"What is the midpoint of (2, 4) and (6, 8)?",
+        options:[{label:"(4, 6)",key:"a"},{label:"(8, 12)",key:"b"},{label:"(2, 2)",key:"c"}],
+        answer:"a", correctNote:"Average the x's and the y's.",
+        slips:[{ifTheyType:"b", say:"That's the sum, not the average. Divide each sum by 2: (4, 6)."}],
+        working:["x: (2 + 6) ÷ 2 = 4.","y: (4 + 8) ÷ 2 = 6.","Midpoint = (4, 6)."] },
+      { tag:"Distance & midpoint",
+        ask:"What is the midpoint of (−3, −1) and (3, 3)?",
+        options:[{label:"(0, 1)",key:"a"},{label:"(0, 2)",key:"b"},{label:"(3, 2)",key:"c"}],
+        answer:"a", correctNote:"Average each coordinate.",
+        slips:[{ifTheyType:"b", say:"y average is (−1 + 3) ÷ 2 = 1, so (0, 1)."}],
+        working:["x: (−3 + 3) ÷ 2 = 0.","y: (−1 + 3) ÷ 2 = 1.","Midpoint = (0, 1)."] },
+      { tag:"Distance & midpoint",
+        ask:"What is the x-coordinate of the midpoint of (1, 5) and (7, 3)?",
+        answer:"4", correctNote:"Average the two x-values.",
+        slips:[{ifTheyType:"8", say:"That's the sum. The midpoint x is (1 + 7) ÷ 2 = 4."}],
+        working:["x: (1 + 7) ÷ 2.","= 8 ÷ 2 = 4."] }
+    ]
+  },
+
+  /* ===== 4. PARALLEL & PERPENDICULAR ===== */
+  { id:"parperp", name:"Parallel & perpendicular", icon:["perpendic","peach"], summary:"Lines that match or meet at 90°", sessionSize:5,
+    learn:[
+      {m:["twolines","blue"], term:"Parallel lines",
+       def:"Parallel lines never meet, because they have the same gradient.",
+       plain:"If two lines are parallel, then $m₁ = m₂$. Their y-intercepts can differ, but their steepness is identical.",
+       diagram:"parallelLines",
+       checksHead:"Quick check",
+       checks:[{q:"A line parallel to $y = 3x + 1$ has gradient…", options:["3","−3","1"], answer:0, why:"Parallel means the same gradient: 3."}]},
+      {m:["perpendic","peach"], term:"Perpendicular lines",
+       def:"Perpendicular lines cross at a right angle.",
+       plain:"Their gradients multiply to −1: $m₁ × m₂ = −1$. So one gradient is the <b>negative reciprocal</b> of the other (flip it and change the sign).",
+       diagram:"perpLines",
+       example:"A line perpendicular to $y = 2x + 1$ has gradient $−[1/2]$, because $2 × −[1/2] = −1$.",
+       checksHead:"Your turn",
+       checks:[{q:"Perpendicular to a gradient of 3 is…", options:["−1/3","3","1/3"], answer:0, why:"Flip and change sign: the negative reciprocal of 3 is −1/3."}]}
+    ],
+    questions:[
+      { tag:"Parallel & perpendicular",
+        ask:"What is the gradient of a line parallel to $y = 4x − 1$?",
+        answer:"4", correctNote:"Parallel lines share a gradient.",
+        slips:[{ifTheyType:"-4", say:"Parallel means the same gradient, same sign: 4."}],
+        working:["Parallel lines have equal gradients.","So m = 4."] },
+      { tag:"Parallel & perpendicular",
+        ask:"What is the gradient of a line perpendicular to $y = 2x + 3$?",
+        answer:"-1/2", alsoAccept:["-0.5"], correctNote:"Negative reciprocal of 2.",
+        slips:[{ifTheyType:"2", say:"Perpendicular needs the negative reciprocal: flip 2 to ½ and change sign, giving −1/2."},{ifTheyType:"0.5", say:"Almost. It must be negative: −1/2."}],
+        working:["m₁ × m₂ = −1, so m₂ = −1 ÷ 2.","m₂ = −1/2."] },
+      { tag:"Parallel & perpendicular",
+        ask:"Are $y = 2x − 1$ and $y = 2x + 5$ parallel, perpendicular, or neither?",
+        options:[{label:"Parallel",key:"par"},{label:"Perpendicular",key:"perp"},{label:"Neither",key:"nei"}],
+        answer:"par", correctNote:"Same gradient (2), so parallel.",
+        slips:[{ifTheyType:"perp", say:"Both have gradient 2. Equal gradients mean parallel, not perpendicular."}],
+        working:["Both gradients are 2.","Equal gradients means the lines are parallel."] },
+      { tag:"Parallel & perpendicular",
+        ask:"Are $y = 2x$ and $y = −[1/2]x + 1$ parallel, perpendicular, or neither?",
+        options:[{label:"Perpendicular",key:"perp"},{label:"Parallel",key:"par"},{label:"Neither",key:"nei"}],
+        answer:"perp", correctNote:"2 × (−½) = −1.",
+        slips:[{ifTheyType:"par", say:"Multiply the gradients: 2 × (−½) = −1, which means perpendicular."}],
+        working:["m₁ × m₂ = 2 × (−½) = −1.","A product of −1 means perpendicular."] },
+      { tag:"Parallel & perpendicular",
+        ask:"Lines $3x + 5y + 34 = 0$ and $6x + 10y + 301 = 0$ are…",
+        options:[{label:"Parallel",key:"par"},{label:"Perpendicular",key:"perp"},{label:"Neither",key:"nei"}],
+        answer:"par", correctNote:"Both have gradient −3/5.",
+        slips:[{ifTheyType:"nei", say:"Rearrange both: each has gradient −3/5, so they are parallel."}],
+        working:["First: y = −3/5 x − 34/5, gradient −3/5.","Second: y = −3/5 x − 301/10, gradient −3/5.","Equal gradients, so parallel."] }
+    ]
+  },
+
+  /* ===== 5. WHERE LINES MEET ===== */
+  { id:"intersect", name:"Where lines meet", icon:["cross2","blue"], summary:"The point of intersection", sessionSize:5,
+    learn:[
+      {m:["cross2","blue"], term:"The point of intersection",
+       def:"Two lines that aren't parallel cross at exactly one point.",
+       plain:"That point lies on <b>both</b> lines, so its x and y satisfy both equations. Solve them together (simultaneously) to find it.",
+       diagram:"intersectPt",
+       example:"$y = x − 1$ and $y = −x + 3$ meet where $x − 1 = −x + 3$, so $2x = 4$, $x = 2$ and $y = 1$: the point (2, 1).",
+       checksHead:"Your turn",
+       checks:[{q:"$y = x$ and $y = −x + 4$ meet where x equals…", options:["2","4","0"], answer:0, why:"x = −x + 4 gives 2x = 4, so x = 2."}]},
+      {m:["twolines","peach"], term:"When they never meet",
+       def:"Parallel lines have no point of intersection.",
+       plain:"If two lines have the same gradient but different intercepts, they run alongside forever and never cross.",
+       checksHead:"Your turn",
+       checks:[{q:"Do $y = 2x + 1$ and $y = 2x − 3$ ever meet?", options:["No, they're parallel","Yes, once","Yes, twice"], answer:0, why:"Same gradient, different intercept, so they never meet."}]}
+    ],
+    questions:[
+      { tag:"Where lines meet",
+        ask:"Where do $y = x$ and $y = −x + 4$ meet?",
+        options:[{label:"(2, 2)",key:"a"},{label:"(4, 4)",key:"b"},{label:"(0, 4)",key:"c"}],
+        answer:"a", correctNote:"Set them equal: x = −x + 4.",
+        slips:[{ifTheyType:"b", say:"x = −x + 4 gives x = 2, and y = x = 2, so (2, 2)."}],
+        working:["x = −x + 4, so 2x = 4 and x = 2.","y = x = 2.","They meet at (2, 2)."] },
+      { tag:"Where lines meet",
+        ask:"Where do $y = 2x + 1$ and $y = x + 3$ meet?",
+        options:[{label:"(2, 5)",key:"a"},{label:"(5, 2)",key:"b"},{label:"(1, 3)",key:"c"}],
+        answer:"a", correctNote:"2x + 1 = x + 3 gives x = 2.",
+        slips:[{ifTheyType:"b", say:"Solve 2x + 1 = x + 3 → x = 2, then y = 2 + 3 = 5, so (2, 5)."}],
+        working:["2x + 1 = x + 3, so x = 2.","y = 2 + 3 = 5.","They meet at (2, 5)."] },
+      { tag:"Where lines meet",
+        ask:"At what x-value do $y = 3x − 2$ and $y = x + 4$ meet?",
+        answer:"3", correctNote:"Set the two expressions equal.",
+        slips:[{ifTheyType:"6", say:"3x − 2 = x + 4 gives 2x = 6, so x = 3 (not 6)."}],
+        working:["3x − 2 = x + 4.","2x = 6, so x = 3."] },
+      { tag:"Where lines meet",
+        ask:"Do the lines $y = 2x + 1$ and $y = 2x − 3$ meet?",
+        options:[{label:"No, they're parallel",key:"no"},{label:"Yes, at one point",key:"yes"}],
+        answer:"no", correctNote:"Same gradient, so parallel.",
+        slips:[{ifTheyType:"yes", say:"Both have gradient 2, so they're parallel and never meet."}],
+        working:["Both gradients are 2.","Parallel lines never meet."] },
+      { tag:"Where lines meet",
+        ask:"Solve to find x where $y = 5x$ meets $y = 20$.",
+        answer:"4", correctNote:"5x = 20.",
+        slips:[{ifTheyType:"100", say:"Divide, don't multiply: 5x = 20 gives x = 4."}],
+        working:["5x = 20.","x = 20 ÷ 5 = 4."] }
+    ]
+  }
+
+];
+
+
 const TOPICS = [
-  { id:"exam", group:"Year 9 & 10", name:"Exam practice papers", emoji:"📝", icon:["doc","peach"], badge:"new", unit:"papers",
-    blurb:"Mixed papers: indices, trig, area & volume, geometry",
-    note:"Three papers of 10 questions, mixing indices, scientific notation, trig, area & volume and angle geometry (with diagrams). Paper 3 finishes with two exam-style challenge questions.",
-    parts: EXAM },
-  { id:"bearings", group:"Year 9 & 10", name:"Still confused with Bearings?", emoji:"🧭", icon:["compass","blue"], badge:"new",
-    blurb:"The FROM trick, so bearings finally click",
-    note:"The whole secret: find the word 'from', put your pen there, draw North, and sweep clockwise. Start with 'Which angle is it?'",
-    parts: BEARINGS },
-  { id:"consumer", group:"Year 9 & 10", name:"Consumer Arithmetic", emoji:"💵",
-    blurb:"Earning, spending, tax & best value",
-    note:"throughout: 1 year = 52 weeks = 26 fortnights = 12 months",
-    parts: LESSONS },
+  /* ---------- Year 9 & 10 topics (newest developed first) ---------- */
+  { id:"coordgeo", group:"Year 9 & 10", name:"Coordinate geometry", icon:["slope","blue"], badge:"new",
+    blurb:"Gradient, line equations, distance, midpoint & more",
+    note:"tip: drag the gradient and intercept sliders in the Learn cards to watch the line move",
+    worksheet:{ file:"M3_Coordinate_Geometry_Worksheet.pdf", pass:"m3m.au" },
+    parts: COORDGEO },
   { id:"nonlinear", group:"Year 9 & 10", name:"Non-linear relationships", emoji:"📈", icon:["curves","lilac"],
     blurb:"Parabolas, circles, hyperbolas, exponentials & cubics",
     note:"tip: use the sliders in each Learn card to see the curves move",
     parts: NONLINEAR },
+  { id:"consumer", group:"Year 9 & 10", name:"Consumer Arithmetic", emoji:"💵",
+    blurb:"Earning, spending, tax & best value",
+    note:"throughout: 1 year = 52 weeks = 26 fortnights = 12 months",
+    parts: LESSONS },
   { id:"indices9",  group:"Year 9 & 10", name:"Indices & surds",   emoji:"🔢", blurb:"Powers, roots & surd rules" },
   { id:"trig9",     group:"Year 9 & 10", name:"Pythagoras & trig", emoji:"📐", blurb:"Right-angled triangles" },
+  /* ---------- Year 9 & 10 extras (practice & help, added as we go) ---------- */
+  { id:"exam", group:"Year 9 & 10", extra:true, name:"Exam practice papers", emoji:"📝", icon:["doc","peach"], unit:"papers",
+    blurb:"Mixed papers: indices, trig, area & volume, geometry",
+    note:"Three papers of 10 questions, mixing indices, scientific notation, trig, area & volume and angle geometry (with diagrams). Paper 3 finishes with two exam-style challenge questions.",
+    parts: EXAM },
+  { id:"bearings", group:"Year 9 & 10", extra:true, name:"Still confused with Bearings?", emoji:"🧭", icon:["compass","blue"],
+    blurb:"The FROM trick, so bearings finally click",
+    note:"The whole secret: find the word 'from', put your pen there, draw North, and sweep clockwise. Start with 'Which angle is it?'",
+    parts: BEARINGS },
 
   { id:"y11", group:"Year 11", name:"More topics", emoji:"🧮", blurb:"Added as we go" },
 
@@ -2092,7 +2442,16 @@ const ICONS={
   plane:`<line x1="30" y1="60" x2="66" y2="60"/><line x1="40" y1="30" x2="40" y2="66"/><circle cx="56" cy="42" r="3.2" fill="currentColor"/><line x1="40" y1="60" x2="56" y2="42" stroke-dasharray="4 3"/>`,
   discNeg:`<path d="M34 30 Q48 62 62 30"/><line x1="28" y1="68" x2="68" y2="68"/>`,
   compass:`<circle cx="48" cy="48" r="18"/><path d="M48 36 L54 50 L48 46 L42 50 Z" fill="currentColor" stroke="none"/><path d="M48 60 L42 46 L48 50 L54 46 Z"/>`,
-  compassN:`<circle cx="48" cy="48" r="18"/><line x1="48" y1="30" x2="48" y2="48"/><circle cx="48" cy="30" r="2.6" fill="currentColor"/><line x1="48" y1="48" x2="59" y2="59"/>`
+  compassN:`<circle cx="48" cy="48" r="18"/><line x1="48" y1="30" x2="48" y2="48"/><circle cx="48" cy="30" r="2.6" fill="currentColor"/><line x1="48" y1="48" x2="59" y2="59"/>`,
+  slope:`<line x1="30" y1="66" x2="30" y2="30"/><line x1="30" y1="66" x2="66" y2="66"/><line x1="34" y1="62" x2="64" y2="34"/>`,
+  twolines:`<line x1="30" y1="60" x2="60" y2="30"/><line x1="40" y1="66" x2="70" y2="36"/>`,
+  perpendic:`<line x1="30" y1="34" x2="30" y2="64"/><line x1="24" y1="58" x2="60" y2="58"/><path d="M30 52 h6 v6" fill="none"/>`,
+  ptdot:`<line x1="30" y1="66" x2="30" y2="30"/><line x1="30" y1="66" x2="66" y2="66"/><line x1="30" y1="46" x2="52" y2="46" stroke-dasharray="3 3"/><line x1="52" y1="66" x2="52" y2="46" stroke-dasharray="3 3"/><circle cx="52" cy="46" r="3.4" fill="currentColor"/>`,
+  cross2:`<line x1="28" y1="40" x2="64" y2="60"/><line x1="28" y1="60" x2="64" y2="40"/><circle cx="46" cy="50" r="3.4" fill="currentColor"/>`,
+  linefn:`<line x1="30" y1="30" x2="30" y2="66"/><line x1="30" y1="66" x2="66" y2="66"/><line x1="30" y1="52" x2="64" y2="32"/><circle cx="30" cy="52" r="3.6" fill="currentColor"/>`,
+  line2pt:`<line x1="30" y1="30" x2="30" y2="66"/><line x1="30" y1="66" x2="66" y2="66"/><line x1="34" y1="60" x2="64" y2="34"/><circle cx="40" cy="55" r="3.5" fill="currentColor"/><circle cx="58" cy="39" r="3.5" fill="currentColor"/>`,
+  linemid:`<line x1="30" y1="62" x2="66" y2="34"/><circle cx="30" cy="62" r="3.2" fill="currentColor"/><circle cx="66" cy="34" r="3.2" fill="currentColor"/><circle cx="48" cy="48" r="4.2" fill="currentColor"/>`,
+  incline:`<line x1="26" y1="62" x2="68" y2="62"/><line x1="30" y1="62" x2="66" y2="32"/><path d="M48 62 A18 18 0 0 0 44 51" fill="none"/>`
 };
 function icon(spec){
   const name=(spec&&spec[0])||"calendar", t=(spec&&spec[1])||"pink";
@@ -2131,9 +2490,24 @@ function italicVars(s){
 }
 /* draw a proper square-root sign with a bar (vinculum) across the top of the radicand */
 function radical(s){
-  s=s.replace(/√\(([^()]*)\)/g,'<span class="sqrt"><span class="sq-b">$1</span></span>');
-  s=s.replace(/√(\d+(?:\.\d+)?|[A-Za-zΔ])/g,'<span class="sqrt"><span class="sq-b">$1</span></span>');
-  return s;
+  /* √( ... ) honouring balanced parentheses, so nested brackets like
+     √((x₂ − x₁)^2 + (y₂ − y₁)^2) sit correctly under the vinculum */
+  let out="", i=0;
+  while(i<s.length){
+    if(s[i]==="√" && s[i+1]==="("){
+      let depth=0, j=i+1;
+      for(; j<s.length; j++){
+        if(s[j]==="(") depth++;
+        else if(s[j]===")"){ depth--; if(depth===0) break; }
+      }
+      if(j<s.length){
+        out+='<span class="sqrt"><span class="sq-b">'+s.slice(i+2,j)+'</span></span>';
+        i=j+1; continue;
+      }
+    }
+    out+=s[i]; i++;
+  }
+  return out.replace(/√(\d+(?:\.\d+)?|[A-Za-zΔ])/g,'<span class="sqrt"><span class="sq-b">$1</span></span>');
 }
 function eqHTML(s){
   s=String(s).replace(/\^\(([^)]+)\)/g,"<sup>$1</sup>").replace(/\^(-?[0-9a-zA-Z]+)/g,"<sup>$1</sup>");
@@ -2156,6 +2530,8 @@ function fmt(s){
   s=s.replace(/\^(-?\d+)/g,"<sup>$1</sup>");
   s=radical(s);
   s=s.replace(/(?<![A-Za-z])([ixyz])(?![A-Za-z])/g,"<i>$1</i>");
+  /* keep coordinate points like (0, 1) from splitting across a line break */
+  s=s.replace(/\(([-−]?\d[\d.]*\s*,\s*[-−]?\d[\d.]*)\)/g,'<span class="nb">($1)</span>');
   s=s.replace(/\u0001(\d+)\u0001/g,(m,i)=>math[+i]);
   return s;
 }
@@ -2299,7 +2675,7 @@ function dgm(name){
       <line x1="85" y1="215" x2="85" y2="105" stroke="#AEBBCB" stroke-width="2"/>
       <text x="85" y="97" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="14" fill="#3F7684">N</text>
       <path d="M85 177 A 38 38 0 0 1 117.9 196" fill="none" stroke="#E8765A" stroke-width="3"/>
-      <text x="122" y="176" font-family="Spline Sans Mono,monospace" font-weight="700" font-size="15" fill="#B5542F">060°</text>
+      <text x="122" y="176" font-family="Inconsolata,monospace" font-weight="700" font-size="15" fill="#B5542F">060°</text>
       <line x1="85" y1="215" x2="201.9" y2="147.5" stroke="#2F6FB5" stroke-width="3" marker-end="url(#bfHead)"/>
       <circle cx="85" cy="215" r="5" fill="#3A4551"/><circle cx="201.9" cy="147.5" r="5" fill="#2F6FB5"/>
       <text x="85" y="235" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="#3A4551">Lighthouse</text>
@@ -2312,10 +2688,10 @@ function dgm(name){
       <line x1="85" y1="215" x2="85" y2="112" stroke="#AEBBCB" stroke-width="2"/>
       <text x="85" y="104" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="#3F7684">N</text>
       <path d="M85 183 A 32 32 0 0 1 112.7 199" fill="none" stroke="#E8765A" stroke-width="2.6"/>
-      <text x="118" y="182" font-family="Spline Sans Mono,monospace" font-weight="700" font-size="13.5" fill="#B5542F">060°</text>
+      <text x="118" y="182" font-family="Inconsolata,monospace" font-weight="700" font-size="13.5" fill="#B5542F">060°</text>
       <line x1="202" y1="148" x2="202" y2="52" stroke="#AEBBCB" stroke-width="2"/>
       <text x="202" y="44" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="#3F7684">N</text>
-      <text x="196" y="96" text-anchor="end" font-family="Spline Sans Mono,monospace" font-weight="700" font-size="13.5" fill="#3F7684">240°</text>
+      <text x="196" y="96" text-anchor="end" font-family="Inconsolata,monospace" font-weight="700" font-size="13.5" fill="#3F7684">240°</text>
       <circle cx="85" cy="215" r="5" fill="#3A4551"/><circle cx="202" cy="148" r="5" fill="#3A4551"/>
       <text x="70" y="221" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="16" fill="#3A4551">A</text>
       <text x="217" y="150" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="16" fill="#3A4551">B</text>
@@ -2343,6 +2719,47 @@ function dgm(name){
       <text x="104" y="150" font-size="12.5" font-family="Nunito,sans-serif" font-weight="700" fill="#3F7684">8 km</text>
       <text x="206" y="134" font-size="12.5" font-family="Nunito,sans-serif" font-weight="700" fill="#3F7684">6 km</text>
       </svg>`;
+    case "gradRiseRun": return DG(`
+      <path d="${curveD(x=>(2/3)*x+1/3)}" fill="none" stroke="#2F6FB5" stroke-width="3"/>
+      <line x1="${GX(1).toFixed(1)}" y1="${GY(1).toFixed(1)}" x2="${GX(4).toFixed(1)}" y2="${GY(1).toFixed(1)}" stroke="#8AA0BE" stroke-width="2" stroke-dasharray="5 4"/>
+      <line x1="${GX(4).toFixed(1)}" y1="${GY(1).toFixed(1)}" x2="${GX(4).toFixed(1)}" y2="${GY(3).toFixed(1)}" stroke="#8AA0BE" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="${GX(1).toFixed(1)}" cy="${GY(1).toFixed(1)}" r="4.5" fill="#3A4551"/>
+      <circle cx="${GX(4).toFixed(1)}" cy="${GY(3).toFixed(1)}" r="4.5" fill="#3A4551"/>
+      <text x="${GX(2.5).toFixed(1)}" y="${(GY(1)+16).toFixed(1)}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="700" font-size="12.5" fill="#51607A">run = 3</text>
+      <text x="${(GX(4)+6).toFixed(1)}" y="${GY(2).toFixed(1)}" font-family="Nunito,sans-serif" font-weight="700" font-size="12.5" fill="#51607A">rise = 2</text>`);
+    case "gradPos": return DG(`<path d="${curveD(x=>0.8*x)}" fill="none" stroke="#2F6FB5" stroke-width="3" stroke-linecap="round"/>`);
+    case "gradNeg": return DG(`<path d="${curveD(x=>-0.8*x)}" fill="none" stroke="#2F6FB5" stroke-width="3" stroke-linecap="round"/>`);
+    case "distPts": return DG(`
+      <line x1="${GX(2).toFixed(1)}" y1="${GY(1).toFixed(1)}" x2="${GX(5).toFixed(1)}" y2="${GY(1).toFixed(1)}" stroke="#8AA0BE" stroke-width="2" stroke-dasharray="5 4"/>
+      <line x1="${GX(5).toFixed(1)}" y1="${GY(1).toFixed(1)}" x2="${GX(5).toFixed(1)}" y2="${GY(5).toFixed(1)}" stroke="#8AA0BE" stroke-width="2" stroke-dasharray="5 4"/>
+      <path d="M${GX(2).toFixed(1)} ${GY(1).toFixed(1)} L${GX(5).toFixed(1)} ${GY(5).toFixed(1)}" stroke="#2F6FB5" stroke-width="3"/>
+      <circle cx="${GX(2).toFixed(1)}" cy="${GY(1).toFixed(1)}" r="4.5" fill="#3A4551"/>
+      <circle cx="${GX(5).toFixed(1)}" cy="${GY(5).toFixed(1)}" r="4.5" fill="#3A4551"/>
+      <text x="${(GX(2)-6).toFixed(1)}" y="${(GY(1)+16).toFixed(1)}" text-anchor="end" font-size="11.5" font-family="Inconsolata,monospace" font-weight="700" fill="#3A4551">(<tspan font-style="italic">x</tspan>₁, <tspan font-style="italic">y</tspan>₁)</text>
+      <text x="${(GX(5)+7).toFixed(1)}" y="${(GY(5)-5).toFixed(1)}" font-size="11.5" font-family="Inconsolata,monospace" font-weight="700" fill="#3A4551">(<tspan font-style="italic">x</tspan>₂, <tspan font-style="italic">y</tspan>₂)</text>
+      <text x="${GX(3.5).toFixed(1)}" y="${(GY(1)+16).toFixed(1)}" text-anchor="middle" font-size="11.5" font-family="Inconsolata,monospace" font-weight="700" fill="#51607A"><tspan font-style="italic">x</tspan>₂ − <tspan font-style="italic">x</tspan>₁</text>
+      <text x="${(GX(5)+7).toFixed(1)}" y="${GY(3).toFixed(1)}" font-size="11.5" font-family="Inconsolata,monospace" font-weight="700" fill="#51607A"><tspan font-style="italic">y</tspan>₂ − <tspan font-style="italic">y</tspan>₁</text>
+      <text x="${(GX(3)-4).toFixed(1)}" y="${(GY(3)-2).toFixed(1)}" text-anchor="end" font-size="13" font-family="Inconsolata,monospace" font-weight="700" fill="#B5542F"><tspan font-style="italic">d</tspan></text>`);
+    case "midPt": return DG(`
+      <path d="M${GX(-3).toFixed(1)} ${GY(-1).toFixed(1)} L${GX(3).toFixed(1)} ${GY(3).toFixed(1)}" stroke="#2F6FB5" stroke-width="3"/>
+      <circle cx="${GX(-3).toFixed(1)}" cy="${GY(-1).toFixed(1)}" r="4.5" fill="#3A4551"/>
+      <circle cx="${GX(3).toFixed(1)}" cy="${GY(3).toFixed(1)}" r="4.5" fill="#3A4551"/>
+      <circle cx="${GX(0).toFixed(1)}" cy="${GY(1).toFixed(1)}" r="5.5" fill="#E8765A"/>
+      <text x="${(GX(0)+9).toFixed(1)}" y="${(GY(1)-6).toFixed(1)}" font-size="14" font-family="Georgia,serif" font-style="italic" fill="#B5542F">M</text>
+      <text x="${(GX(-3)-2).toFixed(1)}" y="${(GY(-1)+16).toFixed(1)}" text-anchor="middle" font-size="12.5" font-family="Georgia,serif" font-style="italic" fill="#51607A">A</text>
+      <text x="${(GX(3)+8).toFixed(1)}" y="${GY(3).toFixed(1)}" font-size="12.5" font-family="Georgia,serif" font-style="italic" fill="#51607A">B</text>`);
+    case "parallelLines": return DG(`
+      <path d="${curveD(x=>0.6*x+2.5)}" fill="none" stroke="#2F6FB5" stroke-width="3"/>
+      <path d="${curveD(x=>0.6*x-2.5)}" fill="none" stroke="#5A9DAC" stroke-width="3"/>`);
+    case "perpLines": return DG(`
+      <path d="${curveD(x=>0.5*x+1)}" fill="none" stroke="#2F6FB5" stroke-width="3"/>
+      <path d="${curveD(x=>-2*x+1)}" fill="none" stroke="#5A9DAC" stroke-width="3"/>
+      <polygon points="150,132.3 160.7,126.9 166.1,137.6 155.4,143.0" fill="none" stroke="#3A4551" stroke-width="1.6"/>`);
+    case "intersectPt": return DG(`
+      <path d="${curveD(x=>x-1)}" fill="none" stroke="#2F6FB5" stroke-width="3"/>
+      <path d="${curveD(x=>-x+3)}" fill="none" stroke="#5A9DAC" stroke-width="3"/>
+      <circle cx="${GX(2).toFixed(1)}" cy="${GY(1).toFixed(1)}" r="5.5" fill="#E8765A"/>
+      <text x="${(GX(2)+8).toFixed(1)}" y="${(GY(1)-7).toFixed(1)}" font-size="12.5" font-family="Inconsolata,monospace" font-weight="700" fill="#B5542F">(2, 1)</text>`);
     default: return "";
   }
 }
@@ -2450,6 +2867,15 @@ const EXPL={
     eq:p=>{ const a=Math.round(p.a*10)/10, al=lead(a);
       const base=p.h===0?"x^3":`(x ${p.h>0?"− "+p.h:"+ "+(-p.h)})^3`;
       return `y = ${al}${base}${tail(p.c)}`; }
+  },
+  line:{
+    params:[
+      {k:"m",min:-3,max:3,step:0.5,v:1,label:"gradient  m  (steeper ↕ flatter)"},
+      {k:"b",min:-5,max:5,step:1,v:1,label:"y-intercept  b  (up ↕ down)"}
+    ],
+    f:p=>(x=>p.m*x+p.b),
+    eq:p=>{ const m=p.m,b=p.b; if(m===0) return `y = ${b}`; return `y = ${lead(m)}x${tail(b)}`; },
+    extra:p=>{ const b=p.b; return (b>=GV.lo&&b<=GV.hi)?`<circle cx="${GX(0).toFixed(1)}" cy="${GY(b).toFixed(1)}" r="4" fill="#E8765A"/>`:""; }
   }
 };
 function buildExplorer(kind){
@@ -2494,7 +2920,7 @@ function buildCompass(){
     <path id="brgArc" fill="none" stroke="#E8765A" stroke-width="3.5"/>
     <line id="brgArm" x1="130" y1="130" x2="130" y2="34" stroke="#2F6FB5" stroke-width="3.6" stroke-linecap="round" marker-end="url(#brgHead)"/>
     <circle cx="130" cy="130" r="4.5" fill="#3A4551"/>
-    <text id="brgNum" x="130" y="150" text-anchor="middle" font-family="Spline Sans Mono,monospace" font-weight="700" font-size="16" fill="#B5542F">072</text>
+    <text id="brgNum" x="130" y="150" text-anchor="middle" font-family="Inconsolata,monospace" font-weight="700" font-size="16" fill="#B5542F">072</text>
   </svg>`;
   const sl=el("brgSlider"), lab=el("brgLab"), arm=el("brgArm"), arc=el("brgArc"), num=el("brgNum");
   function draw(){
@@ -2518,7 +2944,7 @@ function staticPlot(spec){
 /* ---- scientific calculator ---- */
 let calcExpr="", m3Ans=0, calcJustEval=false;
 const FRAC_ICON='<span class="fr-key"><span>&#9643;</span><span class="fr-den">&#9643;</span></span>';
-/* [label(HTML), class, span, key]  — key defaults to label */
+/* [label(HTML), class, span, key]  - key defaults to label */
 const CALC_KEYS=[
   ["sin","fn"],["cos","fn"],["tan","fn"],["ln","fn"],["e","fn"],
   ["sin⁻¹","fn"],["cos⁻¹","fn"],["tan⁻¹","fn"],["log","fn"],["π","fn"],
@@ -2629,26 +3055,53 @@ const MOTIVES=[
   "Confidence grows in small wins. Just five minutes today is enough."
 ];
 /* ---- home: topics grouped by year ---- */
+const YEAR_SHORT={"Year 9 & 10":"Year 9 & 10","Year 11":"Year 11","Year 12 · Advanced":"Yr 12 Advanced","Year 12 · Extension 1":"Yr 12 Ext 1","Year 12 · Extension 2":"Yr 12 Ext 2"};
+let activeYear=null;
 function buildHome(){
   el("motive").textContent=MOTIVES[Math.floor(Math.random()*MOTIVES.length)];
-  const wrap=el("topicList"); wrap.innerHTML="";
   const groups=[]; TOPICS.forEach(t=>{ if(!groups.includes(t.group)) groups.push(t.group); });
-  groups.forEach(gname=>{
-    const h=document.createElement("p"); h.className="year-head"; h.textContent=gname; wrap.appendChild(h);
-    const g=document.createElement("div"); g.className="topics";
-    TOPICS.filter(t=>t.group===gname).forEach(t=>{
-      const live=t.parts&&t.parts.length;
-      const b=document.createElement(live?"button":"div");
-      b.className="topic"+(live?"":" soon");
-      if(live) b.onclick=()=>openTopic(t.id);
-      b.innerHTML=`${t.icon?`<span class="p-ic">${icon(t.icon)}</span>`:`<span class="emoji">${t.emoji}</span>`}
-        <span><span class="t-name">${t.name}${live&&t.badge==="new"?`<span class="new-pill">New</span>`:""}</span>
-        <span class="t-sum">${t.blurb}${live?` · ${t.parts.length} ${t.unit||"parts"}`:""}</span></span>
-        ${live?`<span class="t-go">→</span>`:`<span class="soon-pill">Soon</span>`}`;
-      g.appendChild(b);
-    });
-    wrap.appendChild(g);
+  if(!activeYear||!groups.includes(activeYear))
+    activeYear=groups.find(g=>TOPICS.some(t=>t.group===g&&t.parts&&t.parts.length))||groups[0];
+  /* year selector chips */
+  const tabs=el("yearTabs"); tabs.innerHTML="";
+  groups.forEach(g=>{
+    const btn=document.createElement("button");
+    btn.className="ytab"+(g===activeYear?" on":"");
+    btn.textContent=YEAR_SHORT[g]||g;
+    btn.onclick=()=>{ activeYear=g; buildHome(); };
+    tabs.appendChild(btn);
   });
+  const onTab=tabs.querySelector(".ytab.on"); if(onTab) tabs.scrollLeft=onTab.offsetLeft-8;
+  /* topic dropdown for the chosen year - keeps the page tidy as lessons grow */
+  const inGroup=TOPICS.filter(t=>t.group===activeYear);
+  const wrap=el("topicList"); wrap.innerHTML="";
+  const sel=document.createElement("select");
+  sel.className="topic-select";
+  sel.setAttribute("aria-label","Choose a topic");
+  const ph=document.createElement("option");
+  ph.value=""; ph.textContent="Choose a topic…"; ph.selected=true; ph.disabled=true;
+  sel.appendChild(ph);
+  const addOpt=(t,parent)=>{
+    const live=t.parts&&t.parts.length;
+    const o=document.createElement("option");
+    if(live){ o.value=t.id;
+      o.textContent=t.name+(t.badge==="new"?" · New":"")+" · "+t.parts.length+" "+(t.unit||"parts"); }
+    else { o.disabled=true; o.textContent=t.name+"  ·  soon"; }
+    parent.appendChild(o);
+  };
+  inGroup.filter(t=>!t.extra).forEach(t=>addOpt(t,sel));
+  const extras=inGroup.filter(t=>t.extra);
+  if(extras.length){
+    const og=document.createElement("optgroup"); og.label="Exam practice & extra help";
+    extras.forEach(t=>addOpt(t,og)); sel.appendChild(og);
+  }
+  sel.onchange=function(){ if(this.value) openTopic(this.value); };
+  const box=document.createElement("div"); box.className="select-box";
+  box.appendChild(sel);
+  wrap.appendChild(box);
+  const hint=document.createElement("p"); hint.className="pick-hint";
+  hint.textContent="Pick a topic to start a 5-minute set.";
+  wrap.appendChild(hint);
 }
 function show(id){
   ["home","topic","learn","lquiz","practice","results"].forEach(s=>el(s).classList.toggle("is-on",s===id));
@@ -2687,6 +3140,30 @@ function buildParts(){
     list.appendChild(b);
   });
   el("topicNote").innerHTML = topic.note?`<p class="unit-note">${topic.note}</p>`:"";
+  renderWorksheet();
+}
+function renderWorksheet(){
+  const wb=el("worksheetBox"); if(!wb) return; wb.innerHTML="";
+  const ws=topic.worksheet; if(!ws) return;
+  const d=document.createElement("div"); d.className="ws-card";
+  d.innerHTML=`<div class="ws-top"><span class="ws-ic">📄</span>
+      <div><div class="ws-t">Printable worksheet</div>
+      <div class="ws-s">A print-and-write set to work through, harder than the quick practice. Enter the password to unlock.</div></div></div>
+    <div class="ws-row"><input id="wsPass" class="ws-input" type="text" placeholder="Password" autocomplete="off" spellcheck="false">
+      <button class="ws-btn" id="wsBtn">Unlock</button></div>
+    <div id="wsMsg" class="ws-msg"></div>`;
+  wb.appendChild(d);
+  const go=()=>{
+    const v=(el("wsPass").value||"").trim().toLowerCase();
+    if(v===String(ws.pass).toLowerCase()){
+      wb.innerHTML=`<div class="ws-card ws-open"><div class="ws-top"><span class="ws-ic">📄</span>
+        <div><div class="ws-t">Worksheet unlocked</div>
+        <div class="ws-s">Opens in a new tab, ready to print or save.</div></div></div>
+        <a class="ws-dl" href="${ws.file}" target="_blank" rel="noopener">⬇ Open the worksheet (PDF)</a></div>`;
+    } else { el("wsMsg").textContent="That's not quite it. Try again."; el("wsPass").focus(); }
+  };
+  el("wsBtn").onclick=go;
+  el("wsPass").addEventListener("keydown",e=>{ if(e.key==="Enter") go(); });
 }
 function goParts(){ show("topic"); buildParts(); }
 
@@ -2710,7 +3187,7 @@ function renderLearnStep(){
   if(x.rich) html+=`<div class="lc-rich">${x.rich}</div>`;
   if(x.plain2) html+=`<div class="lc-plain">${fmt(x.plain2)}</div>`;
   if(x.graph) html+=`<div class="explorer"><div class="exp-eq" id="expEq"></div><div id="expSvgWrap"></div><div class="exp-sliders" id="expSliders"></div><div class="exp-hint">Drag the sliders and watch it move.</div></div>`;
-  if(x.compass) html+=`<div class="explorer"><div id="compassWrap"></div><div class="exp-sliders"><div class="exp-row"><div class="exp-lab">turn the arrow</div><div class="exp-ctl"><input type="range" id="brgSlider" min="0" max="360" step="1" value="${(x.compass&&x.compass.v)||72}"><span class="val" id="brgLab">—</span></div></div></div><div class="exp-hint">Start at North, turn clockwise. Every bearing is written with three digits.</div></div>`;
+  if(x.compass) html+=`<div class="explorer"><div id="compassWrap"></div><div class="exp-sliders"><div class="exp-row"><div class="exp-lab">turn the arrow</div><div class="exp-ctl"><input type="range" id="brgSlider" min="0" max="360" step="1" value="${(x.compass&&x.compass.v)||72}"><span class="val" id="brgLab">-</span></div></div></div><div class="exp-hint">Start at North, turn clockwise. Every bearing is written with three digits.</div></div>`;
   if(x.eq) html+=EQ(x.eq);
   if(x.diagram) html+=dgm(x.diagram);
   if(x.pair) html+=`<div class="dgm-pair">`+x.pair.map(d=>`<figure>${dgm(d.d)}<figcaption>${fmt(d.cap)}</figcaption></figure>`).join("")+`</div>`;
