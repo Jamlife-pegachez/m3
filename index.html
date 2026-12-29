@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="en-AU">
 <head>
@@ -86,7 +87,7 @@ body{background:var(--paper);color:var(--ink);
   color:var(--ink-soft);margin:24px 0 12px;padding-top:14px;border-top:1px solid var(--line)}
 .year-head:first-of-type{border-top:none;padding-top:0;margin-top:6px}
 .sub-head{font-family:'Inconsolata',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);opacity:.72;margin:16px 0 9px 2px}
-.year-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 9px;margin:2px -2px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.year-tabs{display:flex;gap:8px;justify-content:space-between;overflow-x:auto;padding:2px 2px 9px;margin:2px -2px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .year-tabs::-webkit-scrollbar{display:none}
 .ytab{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink-soft);border-radius:999px;padding:8px 15px;font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s,box-shadow .15s}
 .ytab:hover{background:#EEF4FB}
@@ -426,7 +427,7 @@ body{background:var(--paper);color:var(--ink);
     <!-- KO-FI: your support link. To change it later, edit the href below. -->
     <footer class="foot">
       <p class="made">M³, made by <b>Cheryl & Brad</b></p>
-      <p class="kofi-line">I hope M³ helps. If it's made things easier and you'd like to say thanks, a coffee is lovely but never expected.</p>
+      <p class="kofi-line">Hope M³ helps. If you'd like to say thanks, a coffee helps us build faster.</p>
       <a class="kofi" href="https://ko-fi.com/pegachez" target="_blank" rel="noopener">☕ Say thanks</a>
       <p class="share">Free to use and share, with credit.</p>
     </footer>
@@ -2351,8 +2352,320 @@ const COORDGEO = [
 ];
 
 
+const ALGEBRA = [
+
+  /* ===== 1. SUBSTITUTION ===== */
+  { id:"algsub", name:"Substitution", icon:["subst","blue"], summary:"Put numbers in for the letters", sessionSize:5,
+    learn:[
+      {m:["subst","blue"], term:"Substitution",
+       def:"Substituting means replacing each letter with its value, then working out the answer.",
+       plain:"Put the number in place of the letter, keep the operations, then calculate. $3x$ means $3 × x$, so if $x = 4$ then $3x = 12$.",
+       example:"If $x = 3$, then $8x + 2 = 8(3) + 2 = 24 + 2 = 26$.",
+       checksHead:"Your turn",
+       checks:[{q:"If $x = 4$, then $3x − 1$ equals…", options:["11","12","7"], answer:0, why:"3(4) − 1 = 12 − 1 = 11."}]},
+      {m:["plusminus","teal"], term:"Careful with negatives",
+       def:"Keep the signs as you substitute, especially with negative values.",
+       plain:"Put brackets around negative numbers so you don't lose a sign. $(−8) × 5 = −40$.",
+       example:"If $x = 3$, $y = 5$ and $z = −8$: $xy + yz = (3)(5) + (5)(−8) = 15 − 40 = −25$.",
+       checksHead:"Your turn",
+       checks:[{q:"If $a = 2$ and $b = −3$, then $a + b$ equals…", options:["−1","5","1"], answer:0, why:"2 + (−3) = −1."}]}
+    ],
+    questions:[
+      { tag:"Substitution",
+        ask:"If $x = 3$, find $8x + 2$.",
+        answer:"26", correctNote:"8(3) + 2 = 26.",
+        slips:[{ifTheyType:"24", say:"Don't forget the + 2: 24 + 2 = 26."}],
+        working:["8x + 2 = 8(3) + 2.","= 24 + 2 = 26."] },
+      { tag:"Substitution",
+        ask:"If $x = 3$, $y = 5$ and $z = −8$, find $xy + yz$.",
+        answer:"-25", alsoAccept:["−25"], correctNote:"(3)(5) + (5)(−8) = 15 − 40.",
+        slips:[{ifTheyType:"55", say:"The second term is negative: 15 + (−40) = −25."},{ifTheyType:"25", say:"Keep the sign: 15 − 40 = −25."}],
+        working:["xy + yz = (3)(5) + (5)(−8).","= 15 − 40 = −25."] },
+      { tag:"Substitution",
+        ask:"If $a = 5$, find $a^2 − 3$.",
+        answer:"22", correctNote:"5² = 25, then − 3.",
+        slips:[{ifTheyType:"7", say:"a² means 5 × 5 = 25, not 5 × 2. So 25 − 3 = 22."}],
+        working:["a² − 3 = 5² − 3.","= 25 − 3 = 22."] },
+      { tag:"Substitution",
+        ask:"If $x = −2$, find $x^2 + 1$.",
+        options:[{label:"5",key:"a"},{label:"−3",key:"b"},{label:"3",key:"c"}],
+        answer:"a", correctNote:"(−2)² = 4, then + 1.",
+        slips:[{ifTheyType:"b", say:"A negative squared is positive: (−2)² = 4, so 4 + 1 = 5."}],
+        working:["x² + 1 = (−2)² + 1.","= 4 + 1 = 5."] },
+      { tag:"Substitution",
+        ask:"If $p = 4$ and $q = −1$, find $2p − 3q$.",
+        answer:"11", correctNote:"8 − (−3) = 8 + 3.",
+        slips:[{ifTheyType:"5", say:"Subtracting −3 adds 3: 8 − (−3) = 11."}],
+        working:["2p − 3q = 2(4) − 3(−1).","= 8 + 3 = 11."] }
+    ]
+  },
+
+  /* ===== 2. COLLECTING LIKE TERMS ===== */
+  { id:"alglike", name:"Collecting like terms", icon:["plusminus","teal"], summary:"Add and subtract matching terms", sessionSize:5,
+    learn:[
+      {m:["plusminus","teal"], term:"Like terms",
+       def:"Like terms have exactly the same letters raised to the same powers.",
+       plain:"Only like terms can be added or subtracted. Add the number parts (the coefficients) and keep the letter part. $3a + 5a = 8a$.",
+       example:"$5x + 3y − 2x + y = 3x + 4y$. The x's combine and the y's combine, but x and y stay apart.",
+       checksHead:"Your turn",
+       checks:[{q:"$6m + 2m$ equals…", options:["8m","8m²","12m"], answer:0, why:"6 + 2 = 8, keep the m: 8m."}]},
+      {m:["steps","blue"], term:"Mind the signs",
+       def:"A lone letter means 1 of it, and the sign in front travels with the term.",
+       plain:"$7a − a = 6a$ because a is 1a. Keep each sign with its term as you collect.",
+       example:"$6m + 2n − m − 5n = 5m − 3n$.",
+       checksHead:"Your turn",
+       checks:[{q:"$7a − a$ equals…", options:["6a","7","0"], answer:0, why:"7a − 1a = 6a."}]}
+    ],
+    questions:[
+      { tag:"Like terms",
+        ask:"Simplify $3a + 5b − a + 2b$.",
+        options:[{label:"2a + 7b",key:"a"},{label:"2a + 3b",key:"b"},{label:"4a + 7b",key:"c"}],
+        answer:"a", correctNote:"3a − a = 2a; 5b + 2b = 7b.",
+        slips:[{ifTheyType:"c", say:"3a − a = 2a, not 4a. Answer: 2a + 7b."}],
+        working:["Collect a's: 3a − a = 2a.","Collect b's: 5b + 2b = 7b.","= 2a + 7b."] },
+      { tag:"Like terms",
+        ask:"Simplify $8x − 3x$.",
+        options:[{label:"5x",key:"a"},{label:"5",key:"b"},{label:"11x",key:"c"}],
+        answer:"a", correctNote:"8 − 3 = 5, keep the x.",
+        slips:[{ifTheyType:"b", say:"Keep the letter: 8x − 3x = 5x."}],
+        working:["Both are x terms.","8x − 3x = 5x."] },
+      { tag:"Like terms",
+        ask:"Simplify $4p + 2q − p + 5q$.",
+        options:[{label:"3p + 7q",key:"a"},{label:"3p + 3q",key:"b"},{label:"5p + 7q",key:"c"}],
+        answer:"a", correctNote:"4p − p = 3p; 2q + 5q = 7q.",
+        slips:[{ifTheyType:"c", say:"4p − p = 3p, not 5p. Answer: 3p + 7q."}],
+        working:["Collect p's: 4p − p = 3p.","Collect q's: 2q + 5q = 7q.","= 3p + 7q."] },
+      { tag:"Like terms",
+        ask:"Which term is a like term with $3x^2$?",
+        options:[{label:"−5x²",key:"a"},{label:"3x",key:"b"},{label:"3x³",key:"c"}],
+        answer:"a", correctNote:"Same letter, same power.",
+        slips:[{ifTheyType:"b", say:"x and x² are different powers, so not like terms. −5x² matches 3x²."}],
+        working:["Like terms need the same letter to the same power.","3x² and −5x² are both x², so they're like terms."] },
+      { tag:"Like terms",
+        ask:"Simplify $6m + 2n − m − 5n$.",
+        options:[{label:"5m − 3n",key:"a"},{label:"5m + 3n",key:"b"},{label:"7m − 3n",key:"c"}],
+        answer:"a", correctNote:"6m − m = 5m; 2n − 5n = −3n.",
+        slips:[{ifTheyType:"b", say:"2n − 5n = −3n, not +3n. Answer: 5m − 3n."}],
+        working:["Collect m's: 6m − m = 5m.","Collect n's: 2n − 5n = −3n.","= 5m − 3n."] }
+    ]
+  },
+
+  /* ===== 3. INDEX LAWS ===== */
+  { id:"algindex", name:"Index laws", icon:["power","lilac"], summary:"Multiply, divide and power up", sessionSize:5,
+    learn:[
+      {m:["power","lilac"], term:"Multiply and divide powers",
+       def:"With the same base, add the indices to multiply and subtract to divide.",
+       plain:"$x^m × x^n = x^(m+n)$ and $x^m ÷ x^n = x^(m−n)$.",
+       example:"$x^3 × x^4 = x^7$ and $x^8 ÷ x^2 = x^6$.",
+       checksHead:"Your turn",
+       checks:[{q:"$a^2 × a^5$ equals…", options:["a⁷","a¹⁰","a³"], answer:0, why:"Add the indices: 2 + 5 = 7."}]},
+      {m:["steps","blue"], term:"Power of a power, and the zero index",
+       def:"For a power of a power, multiply the indices. Any non-zero base to the power 0 is 1.",
+       plain:"$(x^m)^n = x^(mn)$ and $x^0 = 1$.",
+       example:"$(x^2)^3 = x^6$ and $5^0 = 1$.",
+       checksHead:"Your turn",
+       checks:[{q:"$(y^3)^2$ equals…", options:["y⁶","y⁵","y⁹"], answer:0, why:"Multiply the indices: 3 × 2 = 6."}]}
+    ],
+    questions:[
+      { tag:"Index laws",
+        ask:"Simplify $x^3 × x^4$.",
+        options:[{label:"x⁷",key:"a"},{label:"x¹²",key:"b"},{label:"x",key:"c"}],
+        answer:"a", correctNote:"Add the indices: 3 + 4 = 7.",
+        slips:[{ifTheyType:"b", say:"Multiplying the same base adds the indices: 3 + 4 = 7, so x⁷."}],
+        working:["x³ × x⁴ = x^(3 + 4).","= x⁷."] },
+      { tag:"Index laws",
+        ask:"Simplify $x^10 ÷ x^4$.",
+        options:[{label:"x⁶",key:"a"},{label:"x¹⁴",key:"b"},{label:"x⁴⁰",key:"c"}],
+        answer:"a", correctNote:"Subtract the indices: 10 − 4 = 6.",
+        slips:[{ifTheyType:"b", say:"Dividing subtracts the indices: 10 − 4 = 6, so x⁶."}],
+        working:["x¹⁰ ÷ x⁴ = x^(10 − 4).","= x⁶."] },
+      { tag:"Index laws",
+        ask:"Simplify $(x^4)^2$.",
+        options:[{label:"x⁸",key:"a"},{label:"x⁶",key:"b"},{label:"x¹⁶",key:"c"}],
+        answer:"a", correctNote:"Multiply the indices: 4 × 2 = 8.",
+        slips:[{ifTheyType:"b", say:"A power of a power multiplies the indices: 4 × 2 = 8, so x⁸."}],
+        working:["(x⁴)² = x^(4 × 2).","= x⁸."] },
+      { tag:"Index laws",
+        ask:"Find the value of $7^0$.",
+        answer:"1", correctNote:"Any non-zero base to the power 0 is 1.",
+        slips:[{ifTheyType:"0", say:"A zero index gives 1, not 0: 7⁰ = 1."},{ifTheyType:"7", say:"The power is 0, so 7⁰ = 1."}],
+        working:["Any non-zero base to the power 0 is 1.","7⁰ = 1."] },
+      { tag:"Index laws",
+        ask:"Simplify $2x^2 × 3x^3$.",
+        options:[{label:"6x⁵",key:"a"},{label:"6x⁶",key:"b"},{label:"5x⁵",key:"c"}],
+        answer:"a", correctNote:"Multiply the numbers (2 × 3), add the indices (2 + 3).",
+        slips:[{ifTheyType:"b", say:"Add the indices, don't multiply them: 2 + 3 = 5, so 6x⁵."}],
+        working:["Numbers: 2 × 3 = 6.","Indices: x² × x³ = x⁵.","= 6x⁵."] }
+    ]
+  },
+
+  /* ===== 4. EXPANDING ===== */
+  { id:"algexpand", name:"Expanding brackets", icon:["expandbr","blue"], summary:"Multiply brackets out", sessionSize:5,
+    learn:[
+      {m:["expandbr","blue"], term:"Single brackets",
+       def:"Multiply every term inside the bracket by the term outside.",
+       plain:"$a(b + c) = ab + ac$. Watch the sign on each term.",
+       example:"$3(x + 4) = 3x + 12$ and $2x(x − 5) = 2x^2 − 10x$.",
+       checksHead:"Your turn",
+       checks:[{q:"$4(x + 2)$ equals…", options:["4x + 8","4x + 2","x + 8"], answer:0, why:"4 × x = 4x and 4 × 2 = 8."}]},
+      {m:["times","teal"], term:"Binomial products",
+       def:"Multiply each term in the first bracket by each term in the second, then collect like terms.",
+       plain:"$(x + a)(x + b) = x^2 + (a + b)x + ab$.",
+       example:"$(x + 2)(x + 3) = x^2 + 5x + 6$.",
+       checksHead:"Your turn",
+       checks:[{q:"$(x + 1)(x + 4)$ equals…", options:["x² + 5x + 4","x² + 4x + 4","x² + 5x + 5"], answer:0, why:"1 + 4 = 5 and 1 × 4 = 4."}]},
+      {m:["power","lilac"], term:"Special products",
+       def:"Two patterns worth memorising.",
+       plain:"Perfect square: $(a + b)^2 = a^2 + 2ab + b^2$. Difference of two squares: $(a + b)(a − b) = a^2 − b^2$.",
+       example:"$(x + 5)^2 = x^2 + 10x + 25$ and $(x + 6)(x − 6) = x^2 − 36$.",
+       checksHead:"Your turn",
+       checks:[{q:"$(x − 3)^2$ equals…", options:["x² − 6x + 9","x² + 9","x² − 9"], answer:0, why:"a² − 2ab + b² = x² − 6x + 9."}]}
+    ],
+    questions:[
+      { tag:"Expanding",
+        ask:"Expand $3(2x + 5)$.",
+        options:[{label:"6x + 15",key:"a"},{label:"6x + 5",key:"b"},{label:"5x + 15",key:"c"}],
+        answer:"a", correctNote:"3 × 2x = 6x and 3 × 5 = 15.",
+        slips:[{ifTheyType:"b", say:"Multiply the 5 too: 3 × 5 = 15, so 6x + 15."}],
+        working:["3 × 2x = 6x.","3 × 5 = 15.","= 6x + 15."] },
+      { tag:"Expanding",
+        ask:"Expand $x(x − 7)$.",
+        options:[{label:"x² − 7x",key:"a"},{label:"x² − 7",key:"b"},{label:"−7x",key:"c"}],
+        answer:"a", correctNote:"x × x = x² and x × (−7) = −7x.",
+        slips:[{ifTheyType:"b", say:"x × x = x² and x × −7 = −7x, so x² − 7x."}],
+        working:["x × x = x².","x × (−7) = −7x.","= x² − 7x."] },
+      { tag:"Expanding",
+        ask:"Expand and simplify $(x + 2)(x + 5)$.",
+        options:[{label:"x² + 7x + 10",key:"a"},{label:"x² + 10x + 7",key:"b"},{label:"x² + 7x + 7",key:"c"}],
+        answer:"a", correctNote:"2 + 5 = 7 and 2 × 5 = 10.",
+        slips:[{ifTheyType:"b", say:"The middle term adds (2 + 5 = 7) and the last multiplies (2 × 5 = 10)."}],
+        working:["x × x = x².","2x + 5x = 7x.","2 × 5 = 10.","= x² + 7x + 10."] },
+      { tag:"Expanding",
+        ask:"Expand $(x − 4)^2$.",
+        options:[{label:"x² − 8x + 16",key:"a"},{label:"x² + 16",key:"b"},{label:"x² − 8x − 16",key:"c"}],
+        answer:"a", correctNote:"(a − b)² = a² − 2ab + b².",
+        slips:[{ifTheyType:"b", say:"Don't forget the middle term −2(4)x = −8x, and (−4)² = +16."}],
+        working:["(x − 4)² = x² − 2(4)x + 4².","= x² − 8x + 16."] },
+      { tag:"Expanding",
+        ask:"Expand $(x + 9)(x − 9)$.",
+        options:[{label:"x² − 81",key:"a"},{label:"x² + 81",key:"b"},{label:"x² − 18x − 81",key:"c"}],
+        answer:"a", correctNote:"Difference of two squares.",
+        slips:[{ifTheyType:"c", say:"The middle terms cancel: (x + 9)(x − 9) = x² − 81."}],
+        working:["(a + b)(a − b) = a² − b².","= x² − 81."] }
+    ]
+  },
+
+  /* ===== 5. FACTORISING ===== */
+  { id:"algfactor", name:"Factorising", icon:["factorbr","teal"], summary:"Put expressions back into brackets", sessionSize:5,
+    learn:[
+      {m:["factorbr","teal"], term:"Common factor",
+       def:"Factorising is the reverse of expanding. First take out the highest common factor.",
+       plain:"Find what divides every term, put it outside a bracket, and write what's left inside. $5x^2 − 10x = 5x(x − 2)$.",
+       example:"$6x + 9 = 3(2x + 3)$ and $4x^2 − 8x = 4x(x − 2)$.",
+       checksHead:"Your turn",
+       checks:[{q:"$3x + 12$ factorises to…", options:["3(x + 4)","3(x + 12)","x(3 + 12)"], answer:0, why:"3 is common: 3 × x + 3 × 4."}]},
+      {m:["power","lilac"], term:"Difference of two squares",
+       def:"A square minus a square factorises into a sum times a difference.",
+       plain:"$a^2 − b^2 = (a + b)(a − b)$.",
+       example:"$x^2 − 25 = (x + 5)(x − 5)$ and $9x^2 − 16 = (3x + 4)(3x − 4)$.",
+       checksHead:"Your turn",
+       checks:[{q:"$x^2 − 49$ factorises to…", options:["(x + 7)(x − 7)","(x − 7)²","(x + 49)(x − 1)"], answer:0, why:"7² = 49, so (x + 7)(x − 7)."}]},
+      {m:["steps","blue"], term:"Quadratics x² + bx + c",
+       def:"Find two numbers that multiply to c and add to b.",
+       plain:"Those two numbers go into the brackets. For $x^2 + 7x + 10$, use 2 and 5 (they multiply to 10 and add to 7).",
+       example:"$x^2 + 7x + 12 = (x + 3)(x + 4)$, since 3 × 4 = 12 and 3 + 4 = 7.",
+       checksHead:"Your turn",
+       checks:[{q:"$x^2 + 5x + 6$ factorises to…", options:["(x + 2)(x + 3)","(x + 1)(x + 6)","(x + 5)(x + 6)"], answer:0, why:"2 × 3 = 6 and 2 + 3 = 5."}]}
+    ],
+    questions:[
+      { tag:"Factorising",
+        ask:"Factorise $x^2 − 4$.",
+        options:[{label:"(x + 2)(x − 2)",key:"a"},{label:"(x − 2)²",key:"b"},{label:"(x + 4)(x − 1)",key:"c"}],
+        answer:"a", correctNote:"Difference of two squares, 2² = 4.",
+        slips:[{ifTheyType:"b", say:"A difference of squares gives (x + 2)(x − 2), not a perfect square."}],
+        working:["x² − 4 = x² − 2².","= (x + 2)(x − 2)."] },
+      { tag:"Factorising",
+        ask:"Factorise $x^2 + 7x + 12$.",
+        options:[{label:"(x + 3)(x + 4)",key:"a"},{label:"(x + 2)(x + 6)",key:"b"},{label:"(x + 1)(x + 12)",key:"c"}],
+        answer:"a", correctNote:"3 × 4 = 12 and 3 + 4 = 7.",
+        slips:[{ifTheyType:"b", say:"2 × 6 = 12 but 2 + 6 = 8, not 7. Use 3 and 4."}],
+        working:["Two numbers: multiply to 12, add to 7.","3 and 4 work.","= (x + 3)(x + 4)."] },
+      { tag:"Factorising",
+        ask:"Factorise $x^2 − 2x − 15$.",
+        options:[{label:"(x − 5)(x + 3)",key:"a"},{label:"(x + 5)(x − 3)",key:"b"},{label:"(x − 5)(x − 3)",key:"c"}],
+        answer:"a", correctNote:"−5 × 3 = −15 and −5 + 3 = −2.",
+        slips:[{ifTheyType:"b", say:"5 × −3 = −15 but 5 + (−3) = +2. You need −5 and +3."}],
+        working:["Two numbers: multiply to −15, add to −2.","−5 and +3 work.","= (x − 5)(x + 3)."] },
+      { tag:"Factorising",
+        ask:"Factorise $9x^2 − 16$.",
+        options:[{label:"(3x + 4)(3x − 4)",key:"a"},{label:"(3x − 4)²",key:"b"},{label:"(9x + 16)(x − 1)",key:"c"}],
+        answer:"a", correctNote:"(3x)² = 9x² and 4² = 16.",
+        slips:[{ifTheyType:"b", say:"It's a difference of squares: (3x + 4)(3x − 4)."}],
+        working:["9x² − 16 = (3x)² − 4².","= (3x + 4)(3x − 4)."] },
+      { tag:"Factorising",
+        ask:"Factorise fully $2x^3 − 50x$.",
+        options:[{label:"2x(x + 5)(x − 5)",key:"a"},{label:"2x(x² − 25)",key:"b"},{label:"(2x + 5)(x − 5)",key:"c"}],
+        answer:"a", correctNote:"Take out 2x first, then difference of squares.",
+        slips:[{ifTheyType:"b", say:"Keep going: x² − 25 = (x + 5)(x − 5), so 2x(x + 5)(x − 5)."}],
+        working:["2x³ − 50x = 2x(x² − 25).","x² − 25 = (x + 5)(x − 5).","= 2x(x + 5)(x − 5)."] }
+    ]
+  },
+
+  /* ===== 6. SOLVING EQUATIONS ===== */
+  { id:"algsolve", name:"Solving equations", icon:["equals","lilac"], summary:"Find the value of the letter", sessionSize:5,
+    learn:[
+      {m:["equals","lilac"], term:"Linear equations",
+       def:"Do the same thing to both sides until the letter is on its own.",
+       plain:"Undo + and − first, then undo × and ÷. Whatever you do to one side, do to the other.",
+       example:"$2x + 3 = 11$ → $2x = 8$ → $x = 4$.",
+       checksHead:"Your turn",
+       checks:[{q:"Solve $x + 5 = 12$.", options:["7","17","5"], answer:0, why:"Subtract 5 from both sides: x = 7."}]},
+      {m:["steps","blue"], term:"Letters on both sides",
+       def:"Collect the letter terms on one side and the numbers on the other.",
+       plain:"Move the smaller letter term across, then solve as usual. For a fraction, multiply both sides to clear it.",
+       example:"$5x − 2 = 3x + 8$ → $2x = 10$ → $x = 5$.",
+       checksHead:"Your turn",
+       checks:[{q:"Solve $3x = x + 6$.", options:["3","6","2"], answer:0, why:"3x − x = 6, so 2x = 6 and x = 3."}]}
+    ],
+    questions:[
+      { tag:"Solving equations",
+        ask:"Solve $2x + 3 = 11$.",
+        answer:"4", correctNote:"2x = 8, so x = 4.",
+        slips:[{ifTheyType:"7", say:"Subtract 3 first: 2x = 8, then divide: x = 4."}],
+        working:["2x + 3 = 11.","2x = 8.","x = 4."] },
+      { tag:"Solving equations",
+        ask:"Solve $5x − 7 = 18$.",
+        answer:"5", correctNote:"5x = 25, so x = 5.",
+        slips:[{ifTheyType:"25", say:"Divide by 5: 25 ÷ 5 = 5."}],
+        working:["5x − 7 = 18.","5x = 25.","x = 5."] },
+      { tag:"Solving equations",
+        ask:"Solve $4x + 1 = 2x + 9$.",
+        answer:"4", correctNote:"2x = 8, so x = 4.",
+        slips:[{ifTheyType:"5", say:"4x − 2x = 2x and 9 − 1 = 8, so 2x = 8 and x = 4."}],
+        working:["4x + 1 = 2x + 9.","2x = 8.","x = 4."] },
+      { tag:"Solving equations",
+        ask:"Solve $3(x − 2) = 12$.",
+        answer:"6", correctNote:"Divide by 3 or expand first.",
+        slips:[{ifTheyType:"2", say:"Divide by 3: x − 2 = 4, so x = 6."}],
+        working:["3(x − 2) = 12.","x − 2 = 4.","x = 6."] },
+      { tag:"Solving equations",
+        ask:"Solve $[x/4] = 3$.",
+        answer:"12", correctNote:"Multiply both sides by 4.",
+        slips:[{ifTheyType:"0.75", say:"Multiply both sides by 4: x = 12."}],
+        working:["x ÷ 4 = 3.","x = 3 × 4 = 12."] }
+    ]
+  }
+
+];
+
+
 const TOPICS = [
   /* ---------- Year 9 & 10 topics (newest developed first) ---------- */
+  { id:"algtech", group:"Year 9 & 10", name:"Algebraic techniques", icon:["power","lilac"], badge:"new",
+    blurb:"Like terms, indices, expanding, factorising & equations",
+    note:"tip: these six skills are the backbone of Year 10 algebra - do a quick five whenever you need a warm-up",
+    worksheet:{ file:"M3_Algebra_Worksheet.pdf", pass:"m3m.au" },
+    parts: ALGEBRA },
   { id:"coordgeo", group:"Year 9 & 10", name:"Coordinate geometry", icon:["slope","blue"], badge:"new",
     blurb:"Gradient, line equations, distance, midpoint & more",
     note:"tip: drag the gradient and intercept sliders in the Learn cards to watch the line move",
@@ -2366,8 +2679,6 @@ const TOPICS = [
     blurb:"Earning, spending, tax & best value",
     note:"throughout: 1 year = 52 weeks = 26 fortnights = 12 months",
     parts: LESSONS },
-  { id:"indices9",  group:"Year 9 & 10", name:"Indices & surds",   emoji:"🔢", blurb:"Powers, roots & surd rules" },
-  { id:"trig9",     group:"Year 9 & 10", name:"Pythagoras & trig", emoji:"📐", blurb:"Right-angled triangles" },
   /* ---------- Year 9 & 10 extras (practice & help, added as we go) ---------- */
   { id:"exam", group:"Year 9 & 10", extra:true, name:"Exam practice papers", emoji:"📝", icon:["doc","peach"], unit:"papers",
     blurb:"Mixed papers: indices, trig, area & volume, geometry",
@@ -2427,7 +2738,7 @@ const ICONS={
   ringxy:`<circle cx="52" cy="44" r="15"/><path d="M37 59 h10 v-10"/><line x1="37" y1="59" x2="47" y2="49"/>`,
   hyper:`<path d="M40 30 C42 46 50 48 66 49"/><path d="M56 66 C54 50 46 48 30 47"/>`,
   curves:`<path d="M26 64 Q40 30 54 64"/><path d="M40 66 C54 66 58 44 66 30"/>`,
-  plusminus:`<line x1="33" y1="41" x2="49" y2="41"/><line x1="41" y1="33" x2="41" y2="49"/><line x1="33" y1="60" x2="49" y2="60"/>`,
+  plusminus:`<line x1="40" y1="42" x2="56" y2="42"/><line x1="48" y1="34" x2="48" y2="50"/><line x1="40" y1="61" x2="56" y2="61"/>`,
   asymptote:`<line x1="30" y1="62" x2="66" y2="62" stroke-dasharray="4 3"/><line x1="62" y1="30" x2="62" y2="66" stroke-dasharray="4 3"/><path d="M34 34 C34 50 50 58 58 58"/>`,
   expo:`<path d="M28 66 C52 66 56 56 62 26"/>`,
   grow:`<path d="M32 62 C50 62 54 38 62 30"/><path d="M55 30 H63 V38"/>`,
@@ -2451,7 +2762,12 @@ const ICONS={
   linefn:`<line x1="30" y1="30" x2="30" y2="66"/><line x1="30" y1="66" x2="66" y2="66"/><line x1="30" y1="52" x2="64" y2="32"/><circle cx="30" cy="52" r="3.6" fill="currentColor"/>`,
   line2pt:`<line x1="30" y1="30" x2="30" y2="66"/><line x1="30" y1="66" x2="66" y2="66"/><line x1="34" y1="60" x2="64" y2="34"/><circle cx="40" cy="55" r="3.5" fill="currentColor"/><circle cx="58" cy="39" r="3.5" fill="currentColor"/>`,
   linemid:`<line x1="30" y1="62" x2="66" y2="34"/><circle cx="30" cy="62" r="3.2" fill="currentColor"/><circle cx="66" cy="34" r="3.2" fill="currentColor"/><circle cx="48" cy="48" r="4.2" fill="currentColor"/>`,
-  incline:`<line x1="26" y1="62" x2="68" y2="62"/><line x1="30" y1="62" x2="66" y2="32"/><path d="M48 62 A18 18 0 0 0 44 51" fill="none"/>`
+  incline:`<line x1="26" y1="62" x2="68" y2="62"/><line x1="30" y1="62" x2="66" y2="32"/><path d="M48 62 A18 18 0 0 0 44 51" fill="none"/>`,
+  power:`<rect x="28" y="40" width="23" height="23" rx="4"/><rect x="55" y="27" width="13" height="13" rx="3"/>`,
+  expandbr:`<path d="M43 28 C34 40 34 56 43 68"/><path d="M53 28 C62 40 62 56 53 68"/>`,
+  factorbr:`<path d="M37 28 C46 40 46 56 37 68"/><path d="M59 28 C50 40 50 56 59 68"/><circle cx="48" cy="48" r="3.4" fill="currentColor"/>`,
+  equals:`<line x1="30" y1="42" x2="66" y2="42"/><line x1="30" y1="54" x2="66" y2="54"/>`,
+  subst:`<path d="M30 40 H60"/><path d="M54 34 L60 40 L54 46"/><path d="M66 56 H36"/><path d="M42 50 L36 56 L42 62"/>`
 };
 function icon(spec){
   const name=(spec&&spec[0])||"calendar", t=(spec&&spec[1])||"pink";
@@ -3495,3 +3811,5 @@ document.addEventListener("DOMContentLoaded",()=>{
 </script>
 </body>
 </html>
+
+</body></html>
