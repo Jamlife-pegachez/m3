@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="en-AU">
 <head>
@@ -427,7 +426,7 @@ body{background:var(--paper);color:var(--ink);
     <!-- KO-FI: your support link. To change it later, edit the href below. -->
     <footer class="foot">
       <p class="made">M³, made by <b>Cheryl & Brad</b></p>
-      <p class="kofi-line">Hope M³ helps. If you'd like to say thanks, a coffee helps us build faster.</p>
+      <p class="kofi-line">Hope M³ helps, and if you'd like to say thanks, a coffee lets us build faster.</p>
       <a class="kofi" href="https://ko-fi.com/pegachez" target="_blank" rel="noopener">☕ Say thanks</a>
       <p class="share">Free to use and share, with credit.</p>
     </footer>
@@ -2659,14 +2658,201 @@ const ALGEBRA = [
 ];
 
 
+const LOGS = [
+
+  /* ===== 1. INDEX & LOG FORM ===== */
+  { id:"logform", name:"Index & log form", icon:["subst","blue"], summary:"What a logarithm really is", sessionSize:5,
+    learn:[
+      {m:["subst","blue"], term:"A logarithm is a power",
+       def:"A logarithm answers the question: what power do I raise the base to?",
+       plain:"If $a^x = y$, then $x = logₐ y$. The log IS the exponent. $log₂ 8$ asks 'what power of 2 gives 8?', and since $2^3 = 8$, $log₂ 8 = 3$.",
+       example:"$10^4 = 10000$ becomes $log₁₀ 10000 = 4$.",
+       checksHead:"Your turn",
+       checks:[{q:"$2^5 = 32$ written in log form is…", options:["log₂ 32 = 5","log₅ 32 = 2","log₂ 5 = 32"], answer:0, why:"The base stays 2, the power 5 is the log."}]},
+      {m:["equals","teal"], term:"Back to index form",
+       def:"To undo a log, rewrite it as a power.",
+       plain:"$logₐ y = x$ means $a^x = y$. So $log₃ 81 = 4$ means $3^4 = 81$.",
+       example:"$log₅ x = 2$ means $x = 5^2 = 25$.",
+       checksHead:"Your turn",
+       checks:[{q:"$log₄ 64 = 3$ written in index form is…", options:["4^3 = 64","3^4 = 64","64^3 = 4"], answer:0, why:"base 4, power 3, gives 64."}]}
+    ],
+    questions:[
+      { tag:"Index & log form",
+        ask:"Write $2^6 = 64$ in log form.",
+        options:[{label:"log₂ 64 = 6",key:"a"},{label:"log₆ 64 = 2",key:"b"},{label:"log₂ 6 = 64",key:"c"}],
+        answer:"a", correctNote:"Base 2, and the power 6 is the log.",
+        slips:[{ifTheyType:"b", say:"The base is 2 (the number being raised), so log₂ 64 = 6."}],
+        working:["a^x = y becomes log of y, base a, = x.","2^6 = 64 → log₂ 64 = 6."] },
+      { tag:"Index & log form",
+        ask:"If $log₂ 8 = x$, find x.",
+        answer:"3", correctNote:"2³ = 8.",
+        slips:[{ifTheyType:"4", say:"2⁴ = 16. The power that gives 8 is 3."}],
+        working:["log₂ 8 asks: 2 to what power is 8?","2³ = 8, so x = 3."] },
+      { tag:"Index & log form",
+        ask:"If $log₃ 81 = x$, find x.",
+        answer:"4", correctNote:"3⁴ = 81.",
+        slips:[{ifTheyType:"3", say:"3³ = 27. You need 3⁴ = 81, so x = 4."}],
+        working:["3 to what power is 81?","3⁴ = 81, so x = 4."] },
+      { tag:"Index & log form",
+        ask:"Write $log₅ 25 = 2$ in index form.",
+        options:[{label:"5² = 25",key:"a"},{label:"2⁵ = 25",key:"b"},{label:"25² = 5",key:"c"}],
+        answer:"a", correctNote:"base 5, power 2.",
+        slips:[{ifTheyType:"b", say:"The base 5 is raised to the power 2: 5² = 25."}],
+        working:["logₐ y = x means a^x = y.","log₅ 25 = 2 → 5² = 25."] },
+      { tag:"Index & log form",
+        ask:"If $log₂ x = 5$, find x.",
+        answer:"32", correctNote:"x = 2⁵.",
+        slips:[{ifTheyType:"10", say:"Rewrite in index form: x = 2⁵ = 32."}],
+        working:["log₂ x = 5 means x = 2⁵.","= 32."] }
+    ]
+  },
+
+  /* ===== 2. EVALUATING LOGS ===== */
+  { id:"logeval", name:"Evaluating logs", icon:["search","teal"], summary:"Work out the value", sessionSize:5,
+    learn:[
+      {m:["search","teal"], term:"Finding the value",
+       def:"Ask: what power of the base gives this number?",
+       plain:"$log₃ 9 = 2$ because $3^2 = 9$. If the number is a neat power of the base, the log is a whole number.",
+       example:"$log₂ 16 = 4$ and $log₅ 125 = 3$.",
+       checksHead:"Your turn",
+       checks:[{q:"$log₄ 16$ equals…", options:["2","4","8"], answer:0, why:"4² = 16."}]},
+      {m:["equals","lilac"], term:"Two results to know",
+       def:"A log of its own base is 1, and a log of 1 is 0.",
+       plain:"$logₐ a = 1$ (because $a^1 = a$) and $logₐ 1 = 0$ (because $a^0 = 1$).",
+       example:"$log₇ 7 = 1$ and $log₉ 1 = 0$.",
+       checksHead:"Your turn",
+       checks:[{q:"$log₆ 1$ equals…", options:["0","1","6"], answer:0, why:"Any base to the power 0 is 1, so the log of 1 is 0."}]}
+    ],
+    questions:[
+      { tag:"Evaluating logs", ask:"Evaluate $log₂ 8$.", answer:"3", correctNote:"2³ = 8.",
+        slips:[{ifTheyType:"4", say:"2⁴ = 16. 2³ = 8, so the answer is 3."}], working:["2 to what power is 8?","2³ = 8, so log₂ 8 = 3."] },
+      { tag:"Evaluating logs", ask:"Evaluate $log₁₀ 1000$.", answer:"3", correctNote:"10³ = 1000.",
+        slips:[{ifTheyType:"1000", say:"The answer is the power: 10³ = 1000, so log₁₀ 1000 = 3."}], working:["10 to what power is 1000?","10³ = 1000, so the log is 3."] },
+      { tag:"Evaluating logs", ask:"Evaluate $log₅ 1$.", answer:"0", correctNote:"Any log of 1 is 0.",
+        slips:[{ifTheyType:"1", say:"A log of 1 is always 0, since 5⁰ = 1."}], working:["5 to what power is 1?","5⁰ = 1, so log₅ 1 = 0."] },
+      { tag:"Evaluating logs", ask:"Evaluate $log₇ 7$.", answer:"1", correctNote:"A log of its own base is 1.",
+        slips:[{ifTheyType:"7", say:"7¹ = 7, so log₇ 7 = 1."}], working:["7 to what power is 7?","7¹ = 7, so the log is 1."] },
+      { tag:"Evaluating logs", ask:"Evaluate $log₃ 81$.",
+        options:[{label:"4",key:"a"},{label:"3",key:"b"},{label:"27",key:"c"}],
+        answer:"a", correctNote:"3⁴ = 81.",
+        slips:[{ifTheyType:"b", say:"3³ = 27, not 81. 3⁴ = 81, so the answer is 4."}], working:["3 to what power is 81?","3⁴ = 81, so log₃ 81 = 4."] }
+    ]
+  },
+
+  /* ===== 3. PRODUCT & QUOTIENT LAWS ===== */
+  { id:"logprod", name:"Product & quotient laws", icon:["plusminus","lilac"], summary:"Logs turn × into + and ÷ into −", sessionSize:5,
+    learn:[
+      {m:["plusminus","lilac"], term:"Adding logs (product law)",
+       def:"Multiplying inside a log becomes adding the logs.",
+       plain:"$logₐ(xy) = logₐ x + logₐ y$, as long as the base is the same.",
+       example:"$log₆ 4 + log₆ 9 = log₆ 36 = 2$.",
+       checksHead:"Your turn",
+       checks:[{q:"$log₂ 5 + log₂ 3$ equals…", options:["log₂ 15","log₂ 8","log₂ 2"], answer:0, why:"Same base, so multiply inside: 5 × 3 = 15."}]},
+      {m:["divide","blue"], term:"Subtracting logs (quotient law)",
+       def:"Dividing inside a log becomes subtracting the logs.",
+       plain:"$logₐ(x ÷ y) = logₐ x − logₐ y$.",
+       example:"$log₂ 40 − log₂ 5 = log₂ 8 = 3$.",
+       checksHead:"Your turn",
+       checks:[{q:"$log₁₀ 50 − log₁₀ 5$ equals…", options:["log₁₀ 10","log₁₀ 45","log₁₀ 55"], answer:0, why:"Divide inside: 50 ÷ 5 = 10."}]}
+    ],
+    questions:[
+      { tag:"Log laws", ask:"Simplify $log₅ 2 + log₅ 3$ to a single log.",
+        options:[{label:"log₅ 6",key:"a"},{label:"log₅ 5",key:"b"},{label:"log₅ 1",key:"c"}],
+        answer:"a", correctNote:"Adding logs multiplies inside: 2 × 3 = 6.",
+        slips:[{ifTheyType:"b", say:"Multiply the numbers inside, don't add them: 2 × 3 = 6."}], working:["log₅ 2 + log₅ 3 = log₅ (2 × 3).","= log₅ 6."] },
+      { tag:"Log laws", ask:"Evaluate $log₆ 4 + log₆ 9$.", answer:"2", correctNote:"log₆ 36 = 2.",
+        slips:[{ifTheyType:"13", say:"Combine first: log₆ (4 × 9) = log₆ 36 = 2."}], working:["= log₆ (4 × 9) = log₆ 36.","6² = 36, so = 2."] },
+      { tag:"Log laws", ask:"Simplify $log₃ 20 − log₃ 4$ to a single log.",
+        options:[{label:"log₃ 5",key:"a"},{label:"log₃ 16",key:"b"},{label:"log₃ 24",key:"c"}],
+        answer:"a", correctNote:"Subtracting logs divides inside: 20 ÷ 4 = 5.",
+        slips:[{ifTheyType:"b", say:"Divide the numbers inside, don't subtract them: 20 ÷ 4 = 5."}], working:["log₃ 20 − log₃ 4 = log₃ (20 ÷ 4).","= log₃ 5."] },
+      { tag:"Log laws", ask:"Evaluate $log₂ 40 − log₂ 5$.", answer:"3", correctNote:"log₂ 8 = 3.",
+        slips:[{ifTheyType:"35", say:"Combine first: log₂ (40 ÷ 5) = log₂ 8 = 3."}], working:["= log₂ (40 ÷ 5) = log₂ 8.","2³ = 8, so = 3."] },
+      { tag:"Log laws", ask:"Evaluate $log₁₀ 2 + log₁₀ 5$.", answer:"1", correctNote:"log₁₀ 10 = 1.",
+        slips:[{ifTheyType:"7", say:"Combine first: log₁₀ (2 × 5) = log₁₀ 10 = 1."}], working:["= log₁₀ (2 × 5) = log₁₀ 10.","= 1."] }
+    ]
+  },
+
+  /* ===== 4. THE POWER RULE ===== */
+  { id:"logpow", name:"The power rule", icon:["power","blue"], summary:"Bring the index out the front", sessionSize:5,
+    learn:[
+      {m:["power","blue"], term:"Kickdown rule",
+       def:"A power inside a log comes out the front as a multiplier.",
+       plain:"$logₐ(x^n) = n · logₐ x$. This is often called the kickdown rule.",
+       example:"$log₅ 25^3 = 3 × log₅ 25 = 3 × 2 = 6$.",
+       checksHead:"Your turn",
+       checks:[{q:"$log₂ 3^4$ equals…", options:["4 log₂ 3","log₂ 12","3 log₂ 4"], answer:0, why:"The power 4 comes out the front."}]},
+      {m:["equals","teal"], term:"Using it to evaluate",
+       def:"Rewrite the number as a power of the base, then kick the index down.",
+       plain:"$log₂ 16 = log₂ 2^4 = 4 × log₂ 2 = 4$.",
+       example:"$log₃ 9^5 = 5 × log₃ 9 = 5 × 2 = 10$.",
+       checksHead:"Your turn",
+       checks:[{q:"$log₃ 9^5$ equals…", options:["10","5","45"], answer:0, why:"log₃ 9 = 2, times 5 = 10."}]}
+    ],
+    questions:[
+      { tag:"Power rule", ask:"Write $log₇ 5^3$ without a power.",
+        options:[{label:"3 log₇ 5",key:"a"},{label:"log₇ 15",key:"b"},{label:"5 log₇ 3",key:"c"}],
+        answer:"a", correctNote:"The index 3 comes out the front.",
+        slips:[{ifTheyType:"b", say:"The power comes out front as a multiplier: 3 log₇ 5."}], working:["log₇ 5³ = 3 × log₇ 5."] },
+      { tag:"Power rule", ask:"Evaluate $log₂ 16^2$.", answer:"8", correctNote:"log₂ 16 = 4, times 2 = 8.",
+        slips:[{ifTheyType:"4", say:"Bring the 2 down: 2 × log₂ 16 = 2 × 4 = 8."}], working:["log₂ 16² = 2 × log₂ 16.","= 2 × 4 = 8."] },
+      { tag:"Power rule", ask:"Evaluate $log₅ 25^3$.", answer:"6", correctNote:"log₅ 25 = 2, times 3 = 6.",
+        slips:[{ifTheyType:"2", say:"Bring the 3 down: 3 × log₅ 25 = 3 × 2 = 6."}], working:["log₅ 25³ = 3 × log₅ 25.","= 3 × 2 = 6."] },
+      { tag:"Power rule", ask:"Write $2 log₁₀ x$ as a single logarithm.",
+        options:[{label:"log₁₀ x²",key:"a"},{label:"log₁₀ 2x",key:"b"},{label:"(log₁₀ x)²",key:"c"}],
+        answer:"a", correctNote:"A multiplier out front goes back as a power.",
+        slips:[{ifTheyType:"b", say:"The 2 goes back as a power, not a coefficient: log₁₀ x²."}], working:["2 log₁₀ x = log₁₀ x².","(the multiplier becomes the index)"] },
+      { tag:"Power rule", ask:"Evaluate $log₂ 4^5$.", answer:"10", correctNote:"log₂ 4 = 2, times 5 = 10.",
+        slips:[{ifTheyType:"2", say:"Bring the 5 down: 5 × log₂ 4 = 5 × 2 = 10."}], working:["log₂ 4⁵ = 5 × log₂ 4.","= 5 × 2 = 10."] }
+    ]
+  },
+
+  /* ===== 5. SOLVING EQUATIONS ===== */
+  { id:"logsolve", name:"Solving equations", icon:["equals","teal"], summary:"Find x in index and log equations", sessionSize:5,
+    learn:[
+      {m:["equals","teal"], term:"Exponential equations",
+       def:"Make the bases match, then the powers must be equal.",
+       plain:"If $2^x = 16$, write 16 as $2^4$, so $x = 4$. (If the bases can't be matched, take logs of both sides.)",
+       example:"$3^x = 81 = 3^4$, so $x = 4$.",
+       checksHead:"Your turn",
+       checks:[{q:"Solve $2^x = 32$.", options:["5","16","6"], answer:0, why:"32 = 2⁵, so x = 5."}]},
+      {m:["subst","blue"], term:"Log equations",
+       def:"Rewrite in index form to undo the log.",
+       plain:"If $logₐ x = n$, then $x = a^n$.",
+       example:"$log₃ x = 2$ → $x = 3^2 = 9$.",
+       checksHead:"Your turn",
+       checks:[{q:"Solve $log₂ x = 4$.", options:["16","8","6"], answer:0, why:"x = 2⁴ = 16."}]}
+    ],
+    questions:[
+      { tag:"Solving", ask:"Solve $2^x = 16$.", answer:"4", correctNote:"16 = 2⁴.",
+        slips:[{ifTheyType:"8", say:"16 = 2⁴, not 2⁸. So x = 4."}], working:["2^x = 16 = 2⁴.","x = 4."] },
+      { tag:"Solving", ask:"Solve $5^x = 125$.", answer:"3", correctNote:"125 = 5³.",
+        slips:[{ifTheyType:"25", say:"125 = 5³, so x = 3."}], working:["5^x = 125 = 5³.","x = 3."] },
+      { tag:"Solving", ask:"Solve $log₃ x = 2$.", answer:"9", correctNote:"x = 3².",
+        slips:[{ifTheyType:"6", say:"Rewrite in index form: x = 3² = 9."}], working:["log₃ x = 2 means x = 3².","x = 9."] },
+      { tag:"Solving", ask:"Solve $log₂ x = 5$.", answer:"32", correctNote:"x = 2⁵.",
+        slips:[{ifTheyType:"10", say:"Index form: x = 2⁵ = 32."}], working:["log₂ x = 5 means x = 2⁵.","x = 32."] },
+      { tag:"Solving", ask:"Solve $10^x = 1000$.", answer:"3", correctNote:"1000 = 10³.",
+        slips:[{ifTheyType:"100", say:"1000 = 10³, so x = 3."}], working:["10^x = 1000 = 10³.","x = 3."] }
+    ]
+  }
+
+];
+
+
 const TOPICS = [
   /* ---------- Year 9 & 10 topics (newest developed first) ---------- */
-  { id:"algtech", group:"Year 9 & 10", name:"Algebraic techniques", icon:["power","lilac"], badge:"new",
+  { id:"logs910", group:"Year 9 & 10", name:"Logarithms", icon:["expo","lilac"],
+    blurb:"What logs are, the log laws & solving",
+    note:"tip: a logarithm is just an exponent - it answers 'what power?'",
+    worksheet:{ file:"M3_Logarithms_Worksheet.pdf", pass:"m3m.au" },
+    parts: LOGS },
+  { id:"algtech", group:"Year 9 & 10", name:"Algebraic techniques", icon:["power","lilac"],
     blurb:"Like terms, indices, expanding, factorising & equations",
     note:"tip: these six skills are the backbone of Year 10 algebra - do a quick five whenever you need a warm-up",
     worksheet:{ file:"M3_Algebra_Worksheet.pdf", pass:"m3m.au" },
     parts: ALGEBRA },
-  { id:"coordgeo", group:"Year 9 & 10", name:"Coordinate geometry", icon:["slope","blue"], badge:"new",
+  { id:"coordgeo", group:"Year 9 & 10", name:"Coordinate geometry", icon:["slope","blue"],
     blurb:"Gradient, line equations, distance, midpoint & more",
     note:"tip: drag the gradient and intercept sliders in the Learn cards to watch the line move",
     worksheet:{ file:"M3_Coordinate_Geometry_Worksheet.pdf", pass:"m3m.au" },
@@ -2689,11 +2875,16 @@ const TOPICS = [
     note:"The whole secret: find the word 'from', put your pen there, draw North, and sweep clockwise. Start with 'Which angle is it?'",
     parts: BEARINGS },
 
+  { id:"logs11", group:"Year 11", name:"Logarithms", icon:["expo","lilac"],
+    blurb:"What logs are, the log laws & solving",
+    note:"tip: a logarithm is just an exponent - it answers 'what power?'",
+    worksheet:{ file:"M3_Logarithms_Worksheet.pdf", pass:"m3m.au" },
+    parts: LOGS },
   { id:"y11", group:"Year 11", name:"More topics", emoji:"🧮", blurb:"Added as we go" },
 
   { id:"adv",  group:"Year 12 · Advanced",    name:"More topics", emoji:"🧮", blurb:"Added as we go" },
   { id:"ext1", group:"Year 12 · Extension 1", name:"More topics", emoji:"🧮", blurb:"Added as we go" },
-  { id:"complex", group:"Year 12 · Extension 2", name:"Complex Numbers", emoji:"🔷", icon:["iunit","blue"], badge:"new",
+  { id:"complex", group:"Year 12 · Extension 2", name:"Complex Numbers", emoji:"🔷", icon:["iunit","blue"],
     blurb:"From √−1 to conjugates & division",
     note:"Brand new. Work top to bottom, each part builds on the one before. No background needed, come as you are.",
     parts: COMPLEX },
@@ -3811,5 +4002,3 @@ document.addEventListener("DOMContentLoaded",()=>{
 </script>
 </body>
 </html>
-
-</body></html>
