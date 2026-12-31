@@ -142,7 +142,7 @@ body{background:var(--paper);color:var(--ink);
 .exp-hint{font-size:13px;color:var(--ink-soft);margin:10px 2px 0;text-align:center}
 .q-plot{display:block;margin:2px auto;background:#fff;border:1px solid var(--line);border-radius:12px;max-width:100%;height:auto}
 .eqn{display:block;text-align:center;font-family:'Inconsolata',monospace;font-size:19px;font-weight:600;color:var(--plum);background:#F2F6FC;border:1px solid #DBE6F5;border-radius:12px;padding:11px 16px;margin:14px auto;width:max-content;max-width:100%;white-space:nowrap;overflow-x:auto}
-.eqn i,.mi i,.q-ask i,.lc-plain i,.exp-eq i,.match-opt i,.match-q i{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:700}
+.eqn i,.mi i,.q-ask i,.lc-plain i,.exp-eq i,.match-opt i,.match-q i,.fb-body i,.fb-body .mono i{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:700}
 .mi{font-family:'Inconsolata',monospace;color:var(--plum);font-weight:600;white-space:nowrap}
 .nb{white-space:nowrap}
 .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;line-height:1.05}
@@ -505,7 +505,7 @@ body{background:var(--paper);color:var(--ink);
       <button class="btn btn-next" onclick="goParts()">Pick another part</button>
     </div>
     <div class="res-kofi">
-      <p>Hope that helped. M³ is free and always will be. If you'd like to say thanks, a coffee is lovely, but never expected.</p>
+      <p>Hope that helped. If you'd like to say thanks, a coffee lets us build faster.</p>
       <a class="kofi" href="https://ko-fi.com/pegachez" target="_blank" rel="noopener">☕ Say thanks</a>
     </div>
   </section>
@@ -2840,8 +2840,1269 @@ const LOGS = [
 ];
 
 
+const SIMEQ = [
+
+  /* ===== 1. SOLVING GRAPHICALLY (Yr 9) ===== */
+  { id:"simgraph", name:"Solving graphically", icon:["cross2","blue"], summary:"The point where the lines cross", sessionSize:5,
+    learn:[
+      {m:["cross2","blue"], term:"The point of intersection",
+       def:"Solving two equations simultaneously means finding the one point that satisfies both of them.",
+       plain:"On a graph, that point is where the two lines cross. Its coordinates give the solution: the x-value and the y-value that work in both equations.",
+       example:"If two lines cross at $(2, 3)$, then $x = 2$ and $y = 3$ solve both equations.",
+       checksHead:"Your turn",
+       checks:[{q:"The solution to two simultaneous equations is where their graphs…", options:["cross (intersect)","are parallel","meet the y-axis"], answer:0, why:"The crossing point satisfies both equations."}]},
+      {m:["subst","teal"], term:"Checking a solution",
+       def:"The solution point must make BOTH equations true.",
+       plain:"Substitute the point into each equation. If it fits only one, it isn't the solution.",
+       example:"Does $(1, 4)$ fit $y = 3x + 1$? $4 = 3(1) + 1 = 4$. Yes.",
+       checksHead:"Your turn",
+       checks:[{q:"Two lines cross at $(5, 2)$. The solution is…", options:["x = 5, y = 2","x = 2, y = 5","x = 7"], answer:0, why:"The x-coordinate is 5 and the y-coordinate is 2."}]}
+    ],
+    questions:[
+      { tag:"Graphically", ask:"Two lines meet at the point $(4, 1)$. The solution to the pair is…",
+        options:[{label:"x = 4, y = 1",key:"a"},{label:"x = 1, y = 4",key:"b"},{label:"x = 5",key:"c"}],
+        answer:"a", correctNote:"Read x then y from the point.",
+        slips:[{ifTheyType:"b", say:"The first coordinate is x: so x = 4, y = 1."}], working:["The crossing point is (4, 1).","So x = 4 and y = 1."] },
+      { tag:"Graphically", ask:"Solving a pair of equations simultaneously means finding the point that…",
+        options:[{label:"satisfies both equations",key:"a"},{label:"satisfies either equation",key:"b"},{label:"is on the x-axis",key:"c"}],
+        answer:"a", correctNote:"Both, at the same time.",
+        slips:[{ifTheyType:"b", say:"It must satisfy BOTH equations at once."}], working:["Simultaneous = true for both equations together."] },
+      { tag:"Graphically", ask:"The lines $y = x$ and $y = 6$ cross where $x$ = ?",
+        answer:"6", correctNote:"y = 6 and y = x, so x = 6.",
+        slips:[{ifTheyType:"0", say:"On y = x, when y = 6 then x = 6 too."}], working:["y = 6 and y = x.","So x = 6, giving (6, 6)."] },
+      { tag:"Graphically", ask:"Two lines cross where $x = 3$. If one line is $y = 2x$, find $y$ at that point.",
+        answer:"6", correctNote:"y = 2(3) = 6.",
+        slips:[{ifTheyType:"3", say:"Substitute x = 3 into y = 2x: y = 6."}], working:["y = 2x = 2(3).","= 6."] },
+      { tag:"Graphically", ask:"Which point lies on BOTH $y = x + 2$ and $y = 2x$?",
+        options:[{label:"(2, 4)",key:"a"},{label:"(1, 2)",key:"b"},{label:"(3, 4)",key:"c"}],
+        answer:"a", correctNote:"(2, 4): 4 = 2 + 2 and 4 = 2 × 2.",
+        slips:[{ifTheyType:"b", say:"(1, 2) fits y = 2x but not y = x + 2 (which needs 3). Try (2, 4)."}], working:["Test (2, 4): 2 + 2 = 4 ✓ and 2 × 2 = 4 ✓.","It satisfies both."] }
+    ]
+  },
+
+  /* ===== 2. SUBSTITUTION (Yr 9) ===== */
+  { id:"simsub", name:"Substitution method", icon:["subst","teal"], summary:"Swap one equation into the other", sessionSize:5,
+    learn:[
+      {m:["subst","teal"], term:"The substitution method",
+       def:"Make one pronumeral the subject, then substitute it into the other equation.",
+       plain:"With one letter on its own, replace it in the second equation so only one letter is left, then solve.",
+       example:"$y = 2x$ and $x + y = 9$: substitute to get $x + 2x = 9$, so $3x = 9$, $x = 3$, then $y = 6$.",
+       checksHead:"Your turn",
+       checks:[{q:"In $y = x + 1$ and $y = 5$, substitution gives…", options:["x + 1 = 5","x = 5 + 1","x = 5"], answer:0, why:"Replace y with 5 in y = x + 1."}]},
+      {m:["steps","blue"], term:"Finish the point",
+       def:"After finding one value, substitute it back to find the other.",
+       plain:"Solve for the first letter, then put it into either equation for the second.",
+       example:"$x = 3$ in $y = 2x$ gives $y = 6$, so the solution is $(3, 6)$.",
+       checksHead:"Your turn",
+       checks:[{q:"If $x = 4$ and $y = x − 1$, then $y$ =", options:["3","5","4"], answer:0, why:"y = 4 − 1 = 3."}]}
+    ],
+    questions:[
+      { tag:"Substitution", ask:"Solve $y = 3x$ and $x + y = 8$. Find $x$.",
+        answer:"2", correctNote:"x + 3x = 8, so 4x = 8.",
+        slips:[{ifTheyType:"8", say:"Substitute: x + 3x = 4x = 8, so x = 2."}], working:["x + 3x = 8.","4x = 8, x = 2."] },
+      { tag:"Substitution", ask:"Solve $y = x + 4$ and $y = 3x$. Find $x$.",
+        answer:"2", correctNote:"x + 4 = 3x.",
+        slips:[{ifTheyType:"4", say:"x + 4 = 3x gives 4 = 2x, so x = 2."}], working:["x + 4 = 3x.","4 = 2x, x = 2."] },
+      { tag:"Substitution", ask:"Solve $y = 2x − 1$ and $y = x + 3$. Find $x$.",
+        answer:"4", correctNote:"2x − 1 = x + 3.",
+        slips:[{ifTheyType:"3", say:"2x − 1 = x + 3 gives x = 4."}], working:["2x − 1 = x + 3.","x = 4."] },
+      { tag:"Substitution", ask:"Solve $y = x$ and $x + y = 10$. The solution is…",
+        options:[{label:"(5, 5)",key:"a"},{label:"(10, 0)",key:"b"},{label:"(2, 8)",key:"c"}],
+        answer:"a", correctNote:"x + x = 10, so x = 5 and y = 5.",
+        slips:[{ifTheyType:"b", say:"Since y = x, x + x = 10 gives x = 5, y = 5."}], working:["x + x = 10.","2x = 10, x = 5, y = 5."] },
+      { tag:"Substitution", ask:"Solve $x = y + 2$ and $2x + y = 10$. Find $y$.",
+        answer:"2", correctNote:"2(y + 2) + y = 10.",
+        slips:[{ifTheyType:"4", say:"2(y + 2) + y = 3y + 4 = 10, so y = 2."}], working:["2(y + 2) + y = 10.","3y + 4 = 10, y = 2."] }
+    ]
+  },
+
+  /* ===== 3. ELIMINATION (Yr 9) ===== */
+  { id:"simelim", name:"Elimination method", icon:["plusminus","lilac"], summary:"Add or subtract to cancel a letter", sessionSize:5,
+    learn:[
+      {m:["plusminus","lilac"], term:"The elimination method",
+       def:"Add or subtract the two equations so one pronumeral cancels.",
+       plain:"If a variable has matching terms, subtract to remove it; if the signs are opposite, add.",
+       example:"$x + y = 7$ and $x − y = 1$. Add them: $2x = 8$, so $x = 4$, then $y = 3$.",
+       checksHead:"Your turn",
+       checks:[{q:"$x + y = 10$ and $x − y = 2$. Adding gives…", options:["2x = 12","2y = 12","x = 12"], answer:0, why:"The y terms cancel, leaving 2x = 12."}]},
+      {m:["steps","blue"], term:"Match first if needed",
+       def:"Multiply an equation so a pair of terms line up, then eliminate.",
+       plain:"Once one variable's coefficients match, add or subtract to cancel it.",
+       example:"$2x + y = 8$ and $x + y = 5$. Subtract: $x = 3$, then $y = 2$.",
+       checksHead:"Your turn",
+       checks:[{q:"$3x + 2y = 12$ and $3x + y = 9$. Subtracting gives…", options:["y = 3","2y = 3","6x = 21"], answer:0, why:"The 3x terms cancel: 2y − y = 3."}]}
+    ],
+    questions:[
+      { tag:"Elimination", ask:"Solve $x + y = 9$ and $x − y = 3$ by elimination. Find $x$.",
+        answer:"6", correctNote:"Add: 2x = 12.",
+        slips:[{ifTheyType:"3", say:"Add the equations: 2x = 12, so x = 6."}], working:["Add: 2x = 12.","x = 6."] },
+      { tag:"Elimination", ask:"Solve $2x + y = 7$ and $x + y = 4$. Find $x$.",
+        answer:"3", correctNote:"Subtract: x = 3.",
+        slips:[{ifTheyType:"4", say:"Subtract the equations: x = 3."}], working:["Subtract: (2x + y) − (x + y) = 7 − 4.","x = 3."] },
+      { tag:"Elimination", ask:"Solve $x + y = 10$ and $x − y = 4$. Find $y$.",
+        answer:"3", correctNote:"Subtract: 2y = 6.",
+        slips:[{ifTheyType:"7", say:"7 is x. Subtracting gives 2y = 6, so y = 3."}], working:["Subtract: 2y = 6.","y = 3."] },
+      { tag:"Elimination", ask:"Solve $3x + y = 11$ and $x + y = 5$. The solution is…",
+        options:[{label:"(3, 2)",key:"a"},{label:"(2, 3)",key:"b"},{label:"(4, 1)",key:"c"}],
+        answer:"a", correctNote:"Subtract: 2x = 6, x = 3, y = 2.",
+        slips:[{ifTheyType:"b", say:"Subtracting gives 2x = 6, so x = 3 and y = 2."}], working:["Subtract: 2x = 6.","x = 3, then y = 2."] },
+      { tag:"Elimination", ask:"Solve $2x + 3y = 13$ and $2x + y = 7$. Find $y$.",
+        answer:"3", correctNote:"Subtract: 2y = 6.",
+        slips:[{ifTheyType:"6", say:"2y = 6, so divide: y = 3."}], working:["Subtract: 2y = 6.","y = 3."] }
+    ]
+  },
+
+  /* ===== 4. WORD PROBLEMS (Yr 9) ===== */
+  { id:"simword", name:"Word problems", icon:["note","blue"], summary:"Turn the words into two equations", sessionSize:5,
+    learn:[
+      {m:["note","blue"], term:"Setting up two equations",
+       def:"Name the unknowns, then turn each sentence into an equation.",
+       plain:"Two unknowns need two equations. 'Sum' means add; 'difference' means subtract; 'twice' means × 2.",
+       example:"Two numbers add to 10 and differ by 4: $x + y = 10$ and $x − y = 4$. Solving gives $x = 7$, $y = 3$.",
+       checksHead:"Your turn",
+       checks:[{q:"'The sum of two numbers is 12' becomes…", options:["x + y = 12","x − y = 12","xy = 12"], answer:0, why:"'Sum' means add the two numbers."}]},
+      {m:["steps","teal"], term:"Solve, then answer",
+       def:"Solve the pair, then state the answer in the context of the question.",
+       plain:"Choose substitution or elimination, solve, and check it makes sense.",
+       example:"3 pens + 2 pencils = $13 and 1 pen + 2 pencils = $7. Subtract: 2 pens = $6, so a pen is $3.",
+       checksHead:"Your turn",
+       checks:[{q:"'A length is 5 more than a width' becomes…", options:["l = w + 5","l = 5w","l + w = 5"], answer:0, why:"'5 more than' means add 5 to the width."}]}
+    ],
+    questions:[
+      { tag:"Word problems", ask:"Two numbers have a sum of 20 and a difference of 6. Find the larger number.",
+        answer:"13", correctNote:"x + y = 20, x − y = 6 → x = 13.",
+        slips:[{ifTheyType:"7", say:"7 is the smaller. Adding the equations: 2x = 26, so the larger is 13."}], working:["x + y = 20, x − y = 6.","Add: 2x = 26, x = 13."] },
+      { tag:"Word problems", ask:"The sum of two numbers is 15 and the larger is twice the smaller. Find the smaller number.",
+        answer:"5", correctNote:"s + 2s = 15, so 3s = 15.",
+        slips:[{ifTheyType:"10", say:"10 is the larger. The smaller is 5 (since 3s = 15)."}], working:["s + 2s = 15.","3s = 15, s = 5."] },
+      { tag:"Word problems", ask:"3 coffees and 2 teas cost $19; 1 coffee and 2 teas cost $11. Find the price of a coffee, in dollars.",
+        answer:"4", correctNote:"Subtract: 2 coffees = $8.",
+        slips:[{ifTheyType:"8", say:"That's two coffees. One coffee is $4."}], working:["Subtract the equations: 2 coffees = $8.","One coffee = $4."] },
+      { tag:"Word problems", ask:"A rectangle's length is 5 more than its width. As an equation this is…",
+        options:[{label:"l = w + 5",key:"a"},{label:"l = 5w",key:"b"},{label:"l + w = 5",key:"c"}],
+        answer:"a", correctNote:"'5 more than the width' = w + 5.",
+        slips:[{ifTheyType:"b", say:"'5 more than' adds 5, it doesn't multiply: l = w + 5."}], working:["Length is 5 more than width.","l = w + 5."] },
+      { tag:"Word problems", ask:"Two numbers have a sum of 30, and one is 4 times the other. Find the larger number.",
+        answer:"24", correctNote:"s + 4s = 30, so s = 6 and larger = 24.",
+        slips:[{ifTheyType:"6", say:"6 is the smaller. The larger is 4 × 6 = 24."}], working:["s + 4s = 30.","5s = 30, s = 6, larger = 24."] }
+    ]
+  },
+
+  /* ===== 5. LINE & CURVE INTERSECTIONS (Yr 10) ===== */
+  { id:"simcurve", name:"Line & curve intersections", icon:["parab","lilac"], summary:"Where a line meets a curve", sessionSize:5,
+    learn:[
+      {m:["parab","lilac"], term:"Equating the expressions",
+       def:"To find where two graphs meet, set their expressions equal and solve.",
+       plain:"For $y = $ curve and $y = $ line, put the right-hand sides equal, solve for x, then find y. A line can cut a curve in two points, one, or none.",
+       example:"$y = x^2$ and $y = x + 2$: $x^2 = x + 2$, so $x^2 − x − 2 = 0$, $(x − 2)(x + 1) = 0$, giving $x = 2$ or $x = −1$.",
+       checksHead:"Your turn",
+       checks:[{q:"To find where $y = x^2$ meets $y = 9$, solve…", options:["x² = 9","x = 9","2x = 9"], answer:0, why:"Set the expressions equal: x² = 9."}]},
+      {m:["plusminus","teal"], term:"Two answers, or one, or none",
+       def:"Squaring often gives two solutions, so a line can meet a parabola twice.",
+       plain:"When you reach $x^2 = k$, remember $x = ±√k$ (both the positive and negative root).",
+       example:"$x^2 = 4$ gives $x = 2$ or $x = −2$, so two points: $(2, 4)$ and $(−2, 4)$.",
+       checksHead:"Your turn",
+       checks:[{q:"$x^2 = 25$ gives $x$ =", options:["±5","5","25"], answer:0, why:"Both +5 and −5 square to 25."}]}
+    ],
+    questions:[
+      { tag:"Line & curve", ask:"Where does $y = x^2$ meet $y = x + 2$? Solving $x^2 − x − 2 = 0$, the x-values are…",
+        options:[{label:"x = 2 or x = −1",key:"a"},{label:"x = 1 or x = 2",key:"b"},{label:"x = −2 or x = 1",key:"c"}],
+        answer:"a", correctNote:"(x − 2)(x + 1) = 0.",
+        slips:[{ifTheyType:"c", say:"Factorise x² − x − 2 = (x − 2)(x + 1), so x = 2 or x = −1."}], working:["x² = x + 2 → x² − x − 2 = 0.","(x − 2)(x + 1) = 0, x = 2 or −1."] },
+      { tag:"Line & curve", ask:"The graphs $y = x^2$ and $y = 16$ meet. Find the positive value of $x$.",
+        answer:"4", correctNote:"x² = 16, so x = ±4.",
+        slips:[{ifTheyType:"8", say:"x² = 16 means x = 4 (since 4² = 16), not 8."}], working:["x² = 16.","x = ±4, positive value is 4."] },
+      { tag:"Line & curve", ask:"How many points can a straight line share with a parabola?",
+        options:[{label:"0, 1 or 2",key:"a"},{label:"always 2",key:"b"},{label:"always 1",key:"c"}],
+        answer:"a", correctNote:"It can miss, touch, or cut twice.",
+        slips:[{ifTheyType:"b", say:"A line can miss (0), touch (1) or cut (2) a parabola."}], working:["A line may not reach, just touch, or cross a parabola.","So 0, 1 or 2 points."] },
+      { tag:"Line & curve", ask:"Where does $y = x^2$ meet $y = 2x + 3$? Solving $x^2 − 2x − 3 = 0$, the x-values are…",
+        options:[{label:"x = 3 or x = −1",key:"a"},{label:"x = 1 or x = 3",key:"b"},{label:"x = −3 or x = 1",key:"c"}],
+        answer:"a", correctNote:"(x − 3)(x + 1) = 0.",
+        slips:[{ifTheyType:"c", say:"Factorise x² − 2x − 3 = (x − 3)(x + 1), so x = 3 or x = −1."}], working:["x² = 2x + 3 → x² − 2x − 3 = 0.","(x − 3)(x + 1) = 0, x = 3 or −1."] },
+      { tag:"Line & curve", ask:"The line $y = x$ and the hyperbola $y = [4/x]$ meet where $x^2 = 4$. Find the positive value of $x$.",
+        answer:"2", correctNote:"x = 4/x → x² = 4 → x = ±2.",
+        slips:[{ifTheyType:"4", say:"x² = 4 gives x = 2 (since 2² = 4)."}], working:["x = 4/x → x² = 4.","x = ±2, positive value is 2."] }
+    ]
+  }
+
+];
+
+
+const QUADRATICS = [
+  { id:"quadfact", name:"Solving by factorising", icon:["parab","blue"], summary:"Null factor law", sessionSize:5,
+    learn:[
+      {m:["parab","blue"], term:"The null factor law",
+       def:"If two things multiply to give 0, then one of them must be 0.",
+       plain:"So if $(x − a)(x − b) = 0$, then $x = a$ or $x = b$. Set each bracket equal to 0 and solve.",
+       example:"$(x − 2)(x + 3) = 0$ gives $x = 2$ or $x = −3$.",
+       checksHead:"Your turn",
+       checks:[{q:"If $(x − 4)(x + 1) = 0$, then $x$ =", options:["4 or −1","−4 or 1","4 or 1"], answer:0, why:"Each bracket = 0: x = 4 or x = −1."}]},
+      {m:["steps","teal"], term:"Factorise first",
+       def:"Make one side 0, factorise the quadratic, then use the null factor law.",
+       plain:"For $x^2 + bx + c = 0$, find two numbers that multiply to c and add to b.",
+       example:"$x^2 + 5x + 6 = 0$ → $(x + 2)(x + 3) = 0$ → $x = −2$ or $x = −3$.",
+       checksHead:"Your turn",
+       checks:[{q:"Solve $x^2 + 7x + 12 = 0$.", options:["x = −3 or x = −4","x = 3 or x = 4","x = −2 or x = −6"], answer:0, why:"3 × 4 = 12, 3 + 4 = 7, so (x+3)(x+4)=0."}]}
+    ],
+    questions:[
+      { tag:"Factorising", ask:"If $(x − 4)(x + 1) = 0$, find the two solutions.",
+        options:[{label:"x = 4 or x = −1",key:"a"},{label:"x = −4 or x = 1",key:"b"},{label:"x = 4 or x = 1",key:"c"}],
+        answer:"a", correctNote:"Set each bracket to 0.", slips:[{ifTheyType:"b",say:"x − 4 = 0 gives x = 4, and x + 1 = 0 gives x = −1."}], working:["x − 4 = 0 → x = 4.","x + 1 = 0 → x = −1."] },
+      { tag:"Factorising", ask:"Solve $x^2 + 7x + 12 = 0$.",
+        options:[{label:"x = −3 or x = −4",key:"a"},{label:"x = 3 or x = 4",key:"b"},{label:"x = −2 or x = −6",key:"c"}],
+        answer:"a", correctNote:"(x + 3)(x + 4) = 0.", slips:[{ifTheyType:"b",say:"Both roots are negative: (x+3)(x+4)=0 gives −3 and −4."}], working:["Two numbers ×12, +7: 3 and 4.","(x + 3)(x + 4) = 0 → x = −3 or −4."] },
+      { tag:"Factorising", ask:"Solve $x^2 − x − 6 = 0$.",
+        options:[{label:"x = 3 or x = −2",key:"a"},{label:"x = −3 or x = 2",key:"b"},{label:"x = 6 or x = −1",key:"c"}],
+        answer:"a", correctNote:"(x − 3)(x + 2) = 0.", slips:[{ifTheyType:"b",say:"Numbers ×−6, +−1: −3 and 2? Check: (x−3)(x+2) gives −6 and −1x. So x = 3 or −2."}], working:["Two numbers ×−6, add −1: −3 and 2.","(x − 3)(x + 2) = 0 → x = 3 or −2."] },
+      { tag:"Factorising", ask:"Solve $x^2 − 9 = 0$ (a difference of two squares).",
+        options:[{label:"x = 3 or x = −3",key:"a"},{label:"x = 9 or x = −9",key:"b"},{label:"x = 3 only",key:"c"}],
+        answer:"a", correctNote:"(x − 3)(x + 3) = 0.", slips:[{ifTheyType:"c",say:"There are two roots: x = 3 and x = −3."}], working:["x² − 9 = (x − 3)(x + 3) = 0.","x = 3 or −3."] },
+      { tag:"Factorising", ask:"One solution of $x^2 − 5x = 0$ is $x = 0$. Find the other solution.",
+        answer:"5", correctNote:"x(x − 5) = 0.", slips:[{ifTheyType:"0",say:"Factor out x: x(x − 5) = 0, so the other solution is x = 5."}], working:["x² − 5x = x(x − 5) = 0.","x = 0 or x = 5."] }
+    ]
+  },
+  { id:"quadcts", name:"Completing the square", icon:["vertex","teal"], summary:"Make a perfect square", sessionSize:5,
+    learn:[
+      {m:["vertex","teal"], term:"Halve and square",
+       def:"To complete the square on $x^2 + bx$, add the square of half of b.",
+       plain:"Half of b, then squared, makes a perfect square: $x^2 + bx + (b/2)^2 = (x + b/2)^2$.",
+       example:"$x^2 + 6x$: half of 6 is 3, squared is 9, so $x^2 + 6x + 9 = (x + 3)^2$.",
+       checksHead:"Your turn",
+       checks:[{q:"To complete the square on $x^2 + 8x$, add…", options:["16","8","64"], answer:0, why:"Half of 8 is 4, and 4² = 16."}]},
+      {m:["steps","blue"], term:"Solve from the square",
+       def:"Once one side is a perfect square, take the square root of both sides (remember ±).",
+       plain:"$(x + p)^2 = q$ gives $x + p = ±√q$.",
+       example:"$x^2 + 4x − 5 = 0$ → $(x + 2)^2 = 9$ → $x = 1$ or $x = −5$.",
+       checksHead:"Your turn",
+       checks:[{q:"Solve $(x − 2)^2 = 9$.", options:["x = 5 or x = −1","x = 11 or x = −7","x = 5 only"], answer:0, why:"x − 2 = ±3, so x = 5 or −1."}]}
+    ],
+    questions:[
+      { tag:"Completing the square", ask:"To complete the square on $x^2 + 8x$, what must you add?",
+        options:[{label:"16",key:"a"},{label:"8",key:"b"},{label:"64",key:"c"}],
+        answer:"a", correctNote:"(8 ÷ 2)² = 16.", slips:[{ifTheyType:"c",say:"Halve first, then square: (8/2)² = 4² = 16."}], working:["Half of 8 is 4.","4² = 16."] },
+      { tag:"Completing the square", ask:"$x^2 + 6x + ?$ is a perfect square when $?$ equals…",
+        options:[{label:"9",key:"a"},{label:"3",key:"b"},{label:"36",key:"c"}],
+        answer:"a", correctNote:"(6 ÷ 2)² = 9.", slips:[{ifTheyType:"b",say:"3 is half of 6; you need 3² = 9."}], working:["Half of 6 is 3, squared is 9.","x² + 6x + 9 = (x + 3)²."] },
+      { tag:"Completing the square", ask:"Solve $(x − 2)^2 = 9$.",
+        options:[{label:"x = 5 or x = −1",key:"a"},{label:"x = 11 or x = −7",key:"b"},{label:"x = 5 only",key:"c"}],
+        answer:"a", correctNote:"x − 2 = ±3.", slips:[{ifTheyType:"c",say:"Square-rooting gives ±3: x = 5 or x = −1."}], working:["x − 2 = ±3.","x = 5 or x = −1."] },
+      { tag:"Completing the square", ask:"Solve $x^2 + 4x − 5 = 0$ by completing the square: $(x + 2)^2 = 9$, so $x$ =",
+        options:[{label:"1 or −5",key:"a"},{label:"−1 or 5",key:"b"},{label:"3 or −3",key:"c"}],
+        answer:"a", correctNote:"x + 2 = ±3.", slips:[{ifTheyType:"b",say:"x + 2 = ±3 gives x = 1 or x = −5."}], working:["(x + 2)² = 9.","x + 2 = ±3, x = 1 or −5."] },
+      { tag:"Completing the square", ask:"$x^2 − 10x + ?$ is a perfect square. Find $?$.",
+        answer:"25", correctNote:"(10 ÷ 2)² = 25.", slips:[{ifTheyType:"5",say:"5 is half of 10; square it: 25."}], working:["Half of 10 is 5.","5² = 25."] }
+    ]
+  },
+  { id:"quadform", name:"The quadratic formula", icon:["steps","lilac"], summary:"When it won't factorise", sessionSize:5,
+    learn:[
+      {m:["steps","lilac"], term:"The formula",
+       def:"Any quadratic $ax^2 + bx + c = 0$ is solved by the quadratic formula.",
+       plain:"$x = (−b ± √(b^2 − 4ac)) ÷ 2a$. Read off a, b and c carefully, keeping their signs.",
+       example:"$x^2 − 2x − 4 = 0$ has a = 1, b = −2, c = −4, giving $x = 1 ± √5$.",
+       checksHead:"Your turn",
+       checks:[{q:"For $x^2 + 3x − 10 = 0$, the values a, b, c are…", options:["1, 3, −10","1, 3, 10","3, 1, −10"], answer:0, why:"a is the x² coefficient, b the x coefficient, c the constant."}]},
+      {m:["search","blue"], term:"The discriminant",
+       def:"The part under the root, $b^2 − 4ac$, tells you how many real solutions there are.",
+       plain:"Positive → two solutions; zero → one; negative → none.",
+       example:"$x^2 + 2x + 5$: $b^2 − 4ac = 4 − 20 = −16 < 0$, so no real solutions.",
+       checksHead:"Your turn",
+       checks:[{q:"$x^2 − 6x + 9 = 0$ has discriminant 0. How many real solutions?", options:["one","two","none"], answer:0, why:"A zero discriminant means exactly one solution."}]}
+    ],
+    questions:[
+      { tag:"Quadratic formula", ask:"For $x^2 + 3x − 10 = 0$, identify a, b and c.",
+        options:[{label:"1, 3, −10",key:"a"},{label:"1, 3, 10",key:"b"},{label:"3, 1, −10",key:"c"}],
+        answer:"a", correctNote:"Keep the sign of c.", slips:[{ifTheyType:"b",say:"c is −10 (the constant keeps its minus sign)."}], working:["a = 1, b = 3, c = −10."] },
+      { tag:"Quadratic formula", ask:"For $2x^2 + 5x − 3 = 0$, find the discriminant $b^2 − 4ac$.",
+        answer:"49", correctNote:"25 − 4(2)(−3) = 25 + 24.", slips:[{ifTheyType:"1",say:"Watch the signs: 25 − 4(2)(−3) = 25 + 24 = 49."}], working:["b² − 4ac = 5² − 4(2)(−3).","= 25 + 24 = 49."] },
+      { tag:"Quadratic formula", ask:"The discriminant of $x^2 + 2x + 5 = 0$ is −16. How many real solutions?",
+        options:[{label:"none",key:"a"},{label:"one",key:"b"},{label:"two",key:"c"}],
+        answer:"a", correctNote:"A negative discriminant means no real solutions.", slips:[{ifTheyType:"c",say:"Negative under the root means no real solutions."}], working:["b² − 4ac = −16 < 0.","No real solutions."] },
+      { tag:"Quadratic formula", ask:"How many real solutions does a quadratic with discriminant 0 have?",
+        answer:"1", correctNote:"Exactly one (a repeated root).", slips:[{ifTheyType:"2",say:"Zero discriminant gives just one solution."}], working:["Discriminant 0 → one repeated solution."] },
+      { tag:"Quadratic formula", ask:"Solve $x^2 − 2x − 4 = 0$ using the formula.",
+        options:[{label:"x = 1 ± √5",key:"a"},{label:"x = 2 ± √5",key:"b"},{label:"x = −1 ± √5",key:"c"}],
+        answer:"a", correctNote:"(2 ± √20) ÷ 2 = 1 ± √5.", slips:[{ifTheyType:"b",say:"x = (2 ± √20)/2 = 1 ± √5."}], working:["x = (2 ± √(4 + 16)) ÷ 2.","= (2 ± √20) ÷ 2 = 1 ± √5."] }
+    ]
+  },
+  { id:"quadparab", name:"The parabola", icon:["parabaxes","blue"], summary:"Roots, intercepts, vertex", sessionSize:5,
+    learn:[
+      {m:["parabaxes","blue"], term:"Roots are x-intercepts",
+       def:"The solutions of $y = 0$ are exactly where the parabola crosses the x-axis.",
+       plain:"So solving the quadratic gives you the x-intercepts of its graph.",
+       example:"$y = x^2 − 4$ has roots $x = 2$ and $x = −2$, so it crosses the x-axis there.",
+       checksHead:"Your turn",
+       checks:[{q:"The x-intercepts of $y = x^2 − 9$ are…", options:["x = 3 and x = −3","x = 9 and x = −9","x = 0"], answer:0, why:"Solve x² − 9 = 0."}]},
+      {m:["vertex","teal"], term:"Axis, vertex & y-intercept",
+       def:"The axis of symmetry is $x = −b ÷ 2a$; the vertex sits on it; the y-intercept is c.",
+       plain:"Set x = 0 for the y-intercept. The vertex is the turning point.",
+       example:"$y = x^2 − 6x + 5$: axis $x = 3$, y-intercept 5.",
+       checksHead:"Your turn",
+       checks:[{q:"The y-intercept of $y = x^2 + 2x − 8$ is…", options:["−8","8","2"], answer:0, why:"Set x = 0: y = −8."}]}
+    ],
+    questions:[
+      { tag:"The parabola", ask:"The x-intercepts of $y = x^2 − 9$ are…",
+        options:[{label:"x = 3 and x = −3",key:"a"},{label:"x = 9 and x = −9",key:"b"},{label:"x = 0",key:"c"}],
+        answer:"a", correctNote:"Solve x² − 9 = 0.", slips:[{ifTheyType:"b",say:"Square-root 9, not keep it: x = ±3."}], working:["x² − 9 = 0 → x = ±3."] },
+      { tag:"The parabola", ask:"Find the y-intercept of $y = x^2 + 2x − 8$.",
+        answer:"-8", alsoAccept:["−8"], correctNote:"Set x = 0.", slips:[{ifTheyType:"8",say:"At x = 0, y = −8 (keep the minus sign)."}], working:["Set x = 0: y = −8."] },
+      { tag:"The parabola", ask:"$y = (x − 2)(x + 4)$ cuts the x-axis at…",
+        options:[{label:"x = 2 and x = −4",key:"a"},{label:"x = −2 and x = 4",key:"b"},{label:"x = 2 and x = 4",key:"c"}],
+        answer:"a", correctNote:"Each bracket = 0.", slips:[{ifTheyType:"b",say:"x − 2 = 0 → 2, x + 4 = 0 → −4."}], working:["x = 2 or x = −4."] },
+      { tag:"The parabola", ask:"The axis of symmetry of $y = x^2 − 6x + 5$ is $x = ?$ (use $−b ÷ 2a$).",
+        answer:"3", correctNote:"−(−6) ÷ 2 = 3.", slips:[{ifTheyType:"6",say:"−b/2a = 6/2 = 3."}], working:["x = −b ÷ 2a = 6 ÷ 2 = 3."] },
+      { tag:"The parabola", ask:"Does $y = x^2 + 1$ cross the x-axis?",
+        options:[{label:"no (no real roots)",key:"a"},{label:"yes, twice",key:"b"},{label:"yes, once",key:"c"}],
+        answer:"a", correctNote:"x² + 1 = 0 has no real solution.", slips:[{ifTheyType:"b",say:"x² = −1 has no real solution, so it never crosses."}], working:["x² + 1 = 0 → x² = −1, impossible.","So it doesn't cross the x-axis."] }
+    ]
+  },
+  { id:"quadapp", name:"Applications", icon:["note","lilac"], summary:"Quadratic word problems", sessionSize:5,
+    learn:[
+      {m:["note","lilac"], term:"Set up the equation",
+       def:"Turn the words into a quadratic, then solve it.",
+       plain:"'Consecutive' numbers differ by 1 (or 2 for even/odd); 'product' means multiply; area = length × width.",
+       example:"Two consecutive numbers multiply to 56: $n(n+1) = 56$ → $n = 7$, so 7 and 8.",
+       checksHead:"Your turn",
+       checks:[{q:"Two consecutive numbers multiply to 56. The smaller is…", options:["7","6","8"], answer:0, why:"7 × 8 = 56."}]},
+      {m:["steps","teal"], term:"Reject impossible answers",
+       def:"A length or count can't be negative, so discard solutions that don't make sense.",
+       plain:"Solve the quadratic, then keep only the valid solution.",
+       example:"If $x(x − 5) = 0$ gives a side length, keep $x = 5$, not $x = 0$.",
+       checksHead:"Your turn",
+       checks:[{q:"A side length satisfies $x^2 = 5x$, so $x$ =", options:["5","0","−5"], answer:0, why:"A length can't be 0, so x = 5."}]}
+    ],
+    questions:[
+      { tag:"Applications", ask:"Two consecutive even numbers multiply to 288. Find the smaller number.",
+        answer:"16", correctNote:"16 × 18 = 288.", slips:[{ifTheyType:"18",say:"18 is the larger. The smaller is 16."}], working:["n(n + 2) = 288.","16 × 18 = 288, so smaller is 16."] },
+      { tag:"Applications", ask:"A negative number plus its square equals 156. Find the number.",
+        answer:"-13", alsoAccept:["−13"], correctNote:"x² + x − 156 = 0 → (x + 13)(x − 12) = 0.", slips:[{ifTheyType:"12",say:"12 is positive; the question asks for the negative one: −13."}], working:["x + x² = 156 → x² + x − 156 = 0.","(x + 13)(x − 12) = 0, negative answer x = −13."] },
+      { tag:"Applications", ask:"A rectangle's length is 6 cm more than its width, and its area is 40 cm². Find the width.",
+        answer:"4", correctNote:"w(w + 6) = 40 → w = 4.", slips:[{ifTheyType:"10",say:"−10 is rejected (a width can't be negative), so w = 4."}], working:["w(w + 6) = 40 → w² + 6w − 40 = 0.","(w + 10)(w − 4) = 0, keep w = 4."] },
+      { tag:"Applications", ask:"A side length satisfies $x^2 = 5x$. Find $x$ (a length can't be 0).",
+        options:[{label:"5",key:"a"},{label:"0",key:"b"},{label:"−5",key:"c"}],
+        answer:"a", correctNote:"x(x − 5) = 0, reject 0.", slips:[{ifTheyType:"b",say:"A length can't be 0, so x = 5."}], working:["x² = 5x → x(x − 5) = 0.","x = 5 (reject 0)."] },
+      { tag:"Applications", ask:"Two consecutive numbers multiply to 72. Find the smaller number.",
+        answer:"8", correctNote:"8 × 9 = 72.", slips:[{ifTheyType:"9",say:"9 is the larger; the smaller is 8."}], working:["n(n + 1) = 72.","8 × 9 = 72."] }
+    ]
+  }
+];
+
+const TRIG = [
+  { id:"trigpyth", name:"Pythagoras' theorem", icon:["tri","blue"], summary:"Sides of a right triangle", sessionSize:5,
+    learn:[
+      {m:["tri","blue"], term:"The theorem",
+       def:"In a right-angled triangle, the square on the hypotenuse equals the sum of the squares on the other two sides.",
+       plain:"$c^2 = a^2 + b^2$, where c is the hypotenuse (opposite the right angle, the longest side).",
+       example:"Legs 3 and 4: $c^2 = 9 + 16 = 25$, so $c = 5$.",
+       checksHead:"Your turn",
+       checks:[{q:"Legs 6 and 8 give a hypotenuse of…", options:["10","14","48"], answer:0, why:"√(36 + 64) = √100 = 10."}]},
+      {m:["steps","teal"], term:"Finding a shorter side",
+       def:"Rearrange to subtract: a shorter side squared is the hypotenuse squared minus the other side squared.",
+       plain:"$a^2 = c^2 − b^2$.",
+       example:"Hypotenuse 13, one leg 5: $a^2 = 169 − 25 = 144$, so $a = 12$.",
+       checksHead:"Your turn",
+       checks:[{q:"Hypotenuse 13, one leg 5. The other leg is…", options:["12","8","18"], answer:0, why:"√(169 − 25) = √144 = 12."}]}
+    ],
+    questions:[
+      { tag:"Pythagoras", ask:"A right triangle has legs 3 and 4. Find the hypotenuse.", answer:"5", correctNote:"√(9 + 16) = 5.", slips:[{ifTheyType:"7",say:"Don't add the sides: use √(3² + 4²) = 5."}], working:["c² = 3² + 4² = 25.","c = 5."] },
+      { tag:"Pythagoras", ask:"The hypotenuse is 13 and one leg is 5. Find the other leg.", answer:"12", correctNote:"√(169 − 25) = 12.", slips:[{ifTheyType:"18",say:"Subtract, don't add: √(169 − 25) = 12."}], working:["a² = 13² − 5² = 144.","a = 12."] },
+      { tag:"Pythagoras", ask:"A right triangle has legs 6 and 8. Find the hypotenuse.", answer:"10", correctNote:"√(36 + 64) = 10.", slips:[{ifTheyType:"14",say:"Use √(6² + 8²) = √100 = 10."}], working:["c² = 36 + 64 = 100.","c = 10."] },
+      { tag:"Pythagoras", ask:"Is a triangle with sides 8, 15 and 17 right-angled?",
+        options:[{label:"yes",key:"a"},{label:"no",key:"b"},{label:"can't tell",key:"c"}],
+        answer:"a", correctNote:"8² + 15² = 64 + 225 = 289 = 17².", slips:[{ifTheyType:"b",say:"64 + 225 = 289 = 17², so yes it is right-angled."}], working:["8² + 15² = 289.","17² = 289, so yes."] },
+      { tag:"Pythagoras", ask:"A 20 m ladder rests against a wall with its foot 12 m from the base. How high up the wall does it reach?", answer:"16", correctNote:"√(400 − 144) = 16.", slips:[{ifTheyType:"8",say:"√(20² − 12²) = √256 = 16 m."}], working:["h² = 20² − 12² = 256.","h = 16 m."] }
+    ]
+  },
+  { id:"trigside", name:"Finding sides (SOH CAH TOA)", icon:["tri","teal"], summary:"The three trig ratios", sessionSize:5,
+    learn:[
+      {m:["tri","teal"], term:"SOH CAH TOA",
+       def:"The ratios link an angle to two sides of a right triangle.",
+       plain:"sin θ = opp ÷ hyp,   cos θ = adj ÷ hyp,   tan θ = opp ÷ adj. The opposite side faces the angle; the adjacent sits beside it.",
+       example:"To find the side opposite an angle when you know the hypotenuse, use sine.",
+       checksHead:"Your turn",
+       checks:[{q:"Which ratio uses the opposite and the hypotenuse?", options:["sine","cosine","tangent"], answer:0, why:"SOH: sin = opp/hyp."}]},
+      {m:["steps","blue"], term:"Choosing the ratio",
+       def:"Label the sides for the angle you're using, then pick the ratio with the two sides involved.",
+       plain:"If you have the adjacent and want the opposite, use tan.",
+       example:"Opposite 5, adjacent 12 → the hypotenuse (Pythagoras) is 13.",
+       checksHead:"Your turn",
+       checks:[{q:"$tan θ$ equals…", options:["opposite ÷ adjacent","adjacent ÷ opposite","opposite ÷ hypotenuse"], answer:0, why:"TOA: tan = opp/adj."}]}
+    ],
+    questions:[
+      { tag:"Trig ratios", ask:"Which ratio uses the opposite side and the hypotenuse?",
+        options:[{label:"sine",key:"a"},{label:"cosine",key:"b"},{label:"tangent",key:"c"}],
+        answer:"a", correctNote:"SOH: sin = opp ÷ hyp.", slips:[{ifTheyType:"b",say:"Cosine uses adjacent and hypotenuse. Sine uses opposite and hypotenuse."}], working:["SOH → sine = opposite ÷ hypotenuse."] },
+      { tag:"Trig ratios", ask:"$cos θ$ equals…",
+        options:[{label:"adjacent ÷ hypotenuse",key:"a"},{label:"opposite ÷ hypotenuse",key:"b"},{label:"opposite ÷ adjacent",key:"c"}],
+        answer:"a", correctNote:"CAH.", slips:[{ifTheyType:"b",say:"That's sine. Cosine = adjacent ÷ hypotenuse."}], working:["CAH → cos = adjacent ÷ hypotenuse."] },
+      { tag:"Trig ratios", ask:"$tan θ$ equals…",
+        options:[{label:"opposite ÷ adjacent",key:"a"},{label:"adjacent ÷ opposite",key:"b"},{label:"opposite ÷ hypotenuse",key:"c"}],
+        answer:"a", correctNote:"TOA.", slips:[{ifTheyType:"b",say:"It's opposite over adjacent, not the other way."}], working:["TOA → tan = opposite ÷ adjacent."] },
+      { tag:"Trig ratios", ask:"To find the side opposite a known angle when you know the hypotenuse, which ratio do you use?",
+        options:[{label:"sine",key:"a"},{label:"cosine",key:"b"},{label:"tangent",key:"c"}],
+        answer:"a", correctNote:"Opposite + hypotenuse = sine.", slips:[{ifTheyType:"c",say:"Tangent needs the adjacent. With opposite and hypotenuse, use sine."}], working:["Opposite and hypotenuse → SOH → sine."] },
+      { tag:"Trig ratios", ask:"In a right triangle the opposite is 5 and the adjacent is 12. Find the hypotenuse.", answer:"13", correctNote:"√(25 + 144) = 13.", slips:[{ifTheyType:"17",say:"Use Pythagoras: √(5² + 12²) = 13."}], working:["c² = 5² + 12² = 169.","c = 13."] }
+    ]
+  },
+  { id:"trigangle", name:"Finding angles", icon:["compass","lilac"], summary:"Inverse trig ratios", sessionSize:5,
+    learn:[
+      {m:["compass","lilac"], term:"Inverse ratios",
+       def:"If you know two sides, use the inverse ratio to find the angle.",
+       plain:"$θ = tan^{-1}(opp ÷ adj)$, and similarly $sin^{-1}$ and $cos^{-1}$.",
+       example:"Opposite 1, adjacent 1: $θ = tan^{-1}(1) = 45°$.",
+       checksHead:"Your turn",
+       checks:[{q:"To find an angle from the opposite and adjacent sides, use…", options:["tan⁻¹","sin⁻¹","cos⁻¹"], answer:0, why:"opp and adj → tan, so tan⁻¹."}]},
+      {m:["steps","teal"], term:"Special angles",
+       def:"A few ratios give neat angles worth knowing.",
+       plain:"$sin 30° = 0.5$, $tan 45° = 1$, $tan 60° = √3$.",
+       example:"If $sin θ = 0.5$ then $θ = 30°$.",
+       checksHead:"Your turn",
+       checks:[{q:"$sin θ = 0.5$ gives $θ$ =", options:["30°","45°","60°"], answer:0, why:"sin 30° = 0.5."}]}
+    ],
+    questions:[
+      { tag:"Finding angles", ask:"To find an angle from the opposite and adjacent sides, which inverse ratio do you use?",
+        options:[{label:"tan⁻¹",key:"a"},{label:"sin⁻¹",key:"b"},{label:"cos⁻¹",key:"c"}],
+        answer:"a", correctNote:"opp and adj → tangent.", slips:[{ifTheyType:"b",say:"sin⁻¹ needs the hypotenuse. Opp and adj use tan⁻¹."}], working:["Opposite and adjacent → tan → tan⁻¹."] },
+      { tag:"Finding angles", ask:"A right triangle has opposite 1 and adjacent 1. Find the angle, in degrees.", answer:"45", alsoAccept:["45°"], correctNote:"tan⁻¹(1) = 45°.", slips:[{ifTheyType:"1",say:"tan θ = 1, so θ = tan⁻¹(1) = 45°."}], working:["tan θ = 1 ÷ 1 = 1.","θ = 45°."] },
+      { tag:"Finding angles", ask:"$sin θ = 0.5$ gives $θ$ =",
+        options:[{label:"30°",key:"a"},{label:"45°",key:"b"},{label:"60°",key:"c"}],
+        answer:"a", correctNote:"sin 30° = 0.5.", slips:[{ifTheyType:"c",say:"sin 60° ≈ 0.87. sin 30° = 0.5."}], working:["θ = sin⁻¹(0.5) = 30°."] },
+      { tag:"Finding angles", ask:"The angle whose tangent is $√3$ is…",
+        options:[{label:"60°",key:"a"},{label:"30°",key:"b"},{label:"45°",key:"c"}],
+        answer:"a", correctNote:"tan 60° = √3.", slips:[{ifTheyType:"b",say:"tan 30° = 1/√3. tan 60° = √3."}], working:["θ = tan⁻¹(√3) = 60°."] },
+      { tag:"Finding angles", ask:"To find an angle when you know the opposite and the hypotenuse, which inverse ratio do you use?",
+        options:[{label:"sin⁻¹",key:"a"},{label:"cos⁻¹",key:"b"},{label:"tan⁻¹",key:"c"}],
+        answer:"a", correctNote:"opp + hyp → sine.", slips:[{ifTheyType:"c",say:"tan needs the adjacent. Opp and hyp use sin⁻¹."}], working:["Opposite and hypotenuse → sine → sin⁻¹."] }
+    ]
+  },
+  { id:"trigbear", name:"Elevation, depression & bearings", icon:["compassN","blue"], summary:"Angles in the real world", sessionSize:5,
+    learn:[
+      {m:["compassN","blue"], term:"Elevation & depression",
+       def:"Both are measured from the horizontal: elevation looks up, depression looks down.",
+       plain:"The angle of depression from A to B equals the angle of elevation from B to A (alternate angles).",
+       example:"Looking up at a tower is an angle of elevation.",
+       checksHead:"Your turn",
+       checks:[{q:"An angle of elevation is measured…", options:["up from the horizontal","down from the horizontal","from north"], answer:0, why:"Elevation is looking up from the horizontal."}]},
+      {m:["compass","teal"], term:"True bearings",
+       def:"A true bearing is measured clockwise from north, written with three digits.",
+       plain:"North is 000°, east 090°, south 180°, west 270°.",
+       example:"South-west is 225°.",
+       checksHead:"Your turn",
+       checks:[{q:"Due east as a true bearing is…", options:["090°","180°","270°"], answer:0, why:"Clockwise from north, east is 090°."}]}
+    ],
+    questions:[
+      { tag:"Bearings", ask:"An angle of elevation is measured…",
+        options:[{label:"up from the horizontal",key:"a"},{label:"down from the horizontal",key:"b"},{label:"from north",key:"c"}],
+        answer:"a", correctNote:"Looking up.", slips:[{ifTheyType:"b",say:"That's depression. Elevation looks up."}], working:["Elevation = angle up from the horizontal."] },
+      { tag:"Bearings", ask:"The angle of depression from A to B equals…",
+        options:[{label:"the angle of elevation from B to A",key:"a"},{label:"90° minus it",key:"b"},{label:"nothing in particular",key:"c"}],
+        answer:"a", correctNote:"Alternate angles are equal.", slips:[{ifTheyType:"b",say:"They're equal (alternate angles), not complementary."}], working:["Depression (A→B) = elevation (B→A)."] },
+      { tag:"Bearings", ask:"A true bearing is measured…",
+        options:[{label:"clockwise from north",key:"a"},{label:"anticlockwise from north",key:"b"},{label:"from east",key:"c"}],
+        answer:"a", correctNote:"Always clockwise from north.", slips:[{ifTheyType:"b",say:"Bearings go clockwise from north."}], working:["True bearing = clockwise angle from north."] },
+      { tag:"Bearings", ask:"Due east as a true bearing is…",
+        options:[{label:"090°",key:"a"},{label:"180°",key:"b"},{label:"270°",key:"c"}],
+        answer:"a", correctNote:"A quarter turn clockwise from north.", slips:[{ifTheyType:"c",say:"270° is west. East is 090°."}], working:["North 000°, east 090°."] },
+      { tag:"Bearings", ask:"Due south-west as a true bearing is…",
+        options:[{label:"225°",key:"a"},{label:"135°",key:"b"},{label:"315°",key:"c"}],
+        answer:"a", correctNote:"Halfway between south (180°) and west (270°).", slips:[{ifTheyType:"b",say:"135° is south-east. South-west is 225°."}], working:["SW is midway between 180° and 270° = 225°."] }
+    ]
+  },
+  { id:"trigsine", name:"The sine rule", icon:["tri","lilac"], summary:"Any triangle: angle-side pairs", sessionSize:5,
+    learn:[
+      {m:["tri","lilac"], term:"The rule",
+       def:"Right-angle trig only works in right triangles. The sine rule works in ANY triangle.",
+       plain:"Each side divided by the sine of its opposite angle is the same: $[a/sin A] = [b/sin B] = [c/sin C]$. Side a sits opposite angle A, and so on.",
+       example:"Use the sine rule whenever you have a matching pair - an angle together with the side opposite it - plus one more piece.",
+       checksHead:"Your turn",
+       checks:[{q:"In the sine rule, each side is paired with…", options:["the angle opposite it","the angle next to it","the largest angle"], answer:0, why:"Side a is opposite angle A, b opposite B, c opposite C."}]},
+      {m:["steps","teal"], term:"Finding a side",
+       def:"Put the unknown side on top, then multiply across.",
+       plain:"To find side b: $b = [a sin B/sin A]$. Line up the pair you know (a and A) with the side you want (b and B).",
+       example:"If A = 70°, B = 25° and a = 4: $b = [4 × sin 25°/sin 70°] = [1.69/0.94] ≈ 1.80$.",
+       checksHead:"Your turn",
+       checks:[{q:"To find a side with the sine rule, the unknown side should be…", options:["on the top of the fractions","on the bottom","ignored"], answer:0, why:"Keep the unknown on top so one step of multiplying solves it."}]},
+      {m:["compass","blue"], term:"Finding an angle",
+       def:"Flip the rule so the sines are on top, then use sin⁻¹.",
+       plain:"To find angle A: $sin A = [a sin B/b]$, then $A = sin⁻¹$ of that value.",
+       example:"If a = 7, b = 5 and B = 40°: $sin A = [7 × sin 40°/5] ≈ 0.90$, so $A = sin⁻¹(0.90) ≈ 64°$.",
+       checksHead:"Your turn",
+       checks:[{q:"After getting sin A = 0.5, the angle A is…", options:["sin⁻¹(0.5) = 30°","0.5°","2 × 0.5"], answer:0, why:"Undo the sine with sin⁻¹ to get the angle."}]}
+    ],
+    questions:[
+      { tag:"Sine rule", ask:"The sine rule pairs each side of a triangle with…",
+        options:[{label:"the angle opposite that side",key:"a"},{label:"the angle beside that side",key:"b"},{label:"the right angle",key:"c"}],
+        answer:"a", correctNote:"Side a is opposite angle A.", slips:[{ifTheyType:"c",say:"There may be no right angle. Each side pairs with the angle opposite it."}], working:["sin rule: a/sin A = b/sin B = c/sin C.","Each side matches its opposite angle."] },
+      { tag:"Sine rule", ask:"In triangle ABC, A = 50°, B = 60° and side a = 10 cm. Find side b to 2 decimal places. (b = 10 × sin60° ÷ sin50°)", answer:"11.31", alsoAccept:["11.3","11.30","11.305"], correctNote:"Unknown on top, then multiply across.", slips:[{ifTheyType:"8.85",say:"Keep the unknown b on top: b = 10 × sin60° ÷ sin50° = 11.31 cm."}], working:["b/sin B = a/sin A.","b = 10 × sin60° ÷ sin50°.","= 8.66 ÷ 0.766 ≈ 11.31 cm."] },
+      { tag:"Sine rule", ask:"In triangle ABC, b = 6 cm with opposite angle B = 35°, and a = 9 cm. Find angle A to the nearest degree. (sin A = 9 × sin35° ÷ 6)", answer:"59", alsoAccept:["59°"], correctNote:"Sines on top, then sin⁻¹.", slips:[{ifTheyType:"0.86",say:"That's sin A. Now take sin⁻¹(0.86) ≈ 59°."}], working:["sin A = a × sin B ÷ b.","sin A = 9 × sin35° ÷ 6 ≈ 0.86.","A = sin⁻¹(0.86) ≈ 59°."] },
+      { tag:"Sine rule", ask:"In triangle ABC, A = 40°, B = 75° and the side between them c = 12 cm. Find side a to 2 dp. (First find C = 180° − 40° − 75°.)", answer:"8.51", alsoAccept:["8.5","8.511","8.510"], correctNote:"Find the third angle first, then pair a with A.", slips:[{ifTheyType:"65",say:"65° is angle C. Now use a = 12 × sin40° ÷ sin65° ≈ 8.51 cm."}], working:["C = 180° − 40° − 75° = 65°.","a = c × sin A ÷ sin C.","a = 12 × sin40° ÷ sin65° ≈ 8.51 cm."] },
+      { tag:"Sine rule", ask:"In triangle ABC, a = 15 cm and side c = 11 cm with opposite angle C = 38°. Find the acute angle A to the nearest degree. (sin A = 15 × sin38° ÷ 11)", answer:"57", alsoAccept:["57°"], correctNote:"sin A = a × sin C ÷ c, then sin⁻¹.", slips:[{ifTheyType:"0.84",say:"That's sin A. Take sin⁻¹(0.84) ≈ 57°."}], working:["sin A = a × sin C ÷ c.","sin A = 15 × sin38° ÷ 11 ≈ 0.84.","A = sin⁻¹(0.84) ≈ 57°."] }
+    ]
+  },
+  { id:"trigcos", name:"The cosine rule & area", icon:["tri","teal"], summary:"Any triangle: sides & area", sessionSize:5,
+    learn:[
+      {m:["tri","teal"], term:"The cosine rule",
+       def:"Use it when the sine rule can't start: two sides with the angle between them, or all three sides.",
+       plain:"To find the side opposite angle A: $a² = b² + c² − 2bc cos A$. It is Pythagoras with a correction term for the angle.",
+       example:"Sides b = 5, c = 8, included angle A = 60°: $a² = 25 + 64 − 2 × 5 × 8 × cos 60° = 89 − 40 = 49$, so $a = 7$.",
+       checksHead:"Your turn",
+       checks:[{q:"The cosine rule is the one to use when you know…", options:["two sides and the angle between them","an angle and its opposite side","two angles"], answer:0, why:"Two sides + the included angle (or all three sides) → cosine rule."}]},
+      {m:["compass","lilac"], term:"Finding an angle",
+       def:"Rearrange the cosine rule to make the angle the subject.",
+       plain:"$cos A = [b² + c² − a²/2bc]$, then $A = cos⁻¹$ of that. A negative value just means A is obtuse.",
+       example:"Sides 4, 5, 7, find the angle opposite 7: $cos A = [16 + 25 − 49/2 × 4 × 5] = [−8/40] = −0.2$, so $A = cos⁻¹(−0.2) ≈ 102°$.",
+       checksHead:"Your turn",
+       checks:[{q:"If cos A comes out negative, angle A is…", options:["obtuse (more than 90°)","impossible","a right angle"], answer:0, why:"A negative cosine means the angle is between 90° and 180°."}]},
+      {m:["steps","blue"], term:"Area of a triangle",
+       def:"With two sides and the angle between them, the area has a neat formula - no height needed.",
+       plain:"$Area = ½ab sin C$, where C is the angle between sides a and b.",
+       example:"Sides 6 and 10 with a 30° angle: $½ × 6 × 10 × sin 30° = 30 × 0.5 = 15$.",
+       checksHead:"Your turn",
+       checks:[{q:"The area of a triangle with sides a, b and included angle C is…", options:["½ab sin C","½ab cos C","ab sin C"], answer:0, why:"Area = ½ab sin C."}]}
+    ],
+    questions:[
+      { tag:"Cosine rule", ask:"Which facts tell you to use the cosine rule?",
+        options:[{label:"two sides and the angle between them",key:"a"},{label:"an angle and the side opposite it",key:"b"},{label:"two angles and no sides",key:"c"}],
+        answer:"a", correctNote:"Two sides + included angle (or all three sides).", slips:[{ifTheyType:"b",say:"An angle with its opposite side is the sine rule. The cosine rule needs two sides and the angle between them."}], working:["Two sides and the included angle → cosine rule.","(All three sides also → cosine rule, to find an angle.)"] },
+      { tag:"Cosine rule", ask:"A triangle has sides 6 cm and 10 cm with an included angle of 60°. Find the third side to 2 dp. (a² = 6² + 10² − 2×6×10×cos60°)", answer:"8.72", alsoAccept:["8.7","8.718","8.717"], correctNote:"Work out a², then square-root.", slips:[{ifTheyType:"76",say:"That's a². Take the square root: √76 ≈ 8.72 cm."}], working:["a² = 36 + 100 − 120 × cos60°.","a² = 136 − 60 = 76.","a = √76 ≈ 8.72 cm."] },
+      { tag:"Cosine rule", ask:"A triangle has sides 5, 7 and 8. Find the angle opposite the side of length 8, to the nearest degree. (cos A = (5² + 7² − 8²) ÷ (2×5×7))", answer:"72", alsoAccept:["72°"], correctNote:"Rearrange to cos A, then cos⁻¹.", slips:[{ifTheyType:"0.14",say:"That's cos A. Take cos⁻¹(0.143) ≈ 72°."}], working:["cos A = (25 + 49 − 64) ÷ 70.","cos A = 10 ÷ 70 ≈ 0.143.","A = cos⁻¹(0.143) ≈ 72°."] },
+      { tag:"Area", ask:"Find the area of a triangle with sides 9 cm and 12 cm and an included angle of 40°, to 2 dp. (½ × 9 × 12 × sin40°)", answer:"34.71", alsoAccept:["34.7","34.710"], correctNote:"½ab sin C.", slips:[{ifTheyType:"54",say:"That's ½ab. Multiply by sin40°: 54 × 0.643 ≈ 34.71 cm²."}], working:["Area = ½ × 9 × 12 × sin40°.","= 54 × 0.643.","≈ 34.71 cm²."] },
+      { tag:"Cosine rule", ask:"Two roads leave a town with a 110° angle between them. A car drives 8 km along one and 5 km along the other. How far apart are they, to 2 dp? (d² = 8² + 5² − 2×8×5×cos110°)", answer:"10.79", alsoAccept:["10.8","10.787","10.786"], correctNote:"cos110° is negative, so the triangle opens out.", slips:[{ifTheyType:"6.24",say:"cos110° is negative, which ADDS to d². d² = 89 + 27.4 ≈ 116.4, so d ≈ 10.79 km."}], working:["d² = 64 + 25 − 80 × cos110°.","cos110° ≈ −0.342, so −80 × cos110° ≈ +27.4.","d² ≈ 116.4, d = √116.4 ≈ 10.79 km."] }
+    ]
+  }
+];
+
+const SAVOL = [
+  { id:"volprism", name:"Volume: prisms & cylinders", icon:["cube","blue"], summary:"Base area times height", sessionSize:5,
+    learn:[
+      {m:["cube","blue"], term:"Prisms",
+       def:"The volume of any prism is the area of its base times its height.",
+       plain:"$V = base area × height$. A rectangular prism is $length × width × height$.",
+       example:"A 3 × 4 × 5 cm box has volume $3 × 4 × 5 = 60$ cm³.",
+       checksHead:"Your turn",
+       checks:[{q:"Volume of a cube of side 4 cm?", options:["64 cm³","16 cm³","48 cm³"], answer:0, why:"4 × 4 × 4 = 64."}]},
+      {m:["cylinder","teal"], term:"Cylinders",
+       def:"A cylinder is a circular prism, so its base is a circle.",
+       plain:"$V = πr^2 h$.",
+       example:"Radius 2, height 5: $V = π(2^2)(5) = 20π$ cm³.",
+       checksHead:"Your turn",
+       checks:[{q:"The volume of a cylinder is…", options:["πr²h","2πrh","πr²"], answer:0, why:"Circle area πr² times height h."}]}
+    ],
+    questions:[
+      { tag:"Volume", ask:"Find the volume of a rectangular prism 3 cm × 4 cm × 5 cm.", answer:"60", correctNote:"3 × 4 × 5.", slips:[{ifTheyType:"12",say:"Multiply all three: 3 × 4 × 5 = 60."}], working:["V = 3 × 4 × 5 = 60 cm³."] },
+      { tag:"Volume", ask:"Find the volume of a cube of side 4 cm.", answer:"64", correctNote:"4³.", slips:[{ifTheyType:"12",say:"V = side³ = 4 × 4 × 4 = 64."}], working:["V = 4³ = 64 cm³."] },
+      { tag:"Volume", ask:"The volume of a cylinder is…",
+        options:[{label:"πr²h",key:"a"},{label:"2πrh",key:"b"},{label:"πr²",key:"c"}],
+        answer:"a", correctNote:"Base circle × height.", slips:[{ifTheyType:"b",say:"2πrh is the curved surface area. Volume is πr²h."}], working:["V = area of base × height = πr²h."] },
+      { tag:"Volume", ask:"A prism has base area 12 cm² and height 5 cm. Find its volume.", answer:"60", correctNote:"12 × 5.", slips:[{ifTheyType:"17",say:"Multiply: 12 × 5 = 60."}], working:["V = base area × height = 12 × 5 = 60 cm³."] },
+      { tag:"Volume", ask:"A cylinder has radius 2 and height 5. Its volume is… (leave π in your answer)",
+        options:[{label:"20π",key:"a"},{label:"10π",key:"b"},{label:"40π",key:"c"}],
+        answer:"a", correctNote:"π(2²)(5) = 20π.", slips:[{ifTheyType:"c",say:"r² = 4, times 5 = 20, so 20π."}], working:["V = πr²h = π(4)(5) = 20π."] }
+    ]
+  },
+  { id:"volcurve", name:"Volume: cones, spheres & pyramids", icon:["sphere","teal"], summary:"The curved solids", sessionSize:5,
+    learn:[
+      {m:["sphere","teal"], term:"Spheres & cones",
+       def:"These have their own formulas worth memorising.",
+       plain:"Sphere $V = \\tfrac{4}{3}πr^3$; cone $V = \\tfrac{1}{3}πr^2 h$.",
+       example:"Sphere radius 3: $V = \\tfrac{4}{3}π(27) = 36π$.",
+       checksHead:"Your turn",
+       checks:[{q:"The volume of a sphere is…", options:["4/3 πr³","πr³","4πr²"], answer:0, why:"V = 4/3 πr³."}]},
+      {m:["cone","lilac"], term:"Pyramids & cones",
+       def:"A pyramid or cone is one third of the prism or cylinder with the same base and height.",
+       plain:"$V = \\tfrac{1}{3} × base area × height$.",
+       example:"Pyramid base area 12, height 5: $V = \\tfrac{1}{3}(12)(5) = 20$.",
+       checksHead:"Your turn",
+       checks:[{q:"The volume of a cone is…", options:["1/3 πr²h","πr²h","1/3 πrh"], answer:0, why:"One third of a cylinder: 1/3 πr²h."}]}
+    ],
+    questions:[
+      { tag:"Volume", ask:"The volume of a sphere is…",
+        options:[{label:"4/3 πr³",key:"a"},{label:"πr³",key:"b"},{label:"4πr²",key:"c"}],
+        answer:"a", correctNote:"4/3 πr³.", slips:[{ifTheyType:"c",say:"4πr² is the surface area. Volume is 4/3 πr³."}], working:["Sphere volume = 4/3 πr³."] },
+      { tag:"Volume", ask:"The volume of a cone is…",
+        options:[{label:"1/3 πr²h",key:"a"},{label:"πr²h",key:"b"},{label:"1/3 πrh",key:"c"}],
+        answer:"a", correctNote:"One third of a cylinder.", slips:[{ifTheyType:"b",say:"A cone is one third of the cylinder: 1/3 πr²h."}], working:["Cone volume = 1/3 πr²h."] },
+      { tag:"Volume", ask:"A pyramid has base area 12 and height 5. Find its volume (⅓ × base × height).", answer:"20", correctNote:"1/3 × 12 × 5.", slips:[{ifTheyType:"60",say:"A pyramid is one third: 1/3 × 12 × 5 = 20."}], working:["V = 1/3 × 12 × 5 = 20."] },
+      { tag:"Volume", ask:"A sphere has radius 3. Its volume is 4/3 π(3³) = … (leave π in your answer)",
+        options:[{label:"36π",key:"a"},{label:"12π",key:"b"},{label:"27π",key:"c"}],
+        answer:"a", correctNote:"4/3 × 27 = 36.", slips:[{ifTheyType:"c",say:"4/3 of 27 is 36, so 36π."}], working:["V = 4/3 π(27) = 36π."] },
+      { tag:"Volume", ask:"A cone has radius 3 and height 4. Its volume is 1/3 π(3²)(4) = … (leave π in)",
+        options:[{label:"12π",key:"a"},{label:"36π",key:"b"},{label:"9π",key:"c"}],
+        answer:"a", correctNote:"1/3 × 9 × 4 = 12.", slips:[{ifTheyType:"b",say:"Remember the 1/3: 1/3 × 36 = 12π."}], working:["V = 1/3 π(9)(4) = 12π."] }
+    ]
+  },
+  { id:"surfarea", name:"Surface area", icon:["cube","lilac"], summary:"Add up every face", sessionSize:5,
+    learn:[
+      {m:["cube","lilac"], term:"Surface area of solids",
+       def:"The surface area is the total area of all the faces (or surfaces) of a solid.",
+       plain:"A cube has 6 equal square faces, so $SA = 6s^2$.",
+       example:"A cube of side 5: $SA = 6 × 25 = 150$ cm².",
+       checksHead:"Your turn",
+       checks:[{q:"The surface area of a cube of side 5 (6 faces) is…", options:["150","25","125"], answer:0, why:"6 × 5² = 150."}]},
+      {m:["sphere","teal"], term:"Curved surfaces",
+       def:"Spheres and cylinders have standard formulas.",
+       plain:"Sphere $SA = 4πr^2$; a cylinder's curved surface is $2πrh$.",
+       example:"Sphere radius 5: $SA = 4π(25) = 100π$.",
+       checksHead:"Your turn",
+       checks:[{q:"The surface area of a sphere is…", options:["4πr²","4/3 πr³","2πr²"], answer:0, why:"SA = 4πr²."}]}
+    ],
+    questions:[
+      { tag:"Surface area", ask:"The surface area of a sphere is…",
+        options:[{label:"4πr²",key:"a"},{label:"4/3 πr³",key:"b"},{label:"2πr²",key:"c"}],
+        answer:"a", correctNote:"4πr².", slips:[{ifTheyType:"b",say:"4/3 πr³ is the volume. Surface area is 4πr²."}], working:["Sphere SA = 4πr²."] },
+      { tag:"Surface area", ask:"Find the surface area of a cube of side 5 cm (6 faces).", answer:"150", correctNote:"6 × 25.", slips:[{ifTheyType:"25",say:"That's one face. Six faces: 6 × 25 = 150."}], working:["SA = 6 × 5² = 6 × 25 = 150 cm²."] },
+      { tag:"Surface area", ask:"A sphere has radius 5. Its surface area is 4π(5²) = … (leave π in)",
+        options:[{label:"100π",key:"a"},{label:"25π",key:"b"},{label:"50π",key:"c"}],
+        answer:"a", correctNote:"4 × 25 = 100.", slips:[{ifTheyType:"b",say:"4 × 25 = 100, so 100π."}], working:["SA = 4π(25) = 100π."] },
+      { tag:"Surface area", ask:"A cube has a surface area of 54 cm². Find the area of one face.", answer:"9", correctNote:"54 ÷ 6.", slips:[{ifTheyType:"54",say:"Divide by 6 faces: 54 ÷ 6 = 9."}], working:["One face = 54 ÷ 6 = 9 cm²."] },
+      { tag:"Surface area", ask:"The curved surface area of a cylinder is…",
+        options:[{label:"2πrh",key:"a"},{label:"πr²",key:"b"},{label:"πr²h",key:"c"}],
+        answer:"a", correctNote:"2πrh.", slips:[{ifTheyType:"c",say:"πr²h is the volume. The curved surface is 2πrh."}], working:["Curved surface = 2πrh."] }
+    ]
+  },
+  { id:"volconv", name:"Composite solids & units", icon:["cylinder","blue"], summary:"Combine shapes, convert units", sessionSize:5,
+    learn:[
+      {m:["cylinder","blue"], term:"Composite solids",
+       def:"Break a complex solid into simple ones, then add or subtract their volumes.",
+       plain:"Find each piece's volume, then combine.",
+       example:"A 2×2×2 cube with a 1×1×2 hole: $8 − 2 = 6$ cm³.",
+       checksHead:"Your turn",
+       checks:[{q:"A 2×2×2 cube with a 1×1×2 piece removed has volume…", options:["6","8","2"], answer:0, why:"8 − 2 = 6."}]},
+      {m:["steps","teal"], term:"Capacity units",
+       def:"Volume converts to capacity: these come up a lot.",
+       plain:"$1 cm^3 = 1 mL$, $1000 cm^3 = 1 L$, and $1 m^3 = 1000 L$.",
+       example:"5000 cm³ = 5 L.",
+       checksHead:"Your turn",
+       checks:[{q:"1 litre equals…", options:["1000 cm³","100 cm³","10 cm³"], answer:0, why:"1 L = 1000 cm³."}]}
+    ],
+    questions:[
+      { tag:"Units", ask:"1 litre equals how many cm³?",
+        options:[{label:"1000 cm³",key:"a"},{label:"100 cm³",key:"b"},{label:"10 cm³",key:"c"}],
+        answer:"a", correctNote:"1 L = 1000 cm³.", slips:[{ifTheyType:"b",say:"1 L = 1000 cm³."}], working:["1 L = 1000 mL = 1000 cm³."] },
+      { tag:"Units", ask:"How many millilitres are in 2 litres?", answer:"2000", correctNote:"1 L = 1000 mL.", slips:[{ifTheyType:"200",say:"1 L = 1000 mL, so 2 L = 2000 mL."}], working:["2 × 1000 = 2000 mL."] },
+      { tag:"Units", ask:"A tank holds 5000 cm³. How many litres is that? (1 cm³ = 1 mL)", answer:"5", correctNote:"5000 mL = 5 L.", slips:[{ifTheyType:"50",say:"Divide by 1000: 5000 cm³ = 5 L."}], working:["5000 cm³ = 5000 mL = 5 L."] },
+      { tag:"Units", ask:"1 cubic metre equals how many litres?",
+        options:[{label:"1000 L",key:"a"},{label:"100 L",key:"b"},{label:"10 L",key:"c"}],
+        answer:"a", correctNote:"1 m³ = 1000 L.", slips:[{ifTheyType:"b",say:"1 m³ = 1000 L."}], working:["1 m³ = 1000 L."] },
+      { tag:"Composite", ask:"A solid is a 2×2×2 cube with a 1×1×2 piece removed. Find its volume.", answer:"6", correctNote:"8 − 2.", slips:[{ifTheyType:"8",say:"Subtract the removed piece: 8 − 2 = 6."}], working:["Cube = 8, removed = 2.","V = 8 − 2 = 6 cm³."] }
+    ]
+  }
+];
+
+const GRAPHING = [
+  { id:"vardirect", name:"Direct variation", icon:["slope","blue"], summary:"y = kx", sessionSize:5,
+    learn:[
+      {m:["slope","blue"], term:"Direct variation",
+       def:"When one quantity is a constant multiple of another, they vary directly.",
+       plain:"$y = kx$, where k is the constant of variation. Find k from a given pair, then use it.",
+       example:"$y = kx$ with $y = 12$ when $x = 3$ gives $k = 4$.",
+       checksHead:"Your turn",
+       checks:[{q:"'y varies directly as x' is written…", options:["y = kx","y = k/x","y = x + k"], answer:0, why:"Direct variation: y = kx."}]},
+      {m:["steps","teal"], term:"Using the constant",
+       def:"Once you know k, substitute to find new values.",
+       plain:"If y varies as x², then doubling x makes y four times as big.",
+       example:"$y = 4x$: when $x = 5$, $y = 20$.",
+       checksHead:"Your turn",
+       checks:[{q:"If $y ∝ x^2$ and x doubles, y becomes…", options:["4 times as big","twice as big","half"], answer:0, why:"2² = 4."}]}
+    ],
+    questions:[
+      { tag:"Direct variation", ask:"'y varies directly as x' is written…",
+        options:[{label:"y = kx",key:"a"},{label:"y = k/x",key:"b"},{label:"y = x + k",key:"c"}],
+        answer:"a", correctNote:"A constant multiple.", slips:[{ifTheyType:"b",say:"y = k/x is inverse variation. Direct is y = kx."}], working:["Direct variation: y = kx."] },
+      { tag:"Direct variation", ask:"$y = kx$ and $y = 12$ when $x = 3$. Find $k$.", answer:"4", correctNote:"12 ÷ 3.", slips:[{ifTheyType:"36",say:"Divide: k = 12 ÷ 3 = 4."}], working:["k = y ÷ x = 12 ÷ 3 = 4."] },
+      { tag:"Direct variation", ask:"If $y = 4x$, find $y$ when $x = 5$.", answer:"20", correctNote:"4 × 5.", slips:[{ifTheyType:"9",say:"Multiply: 4 × 5 = 20."}], working:["y = 4 × 5 = 20."] },
+      { tag:"Direct variation", ask:"$y$ varies directly as $x$, with $y = 10$ when $x = 2$ (so $k = 5$). Find $y$ when $x = 7$.", answer:"35", correctNote:"5 × 7.", slips:[{ifTheyType:"15",say:"k = 5, so y = 5 × 7 = 35."}], working:["k = 10 ÷ 2 = 5.","y = 5 × 7 = 35."] },
+      { tag:"Direct variation", ask:"If $y ∝ x^2$ and $x$ doubles, $y$ becomes…",
+        options:[{label:"4 times as big",key:"a"},{label:"twice as big",key:"b"},{label:"half",key:"c"}],
+        answer:"a", correctNote:"2² = 4.", slips:[{ifTheyType:"b",say:"y depends on x², so doubling x gives 2² = 4 times."}], working:["y ∝ x², double x → 2² = 4 times."] }
+    ]
+  },
+  { id:"varinv", name:"Inverse variation", icon:["hyper","teal"], summary:"y = k/x", sessionSize:5,
+    learn:[
+      {m:["hyper","teal"], term:"Inverse variation",
+       def:"When one quantity goes up as the other goes down, they vary inversely.",
+       plain:"$y = k ÷ x$. Find k from a pair ($k = xy$), then use it.",
+       example:"$y = k/x$ with $y = 6$ when $x = 2$ gives $k = 12$.",
+       checksHead:"Your turn",
+       checks:[{q:"'y varies inversely as x' is written…", options:["y = k/x","y = kx","y = x − k"], answer:0, why:"Inverse variation: y = k/x."}]},
+      {m:["steps","blue"], term:"Using it",
+       def:"Once you have k, substitute the new x.",
+       plain:"As x increases, y decreases.",
+       example:"$y = 12/x$: when $x = 4$, $y = 3$.",
+       checksHead:"Your turn",
+       checks:[{q:"In inverse variation, as x increases, y…", options:["decreases","increases","stays the same"], answer:0, why:"They move in opposite directions."}]}
+    ],
+    questions:[
+      { tag:"Inverse variation", ask:"'y varies inversely as x' is written…",
+        options:[{label:"y = k/x",key:"a"},{label:"y = kx",key:"b"},{label:"y = x − k",key:"c"}],
+        answer:"a", correctNote:"y = k ÷ x.", slips:[{ifTheyType:"b",say:"y = kx is direct variation. Inverse is y = k/x."}], working:["Inverse variation: y = k/x."] },
+      { tag:"Inverse variation", ask:"$y = k/x$ and $y = 6$ when $x = 2$. Find $k$.", answer:"12", correctNote:"k = xy = 2 × 6.", slips:[{ifTheyType:"3",say:"k = x × y = 2 × 6 = 12."}], working:["k = xy = 2 × 6 = 12."] },
+      { tag:"Inverse variation", ask:"If $y = 12/x$, find $y$ when $x = 4$.", answer:"3", correctNote:"12 ÷ 4.", slips:[{ifTheyType:"48",say:"Divide: 12 ÷ 4 = 3."}], working:["y = 12 ÷ 4 = 3."] },
+      { tag:"Inverse variation", ask:"In inverse variation, as $x$ increases, $y$…",
+        options:[{label:"decreases",key:"a"},{label:"increases",key:"b"},{label:"stays the same",key:"c"}],
+        answer:"a", correctNote:"Opposite directions.", slips:[{ifTheyType:"b",say:"Inverse means opposite: as x goes up, y goes down."}], working:["y = k/x, so larger x → smaller y."] },
+      { tag:"Inverse variation", ask:"$y = k/x$ with $y = 8$ when $x = 3$ (so $k = 24$). Find $y$ when $x = 6$.", answer:"4", correctNote:"24 ÷ 6.", slips:[{ifTheyType:"16",say:"k = 24, so y = 24 ÷ 6 = 4."}], working:["k = 8 × 3 = 24.","y = 24 ÷ 6 = 4."] }
+    ]
+  },
+  { id:"sketchline", name:"Sketching lines", icon:["linefn","lilac"], summary:"Find the intercepts", sessionSize:5,
+    learn:[
+      {m:["linefn","lilac"], term:"The intercept method",
+       def:"The fastest way to sketch a line is to find where it cuts the axes.",
+       plain:"For the y-intercept, set $x = 0$. For the x-intercept, set $y = 0$. Then join them.",
+       example:"$y = 2x − 6$: y-intercept −6, x-intercept 3.",
+       checksHead:"Your turn",
+       checks:[{q:"The y-intercept of $y = 2x − 6$ is…", options:["−6","6","3"], answer:0, why:"Set x = 0: y = −6."}]},
+      {m:["steps","teal"], term:"General form",
+       def:"For a line like $ax + by = c$, the same trick works.",
+       plain:"Set one variable to 0 to find where it crosses each axis.",
+       example:"$x + y = 5$ crosses at $(5, 0)$ and $(0, 5)$.",
+       checksHead:"Your turn",
+       checks:[{q:"The line $x + y = 5$ cuts the axes at…", options:["(5, 0) and (0, 5)","(5, 5)","(0, 0)"], answer:0, why:"Set each variable to 0 in turn."}]}
+    ],
+    questions:[
+      { tag:"Sketching lines", ask:"Find the y-intercept of $y = 2x − 6$.", answer:"-6", alsoAccept:["−6"], correctNote:"Set x = 0.", slips:[{ifTheyType:"6",say:"At x = 0, y = −6."}], working:["x = 0 → y = −6."] },
+      { tag:"Sketching lines", ask:"Find the x-intercept of $y = 2x − 6$ (where y = 0).", answer:"3", correctNote:"0 = 2x − 6.", slips:[{ifTheyType:"6",say:"0 = 2x − 6 → 2x = 6 → x = 3."}], working:["0 = 2x − 6 → x = 3."] },
+      { tag:"Sketching lines", ask:"The line $x + y = 5$ cuts the axes at…",
+        options:[{label:"(5, 0) and (0, 5)",key:"a"},{label:"(5, 5)",key:"b"},{label:"(0, 0)",key:"c"}],
+        answer:"a", correctNote:"Set each variable to 0.", slips:[{ifTheyType:"b",say:"Set x=0 then y=0: (0,5) and (5,0)."}], working:["y=0 → x=5; x=0 → y=5."] },
+      { tag:"Sketching lines", ask:"Find the x-intercept of $3x + 2y = 12$ (set y = 0).", answer:"4", correctNote:"3x = 12.", slips:[{ifTheyType:"6",say:"Set y=0: 3x = 12 → x = 4."}], working:["y = 0 → 3x = 12 → x = 4."] },
+      { tag:"Sketching lines", ask:"Find the y-intercept of $3x + 2y = 12$ (set x = 0).", answer:"6", correctNote:"2y = 12.", slips:[{ifTheyType:"4",say:"Set x=0: 2y = 12 → y = 6."}], working:["x = 0 → 2y = 12 → y = 6."] }
+    ]
+  },
+  { id:"parabfeat", name:"Features of a parabola", icon:["parabaxes","blue"], summary:"Concavity, intercepts, axis", sessionSize:5,
+    learn:[
+      {m:["parabaxes","blue"], term:"Concave up or down",
+       def:"The sign of a in $y = ax^2 + bx + c$ tells you which way the parabola opens.",
+       plain:"$a > 0$ opens up (a minimum); $a < 0$ opens down (a maximum).",
+       example:"$y = −2x^2 + 3$ opens downward because a = −2.",
+       checksHead:"Your turn",
+       checks:[{q:"$y = x^2$ is concave…", options:["up","down","neither"], answer:0, why:"a = 1 > 0, so it opens up."}]},
+      {m:["vertex","teal"], term:"Intercepts & axis",
+       def:"The y-intercept is c; the x-intercepts come from factorising; the axis is $x = −b ÷ 2a$.",
+       plain:"The vertex sits on the axis of symmetry.",
+       example:"$y = x^2 − 4x + 3$: y-intercept 3, axis $x = 2$.",
+       checksHead:"Your turn",
+       checks:[{q:"The y-intercept of $y = x^2 − 4x + 3$ is…", options:["3","−3","4"], answer:0, why:"Set x = 0: y = 3."}]}
+    ],
+    questions:[
+      { tag:"Parabola features", ask:"$y = x^2$ is concave…",
+        options:[{label:"up",key:"a"},{label:"down",key:"b"},{label:"neither",key:"c"}],
+        answer:"a", correctNote:"a = 1 > 0.", slips:[{ifTheyType:"b",say:"a is positive, so it opens up."}], working:["a = 1 > 0 → concave up."] },
+      { tag:"Parabola features", ask:"$y = −2x^2 + 3$ is concave…",
+        options:[{label:"down",key:"a"},{label:"up",key:"b"},{label:"neither",key:"c"}],
+        answer:"a", correctNote:"a = −2 < 0.", slips:[{ifTheyType:"b",say:"a is negative, so it opens down."}], working:["a = −2 < 0 → concave down."] },
+      { tag:"Parabola features", ask:"Find the y-intercept of $y = x^2 − 4x + 3$.", answer:"3", correctNote:"Set x = 0.", slips:[{ifTheyType:"0",say:"At x = 0, y = 3 (the constant term)."}], working:["x = 0 → y = 3."] },
+      { tag:"Parabola features", ask:"The x-intercepts of $y = (x − 1)(x − 5)$ are…",
+        options:[{label:"x = 1 and x = 5",key:"a"},{label:"x = −1 and x = −5",key:"b"},{label:"x = 1 and x = −5",key:"c"}],
+        answer:"a", correctNote:"Each bracket = 0.", slips:[{ifTheyType:"b",say:"x − 1 = 0 → 1 and x − 5 = 0 → 5."}], working:["x = 1 or x = 5."] },
+      { tag:"Parabola features", ask:"The axis of symmetry of $y = x^2 − 4x + 3$ is $x = ?$ (use $−b ÷ 2a$).", answer:"2", correctNote:"4 ÷ 2.", slips:[{ifTheyType:"4",say:"−b/2a = 4/2 = 2."}], working:["x = −(−4) ÷ 2 = 2."] }
+    ]
+  },
+  { id:"transform", name:"Transforming curves", icon:["vertex","lilac"], summary:"Shift, flip & stretch a graph", sessionSize:5,
+    learn:[
+      {m:["vertex","blue"], term:"Sliding up and down",
+       def:"Adding a number to the whole equation slides the graph straight up or down.",
+       plain:"$y = f(x) + k$ moves the graph UP by k. A negative k moves it down. Every point keeps its x and just changes height.",
+       example:"$y = x^2 + 3$ is $y = x^2$ lifted up 3 units, so its lowest point moves from (0, 0) to (0, 3).",
+       checksHead:"Your turn",
+       checks:[{q:"$y = x^2 − 4$ compared with $y = x^2$ is moved…", options:["down 4","up 4","right 4"], answer:0, why:"Subtracting 4 lowers every point by 4."}]},
+      {m:["parabaxes","teal"], term:"Sliding left and right",
+       def:"Changing x INSIDE the brackets slides the graph sideways - and the sign feels back-to-front.",
+       plain:"$y = f(x − h)$ moves the graph RIGHT by h. So $(x − 3)$ goes right 3, while $(x + 3)$ goes LEFT 3. The sign is opposite to what it looks like.",
+       example:"$y = (x − 2)^2$ is $y = x^2$ slid 2 to the right; its turning point is at (2, 0).",
+       checksHead:"Your turn",
+       checks:[{q:"$y = (x + 5)^2$ is $y = x^2$ moved…", options:["left 5","right 5","up 5"], answer:0, why:"A plus inside the brackets shifts LEFT - opposite to the sign."}]},
+      {m:["curves","lilac"], term:"Flipping and stretching",
+       def:"A minus out the front flips the graph over; a number out the front makes it steeper or flatter.",
+       plain:"$y = −f(x)$ reflects the graph in the x-axis (upside down). $y = a f(x)$ with $a > 1$ makes it steeper (narrower); with $0 < a < 1$ it makes it flatter (wider).",
+       example:"$y = −x^2$ opens downward; $y = 3x^2$ is the same parabola but three times as steep.",
+       checksHead:"Your turn",
+       checks:[{q:"Compared with $y = x^2$, the graph of $y = 3x^2$ is…", options:["steeper (narrower)","wider","upside down"], answer:0, why:"a = 3 > 1 stretches it vertically, so it looks narrower."}]}
+    ],
+    questions:[
+      { tag:"Transformations", ask:"The graph of $y = x^2 + 5$ is $y = x^2$ moved…",
+        options:[{label:"up 5",key:"a"},{label:"down 5",key:"b"},{label:"left 5",key:"c"}],
+        answer:"a", correctNote:"Adding 5 lifts every point.", slips:[{ifTheyType:"b",say:"Adding raises the graph: + 5 moves it up 5."}], working:["y = f(x) + 5 → up 5."] },
+      { tag:"Transformations", ask:"The graph of $y = (x + 2)^2$ is $y = x^2$ moved…",
+        options:[{label:"left 2",key:"a"},{label:"right 2",key:"b"},{label:"up 2",key:"c"}],
+        answer:"a", correctNote:"A plus inside shifts LEFT - the sign is opposite.", slips:[{ifTheyType:"b",say:"Inside the brackets the sign flips: (x + 2) moves LEFT 2."}], working:["y = (x − h)² moves right h.","Here it's (x + 2), so h = −2 → left 2."] },
+      { tag:"Transformations", ask:"Compared with $y = x^2$, the graph of $y = −x^2$ is…",
+        options:[{label:"reflected in the x-axis (opens downward)",key:"a"},{label:"moved down 1",key:"b"},{label:"moved left 1",key:"c"}],
+        answer:"a", correctNote:"The minus out front flips it upside down.", slips:[{ifTheyType:"b",say:"A minus in front reflects the graph, it doesn't slide it. It opens downward."}], working:["y = −f(x) reflects in the x-axis."] },
+      { tag:"Transformations", ask:"Compared with $y = x^2$, the graph of $y = ½x^2$ is…",
+        options:[{label:"flatter (wider)",key:"a"},{label:"steeper (narrower)",key:"b"},{label:"moved up ½",key:"c"}],
+        answer:"a", correctNote:"0 < a < 1 makes it wider.", slips:[{ifTheyType:"b",say:"A fraction out front (between 0 and 1) flattens the curve, making it wider."}], working:["a = ½, and 0 < ½ < 1 → flatter/wider."] },
+      { tag:"Transformations", ask:"The parabola $y = (x + 1)^2 − 6$ has its turning point (vertex) at… (give it as a point)", answer:"(-1,-6)", alsoAccept:["-1,-6","(−1,−6)","−1,−6"], correctNote:"From $y = (x − h)^2 + k$ the vertex is (h, k).", slips:[{ifTheyType:"(1,-6)",say:"(x + 1) means h = −1, so the vertex is (−1, −6)."},{ifTheyType:"(1,6)",say:"Flip the inside sign and keep the outside: vertex (−1, −6)."}], working:["y = (x − h)² + k has vertex (h, k).","(x + 1) → h = −1; the + (−6) → k = −6.","Vertex = (−1, −6)."] }
+    ]
+  },
+  { id:"curvematch", name:"Which curve is which", icon:["curves","lilac"], summary:"Match equation to shape", sessionSize:5,
+    learn:[
+      {m:["curves","lilac"], term:"The curve families",
+       def:"Each type of equation has its own shape.",
+       plain:"$x^2$ → parabola; $k/x$ → hyperbola; $a^x$ → exponential; $x^3$ → cubic; $x^2 + y^2 = r^2$ → circle.",
+       example:"$y = 2^x$ is an exponential curve.",
+       checksHead:"Your turn",
+       checks:[{q:"$y = x^2$ is a…", options:["parabola","line","hyperbola"], answer:0, why:"An x² equation graphs as a parabola."}]},
+      {m:["ring","teal"], term:"Circles",
+       def:"A circle centred at the origin has equation $x^2 + y^2 = r^2$.",
+       plain:"The radius is the square root of the right-hand side.",
+       example:"$x^2 + y^2 = 25$ is a circle of radius 5.",
+       checksHead:"Your turn",
+       checks:[{q:"$x^2 + y^2 = 25$ is a…", options:["circle, radius 5","circle, radius 25","parabola"], answer:0, why:"r² = 25, so r = 5."}]}
+    ],
+    questions:[
+      { tag:"Curve shapes", ask:"$y = x^2$ is a…",
+        options:[{label:"parabola",key:"a"},{label:"line",key:"b"},{label:"hyperbola",key:"c"}],
+        answer:"a", correctNote:"x² → parabola.", slips:[{ifTheyType:"b",say:"A squared term curves: it's a parabola."}], working:["y = x² is a parabola."] },
+      { tag:"Curve shapes", ask:"$y = 2^x$ is a…",
+        options:[{label:"exponential curve",key:"a"},{label:"parabola",key:"b"},{label:"cubic",key:"c"}],
+        answer:"a", correctNote:"Variable in the power.", slips:[{ifTheyType:"b",say:"The x is in the power, so it's exponential."}], working:["y = 2^x is exponential."] },
+      { tag:"Curve shapes", ask:"$y = 6/x$ is a…",
+        options:[{label:"hyperbola",key:"a"},{label:"parabola",key:"b"},{label:"line",key:"c"}],
+        answer:"a", correctNote:"k/x → hyperbola.", slips:[{ifTheyType:"c",say:"Dividing by x gives a hyperbola, not a line."}], working:["y = 6/x is a hyperbola."] },
+      { tag:"Curve shapes", ask:"$x^2 + y^2 = 25$ is a…",
+        options:[{label:"circle, radius 5",key:"a"},{label:"circle, radius 25",key:"b"},{label:"parabola",key:"c"}],
+        answer:"a", correctNote:"r = √25 = 5.", slips:[{ifTheyType:"b",say:"r² = 25, so the radius is 5, not 25."}], working:["r² = 25 → r = 5."] },
+      { tag:"Curve shapes", ask:"$y = x^3$ is a…",
+        options:[{label:"cubic curve",key:"a"},{label:"parabola",key:"b"},{label:"hyperbola",key:"c"}],
+        answer:"a", correctNote:"x³ → cubic.", slips:[{ifTheyType:"b",say:"A cubed term gives a cubic, not a parabola."}], working:["y = x³ is a cubic."] }
+    ]
+  }
+];
+
+const PROBABILITY = [
+  { id:"probbasic", name:"Basic probability", icon:["dice","blue"], summary:"Favourable ÷ total", sessionSize:5,
+    learn:[
+      {m:["dice","blue"], term:"The probability formula",
+       def:"Probability is the number of favourable outcomes over the total number of equally likely outcomes.",
+       plain:"$P(E) = n(E) ÷ n(S)$. It is always between 0 (impossible) and 1 (certain).",
+       example:"A die shows an odd number: $P = 3 ÷ 6 = ½$.",
+       checksHead:"Your turn",
+       checks:[{q:"A die is rolled. P(an odd number) =", options:["1/2","1/3","1/6"], answer:0, why:"3 odd numbers out of 6."}]},
+      {m:["steps","teal"], term:"Counting outcomes",
+       def:"Count how many outcomes favour the event, and how many there are in total.",
+       plain:"For a bag of marbles, total = all marbles.",
+       example:"Bag of 6 red, 5 blue, 2 yellow (13 total): $P(red) = 6 ÷ 13$.",
+       checksHead:"Your turn",
+       checks:[{q:"Bag: 6 red, 5 blue, 2 yellow. P(red) =", options:["6/13","6/7","1/6"], answer:0, why:"6 red out of 13 marbles."}]}
+    ],
+    questions:[
+      { tag:"Probability", ask:"A coin is tossed. What is P(heads)?",
+        options:[{label:"1/2",key:"a"},{label:"1",key:"b"},{label:"0",key:"c"}],
+        answer:"a", correctNote:"1 of 2 outcomes.", slips:[{ifTheyType:"b",say:"Heads is one of two equally likely results: 1/2."}], working:["P(heads) = 1 ÷ 2 = 1/2."] },
+      { tag:"Probability", ask:"A die is rolled. What is P(an odd number)?",
+        options:[{label:"1/2",key:"a"},{label:"1/3",key:"b"},{label:"1/6",key:"c"}],
+        answer:"a", correctNote:"3 of 6.", slips:[{ifTheyType:"c",say:"Three odd numbers (1,3,5) out of 6: 3/6 = 1/2."}], working:["P = 3 ÷ 6 = 1/2."] },
+      { tag:"Probability", ask:"A die is rolled. What is P(a 4)?",
+        options:[{label:"1/6",key:"a"},{label:"1/4",key:"b"},{label:"1/2",key:"c"}],
+        answer:"a", correctNote:"1 of 6.", slips:[{ifTheyType:"b",say:"A die has 6 faces, so P(4) = 1/6."}], working:["P = 1 ÷ 6."] },
+      { tag:"Probability", ask:"What is the probability of an impossible event?",
+        options:[{label:"0",key:"a"},{label:"1",key:"b"},{label:"1/2",key:"c"}],
+        answer:"a", correctNote:"Impossible = 0.", slips:[{ifTheyType:"b",say:"1 is certain. Impossible is 0."}], working:["Impossible events have probability 0."] },
+      { tag:"Probability", ask:"A bag has 6 red, 5 blue and 2 yellow marbles (13 total). What is P(red)?",
+        options:[{label:"6/13",key:"a"},{label:"6/7",key:"b"},{label:"1/6",key:"c"}],
+        answer:"a", correctNote:"6 of 13.", slips:[{ifTheyType:"b",say:"The total is 13 marbles, so 6/13."}], working:["P(red) = 6 ÷ 13."] }
+    ]
+  },
+  { id:"probcomp", name:"Complementary & 'or' events", icon:["plusminus","teal"], summary:"Not, and either-or", sessionSize:5,
+    learn:[
+      {m:["plusminus","teal"], term:"Complementary events",
+       def:"The probability that something does NOT happen is 1 minus the probability that it does.",
+       plain:"$P(not E) = 1 − P(E)$. The two always add to 1.",
+       example:"If $P(rain) = 0.3$, then $P(no rain) = 0.7$.",
+       checksHead:"Your turn",
+       checks:[{q:"If P(rain) = 0.3, then P(no rain) =", options:["0.7","0.3","1.3"], answer:0, why:"1 − 0.3 = 0.7."}]},
+      {m:["steps","blue"], term:"'Or' events",
+       def:"For outcomes that can't happen together, add their probabilities.",
+       plain:"$P(A or B) = P(A) + P(B)$ when A and B are mutually exclusive.",
+       example:"A die: $P(2 or 5) = 1/6 + 1/6 = 1/3$.",
+       checksHead:"Your turn",
+       checks:[{q:"A die: P(2 or 5) =", options:["1/3","1/6","2/3"], answer:0, why:"1/6 + 1/6 = 2/6 = 1/3."}]}
+    ],
+    questions:[
+      { tag:"Complement", ask:"If P(rain) = 0.3, what is P(no rain)?",
+        options:[{label:"0.7",key:"a"},{label:"0.3",key:"b"},{label:"1.3",key:"c"}],
+        answer:"a", correctNote:"1 − 0.3.", slips:[{ifTheyType:"b",say:"The complement is 1 − 0.3 = 0.7."}], working:["P(not) = 1 − 0.3 = 0.7."] },
+      { tag:"Complement", ask:"A bag has 13 marbles, 2 of them yellow. What is P(not yellow)?",
+        options:[{label:"11/13",key:"a"},{label:"2/13",key:"b"},{label:"1/2",key:"c"}],
+        answer:"a", correctNote:"1 − 2/13.", slips:[{ifTheyType:"b",say:"2/13 is P(yellow). P(not yellow) = 11/13."}], working:["P(not yellow) = (13 − 2) ÷ 13 = 11/13."] },
+      { tag:"Or events", ask:"A die is rolled. What is P(a 2 or a 5)?",
+        options:[{label:"1/3",key:"a"},{label:"1/6",key:"b"},{label:"2/3",key:"c"}],
+        answer:"a", correctNote:"1/6 + 1/6.", slips:[{ifTheyType:"b",say:"Add the two: 1/6 + 1/6 = 1/3."}], working:["P = 1/6 + 1/6 = 2/6 = 1/3."] },
+      { tag:"Or events", ask:"A bag has 6 red, 5 blue and 2 yellow (13 total). What is P(red or yellow)?",
+        options:[{label:"8/13",key:"a"},{label:"6/13",key:"b"},{label:"2/13",key:"c"}],
+        answer:"a", correctNote:"(6 + 2) of 13.", slips:[{ifTheyType:"b",say:"Add red and yellow: (6 + 2)/13 = 8/13."}], working:["P = (6 + 2) ÷ 13 = 8/13."] },
+      { tag:"Complement", ask:"P(E) and P(not E) always add to…",
+        options:[{label:"1",key:"a"},{label:"0",key:"b"},{label:"2",key:"c"}],
+        answer:"a", correctNote:"They're complementary.", slips:[{ifTheyType:"b",say:"Something either happens or it doesn't: they add to 1."}], working:["P(E) + P(not E) = 1."] }
+    ]
+  },
+  { id:"probdice", name:"Two dice", icon:["dice","lilac"], summary:"36 outcomes", sessionSize:5,
+    learn:[
+      {m:["dice","lilac"], term:"The sample space",
+       def:"Rolling two dice gives 6 × 6 = 36 equally likely outcomes.",
+       plain:"A grid of all 36 pairs helps you count totals and doubles.",
+       example:"There are 6 doubles, so $P(double) = 6/36 = 1/6$.",
+       checksHead:"Your turn",
+       checks:[{q:"Rolling two dice, how many outcomes are there?", options:["36","12","6"], answer:0, why:"6 × 6 = 36."}]},
+      {m:["steps","blue"], term:"Counting totals",
+       def:"Count the pairs that give each total.",
+       plain:"A total of 7 happens 6 ways; a total of 12 only once.",
+       example:"$P(total of 12) = 1/36$.",
+       checksHead:"Your turn",
+       checks:[{q:"P(a total of 12) =", options:["1/36","2/36","6/36"], answer:0, why:"Only 6+6 gives 12."}]}
+    ],
+    questions:[
+      { tag:"Two dice", ask:"Rolling two dice, how many outcomes are there in total?",
+        options:[{label:"36",key:"a"},{label:"12",key:"b"},{label:"6",key:"c"}],
+        answer:"a", correctNote:"6 × 6.", slips:[{ifTheyType:"b",say:"It's 6 × 6 = 36, not 6 + 6."}], working:["6 × 6 = 36."] },
+      { tag:"Two dice", ask:"What is P(a double) when two dice are rolled?",
+        options:[{label:"6/36",key:"a"},{label:"1/36",key:"b"},{label:"12/36",key:"c"}],
+        answer:"a", correctNote:"6 doubles.", slips:[{ifTheyType:"b",say:"There are 6 doubles (1-1 to 6-6): 6/36."}], working:["6 doubles ÷ 36 = 6/36."] },
+      { tag:"Two dice", ask:"What is P(a total of 7)?",
+        options:[{label:"6/36",key:"a"},{label:"4/36",key:"b"},{label:"8/36",key:"c"}],
+        answer:"a", correctNote:"6 ways make 7.", slips:[{ifTheyType:"b",say:"Seven comes up 6 ways: 6/36."}], working:["1+6, 2+5, 3+4, 4+3, 5+2, 6+1 = 6 ways."] },
+      { tag:"Two dice", ask:"What is P(a total of 12)?",
+        options:[{label:"1/36",key:"a"},{label:"2/36",key:"b"},{label:"6/36",key:"c"}],
+        answer:"a", correctNote:"Only 6+6.", slips:[{ifTheyType:"b",say:"Only one way (6+6) gives 12."}], working:["Just 6 + 6 = 1 way → 1/36."] },
+      { tag:"Two dice", ask:"What is P(a total greater than 10)? (totals of 11 or 12)",
+        options:[{label:"3/36",key:"a"},{label:"2/36",key:"b"},{label:"4/36",key:"c"}],
+        answer:"a", correctNote:"11 (two ways) and 12 (one way).", slips:[{ifTheyType:"b",say:"11 happens twice and 12 once: 3/36."}], working:["Total 11: 2 ways; total 12: 1 way → 3/36."] }
+    ]
+  },
+  { id:"probtree", name:"Tree diagrams", icon:["tree","blue"], summary:"Multi-step events", sessionSize:5,
+    learn:[
+      {m:["tree","blue"], term:"Reading a tree",
+       def:"Multiply probabilities along the branches, and add across different paths.",
+       plain:"Each path's probability is the product along it. Check whether items are replaced.",
+       example:"Two coins: $P(two heads) = ½ × ½ = ¼$.",
+       checksHead:"Your turn",
+       checks:[{q:"Two coins tossed. P(two heads) = ½ × ½ =", options:["1/4","1/2","1/3"], answer:0, why:"Multiply along the branch."}]},
+      {m:["steps","teal"], term:"With or without replacement",
+       def:"Without replacement, the totals shrink after the first pick.",
+       plain:"The second denominator is one smaller when you don't replace.",
+       example:"3 red, 2 blue, pick 2 without replacing: $P(red, red) = 3/5 × 2/4 = 3/10$.",
+       checksHead:"Your turn",
+       checks:[{q:"'Without replacement' means the second probability's denominator…", options:["is one smaller","is the same","is one bigger"], answer:0, why:"One item has been removed."}]}
+    ],
+    questions:[
+      { tag:"Tree diagrams", ask:"On a tree diagram, along a single branch you…",
+        options:[{label:"multiply",key:"a"},{label:"add",key:"b"},{label:"subtract",key:"c"}],
+        answer:"a", correctNote:"Multiply along; add across.", slips:[{ifTheyType:"b",say:"Along a branch you multiply; you add across different branches."}], working:["Multiply along a branch."] },
+      { tag:"Tree diagrams", ask:"Two coins are tossed. What is P(two heads)? (½ × ½)",
+        options:[{label:"1/4",key:"a"},{label:"1/2",key:"b"},{label:"1/3",key:"c"}],
+        answer:"a", correctNote:"½ × ½.", slips:[{ifTheyType:"b",say:"Multiply along the branch: ½ × ½ = 1/4."}], working:["½ × ½ = 1/4."] },
+      { tag:"Tree diagrams", ask:"Two coins are tossed. What is P(at least one head)? (1 − P(no heads))",
+        options:[{label:"3/4",key:"a"},{label:"1/4",key:"b"},{label:"1/2",key:"c"}],
+        answer:"a", correctNote:"1 − ¼.", slips:[{ifTheyType:"b",say:"P(no heads) = 1/4, so P(at least one) = 3/4."}], working:["1 − P(no heads) = 1 − 1/4 = 3/4."] },
+      { tag:"Tree diagrams", ask:"'Without replacement' means the second probability's denominator…",
+        options:[{label:"is one smaller",key:"a"},{label:"is the same",key:"b"},{label:"is one bigger",key:"c"}],
+        answer:"a", correctNote:"One item removed.", slips:[{ifTheyType:"b",say:"Not replacing removes an item, so the total drops by one."}], working:["Total shrinks by 1 after the first pick."] },
+      { tag:"Tree diagrams", ask:"A bag has 3 red and 2 blue. Two are drawn without replacement. P(red then red) = 3/5 × 2/4 =",
+        options:[{label:"3/10",key:"a"},{label:"6/25",key:"b"},{label:"1/2",key:"c"}],
+        answer:"a", correctNote:"3/5 × 2/4.", slips:[{ifTheyType:"b",say:"Without replacement the second is 2/4: 3/5 × 2/4 = 3/10."}], working:["3/5 × 2/4 = 6/20 = 3/10."] }
+    ]
+  },
+  { id:"probcount", name:"Counting principle", icon:["steps","lilac"], summary:"Multiply the choices", sessionSize:5,
+    learn:[
+      {m:["steps","lilac"], term:"The counting principle",
+       def:"If one choice has m options and the next has n, together they have m × n arrangements.",
+       plain:"Multiply the number of options at each stage.",
+       example:"3 shirts and 4 pants give $3 × 4 = 12$ outfits.",
+       checksHead:"Your turn",
+       checks:[{q:"3 shirts and 4 pants give how many outfits?", options:["12","7","34"], answer:0, why:"3 × 4 = 12."}]},
+      {m:["dice","teal"], term:"With repeats",
+       def:"If choices can repeat, each stage keeps all its options.",
+       plain:"A 2-digit code from 0–9 has 10 × 10 = 100 options.",
+       example:"Three digits, each 0–9: $10 × 10 × 10 = 1000$.",
+       checksHead:"Your turn",
+       checks:[{q:"How many 2-digit codes from 0–9 (repeats allowed)?", options:["100","20","90"], answer:0, why:"10 × 10 = 100."}]}
+    ],
+    questions:[
+      { tag:"Counting", ask:"3 shirts and 4 pairs of pants give how many different outfits?",
+        options:[{label:"12",key:"a"},{label:"7",key:"b"},{label:"34",key:"c"}],
+        answer:"a", correctNote:"3 × 4.", slips:[{ifTheyType:"b",say:"Multiply, don't add: 3 × 4 = 12."}], working:["3 × 4 = 12."] },
+      { tag:"Counting", ask:"How many different 3-digit codes use digits 0–9 (repeats allowed)? (10 × 10 × 10)", answer:"1000", correctNote:"10³.", slips:[{ifTheyType:"30",say:"Multiply: 10 × 10 × 10 = 1000."}], working:["10 × 10 × 10 = 1000."] },
+      { tag:"Counting", ask:"How many 2-digit codes use digits 0–9 (repeats allowed)?", answer:"100", correctNote:"10 × 10.", slips:[{ifTheyType:"20",say:"Multiply: 10 × 10 = 100."}], working:["10 × 10 = 100."] },
+      { tag:"Counting", ask:"Choosing 1 of 5 entrées and 1 of 3 mains gives how many meals?",
+        options:[{label:"15",key:"a"},{label:"8",key:"b"},{label:"5",key:"c"}],
+        answer:"a", correctNote:"5 × 3.", slips:[{ifTheyType:"b",say:"Multiply the choices: 5 × 3 = 15."}], working:["5 × 3 = 15."] },
+      { tag:"Counting", ask:"A 4-digit PIN uses digits 0–9 with repeats allowed. How many PINs are possible? (10⁴)", answer:"10000", correctNote:"10⁴.", slips:[{ifTheyType:"40",say:"10 × 10 × 10 × 10 = 10000."}], working:["10⁴ = 10000."] }
+    ]
+  }
+];
+
+const STATISTICS = [
+  { id:"statscentre", name:"Mean, median, mode, range", icon:["bars","blue"], summary:"The key measures", sessionSize:5,
+    learn:[
+      {m:["bars","blue"], term:"The four measures",
+       def:"Mean is the average; median is the middle; mode is the most common; range is highest minus lowest.",
+       plain:"For the median, put the scores in order first.",
+       example:"For 7, 8, 4, 7, 2: mean 5.6, median 7, mode 7, range 6.",
+       checksHead:"Your turn",
+       checks:[{q:"The mean of 2, 4, 6, 8 is…", options:["5","4","6"], answer:0, why:"(2+4+6+8) ÷ 4 = 5."}]},
+      {m:["steps","teal"], term:"The median",
+       def:"Order the scores; the median is the middle one (or the average of the two middle ones).",
+       plain:"With an even number of scores, average the two in the middle.",
+       example:"2, 4, 6, 8: median = (4 + 6) ÷ 2 = 5.",
+       checksHead:"Your turn",
+       checks:[{q:"The median of 3, 7, 5, 9, 1 is…", options:["5","7","3"], answer:0, why:"Ordered: 1,3,5,7,9 → middle is 5."}]}
+    ],
+    questions:[
+      { tag:"Statistics", ask:"Find the mean of 2, 4, 6, 8.", answer:"5", correctNote:"20 ÷ 4.", slips:[{ifTheyType:"20",say:"Divide the total by how many: 20 ÷ 4 = 5."}], working:["(2+4+6+8) ÷ 4 = 20 ÷ 4 = 5."] },
+      { tag:"Statistics", ask:"Find the median of 3, 7, 5, 9, 1.", answer:"5", correctNote:"Order them first.", slips:[{ifTheyType:"7",say:"Order: 1,3,5,7,9. The middle is 5."}], working:["Ordered: 1, 3, 5, 7, 9.","Middle value = 5."] },
+      { tag:"Statistics", ask:"Find the mode of 2, 3, 3, 5, 7.", answer:"3", correctNote:"Most common.", slips:[{ifTheyType:"5",say:"The mode is the most frequent score: 3."}], working:["3 appears twice → mode = 3."] },
+      { tag:"Statistics", ask:"Find the range of 4, 9, 2, 10.", answer:"8", correctNote:"10 − 2.", slips:[{ifTheyType:"10",say:"Range = highest − lowest = 10 − 2 = 8."}], working:["10 − 2 = 8."] },
+      { tag:"Statistics", ask:"Find the median of 2, 4, 6, 8 (average the two middle scores).", answer:"5", correctNote:"(4 + 6) ÷ 2.", slips:[{ifTheyType:"6",say:"Average the two middle values: (4 + 6) ÷ 2 = 5."}], working:["Middle two are 4 and 6.","(4 + 6) ÷ 2 = 5."] }
+    ]
+  },
+  { id:"statstable", name:"Mean from a table", icon:["bars","teal"], summary:"Using frequencies", sessionSize:5,
+    learn:[
+      {m:["bars","teal"], term:"Mean from a frequency table",
+       def:"Multiply each score by its frequency, add these up, then divide by the total frequency.",
+       plain:"$Mean = Σfx ÷ Σf$.",
+       example:"Scores 1(×2), 2(×3): $Σfx = 2 + 6 = 8$, $Σf = 5$, mean = 1.6.",
+       checksHead:"Your turn",
+       checks:[{q:"The mean from a table is…", options:["Σfx ÷ Σf","Σf ÷ Σx","Σx ÷ n"], answer:0, why:"Total of f×x over total frequency."}]},
+      {m:["steps","blue"], term:"The mode in a table",
+       def:"The mode is the score with the highest frequency.",
+       plain:"Look for the biggest frequency, then read its score.",
+       example:"If score 6 has the highest frequency, the mode is 6.",
+       checksHead:"Your turn",
+       checks:[{q:"The modal score in a frequency table has…", options:["the highest frequency","the highest score","the middle frequency"], answer:0, why:"Mode = most frequent."}]}
+    ],
+    questions:[
+      { tag:"Frequency tables", ask:"The mean from a frequency table is…",
+        options:[{label:"Σfx ÷ Σf",key:"a"},{label:"Σf ÷ Σx",key:"b"},{label:"Σx ÷ n",key:"c"}],
+        answer:"a", correctNote:"Total f×x over total f.", slips:[{ifTheyType:"b",say:"It's the sum of f×x divided by the total frequency."}], working:["Mean = Σfx ÷ Σf."] },
+      { tag:"Frequency tables", ask:"If Σfx = 60 and Σf = 20, find the mean.", answer:"3", correctNote:"60 ÷ 20.", slips:[{ifTheyType:"40",say:"Divide: 60 ÷ 20 = 3."}], working:["Mean = 60 ÷ 20 = 3."] },
+      { tag:"Frequency tables", ask:"Scores 1 (×2) and 2 (×3): Σfx = 8 and Σf = 5. Find the mean.", answer:"1.6", correctNote:"8 ÷ 5.", slips:[{ifTheyType:"8",say:"Divide by the total frequency: 8 ÷ 5 = 1.6."}], working:["Mean = 8 ÷ 5 = 1.6."] },
+      { tag:"Frequency tables", ask:"In a frequency table, the modal score is the one with…",
+        options:[{label:"the highest frequency",key:"a"},{label:"the highest score",key:"b"},{label:"the middle frequency",key:"c"}],
+        answer:"a", correctNote:"Most frequent.", slips:[{ifTheyType:"b",say:"Mode is about frequency, not the size of the score."}], working:["Mode = score with highest frequency."] },
+      { tag:"Frequency tables", ask:"Scores 5 (×1), 6 (×3), 7 (×1): Σf = 5 and Σfx = 30. Find the mean.", answer:"6", correctNote:"30 ÷ 5.", slips:[{ifTheyType:"18",say:"Divide by Σf = 5: 30 ÷ 5 = 6."}], working:["Σfx = 5 + 18 + 7 = 30.","Mean = 30 ÷ 5 = 6."] }
+    ]
+  },
+  { id:"statsiqr", name:"Quartiles & IQR", icon:["bars","lilac"], summary:"The middle spread", sessionSize:5,
+    learn:[
+      {m:["bars","lilac"], term:"Quartiles",
+       def:"Quartiles split ordered data into four equal parts: Q1, Q2 (the median) and Q3.",
+       plain:"25% of scores fall below Q1 and 25% above Q3.",
+       example:"For 1,3,5,7,9,11,13,15: Q1 = 4, median = 8, Q3 = 12.",
+       checksHead:"Your turn",
+       checks:[{q:"The median is also called…", options:["Q2","Q1","Q3"], answer:0, why:"The median is the second quartile."}]},
+      {m:["steps","teal"], term:"Interquartile range",
+       def:"The IQR is Q3 minus Q1: the spread of the middle half of the data.",
+       plain:"It ignores the extreme values (outliers).",
+       example:"Q1 = 4, Q3 = 10: $IQR = 10 − 4 = 6$.",
+       checksHead:"Your turn",
+       checks:[{q:"The interquartile range is…", options:["Q3 − Q1","Q3 + Q1","Q2"], answer:0, why:"IQR = Q3 − Q1."}]}
+    ],
+    questions:[
+      { tag:"Quartiles", ask:"The interquartile range is…",
+        options:[{label:"Q3 − Q1",key:"a"},{label:"Q3 + Q1",key:"b"},{label:"Q2",key:"c"}],
+        answer:"a", correctNote:"Upper minus lower quartile.", slips:[{ifTheyType:"b",say:"Subtract: IQR = Q3 − Q1."}], working:["IQR = Q3 − Q1."] },
+      { tag:"Quartiles", ask:"If Q1 = 4 and Q3 = 10, find the IQR.", answer:"6", correctNote:"10 − 4.", slips:[{ifTheyType:"14",say:"Subtract: 10 − 4 = 6."}], working:["IQR = 10 − 4 = 6."] },
+      { tag:"Quartiles", ask:"The median is also known as…",
+        options:[{label:"Q2",key:"a"},{label:"Q1",key:"b"},{label:"Q3",key:"c"}],
+        answer:"a", correctNote:"The second quartile.", slips:[{ifTheyType:"b",say:"Q1 is the lower quartile. The median is Q2."}], working:["Median = Q2."] },
+      { tag:"Quartiles", ask:"The IQR describes the spread of the…",
+        options:[{label:"middle 50% of scores",key:"a"},{label:"top 25%",key:"b"},{label:"whole range",key:"c"}],
+        answer:"a", correctNote:"Between Q1 and Q3.", slips:[{ifTheyType:"c",say:"The IQR is just the middle half, between Q1 and Q3."}], working:["IQR covers the middle 50% of the data."] },
+      { tag:"Quartiles", ask:"For 1,3,5,7,9,11,13,15: Q1 = 4 and Q3 = 12. Find the IQR.", answer:"8", correctNote:"12 − 4.", slips:[{ifTheyType:"14",say:"IQR = Q3 − Q1 = 12 − 4 = 8."}], working:["IQR = 12 − 4 = 8."] }
+    ]
+  },
+  { id:"statssd", name:"Standard deviation & normal curve", icon:["bell","blue"], summary:"Measuring spread", sessionSize:5,
+    learn:[
+      {m:["bell","blue"], term:"Standard deviation",
+       def:"Standard deviation measures how spread out the data is from the mean.",
+       plain:"Larger means more spread; if every value equals the mean, it is 0.",
+       example:"Two cricketers with the same average can have very different standard deviations.",
+       checksHead:"Your turn",
+       checks:[{q:"A larger standard deviation means the data is…", options:["more spread out","closer to the mean","all equal"], answer:0, why:"Bigger SD = more spread."}]},
+      {m:["bell","teal"], term:"The normal curve",
+       def:"The bell-shaped normal curve describes many large data sets.",
+       plain:"About 68% of data lies within 1 standard deviation of the mean, and about 95% within 2.",
+       example:"Mean 170, SD 6: about 68% are between 164 and 176 cm.",
+       checksHead:"Your turn",
+       checks:[{q:"About what % of data lies within 1 SD of the mean?", options:["68%","95%","50%"], answer:0, why:"The 68–95–99.7 rule."}]}
+    ],
+    questions:[
+      { tag:"Standard deviation", ask:"A larger standard deviation means the data is…",
+        options:[{label:"more spread out",key:"a"},{label:"closer to the mean",key:"b"},{label:"all equal",key:"c"}],
+        answer:"a", correctNote:"Bigger SD = more spread.", slips:[{ifTheyType:"b",say:"A big SD means the values are far from the mean."}], working:["Larger SD → more spread out."] },
+      { tag:"Standard deviation", ask:"If every value equals the mean, the standard deviation is…",
+        options:[{label:"0",key:"a"},{label:"1",key:"b"},{label:"the mean",key:"c"}],
+        answer:"a", correctNote:"No spread at all.", slips:[{ifTheyType:"b",say:"No spread means SD = 0."}], working:["All values equal → SD = 0."] },
+      { tag:"Normal curve", ask:"In a normal distribution, about what percentage lies within 1 standard deviation of the mean?",
+        options:[{label:"68%",key:"a"},{label:"95%",key:"b"},{label:"50%",key:"c"}],
+        answer:"a", correctNote:"The 68–95–99.7 rule.", slips:[{ifTheyType:"b",say:"95% is within 2 SDs. Within 1 SD is about 68%."}], working:["About 68% within 1 SD."] },
+      { tag:"Normal curve", ask:"About what percentage lies within 2 standard deviations of the mean?",
+        options:[{label:"95%",key:"a"},{label:"68%",key:"b"},{label:"99.7%",key:"c"}],
+        answer:"a", correctNote:"Within 2 SDs ≈ 95%.", slips:[{ifTheyType:"b",say:"68% is within 1 SD. Within 2 SDs it's about 95%."}], working:["About 95% within 2 SDs."] },
+      { tag:"Normal curve", ask:"Heights have mean 170 and SD 6. 'Within 1 SD' runs from 164 to ___ cm.", answer:"176", correctNote:"170 + 6.", slips:[{ifTheyType:"170",say:"Add one SD: 170 + 6 = 176."}], working:["170 + 6 = 176 cm."] }
+    ]
+  },
+  { id:"statsscatter", name:"Scatter plots & best fit", icon:["slope","lilac"], summary:"Correlation & prediction", sessionSize:5,
+    learn:[
+      {m:["slope","lilac"], term:"Correlation",
+       def:"A scatter plot shows how two variables are related; a line of best fit models the trend.",
+       plain:"If both rise together, the correlation is positive; if one falls as the other rises, it's negative.",
+       example:"Height vs shoe size usually shows positive correlation.",
+       checksHead:"Your turn",
+       checks:[{q:"As one variable increases and the other also increases, the correlation is…", options:["positive","negative","none"], answer:0, why:"Both rise together → positive."}]},
+      {m:["steps","teal"], term:"Interpolation & extrapolation",
+       def:"Use the line of best fit to estimate values.",
+       plain:"Interpolation estimates within the data; extrapolation estimates beyond it.",
+       example:"Predicting a mark inside the measured range is interpolation.",
+       checksHead:"Your turn",
+       checks:[{q:"Estimating within the data range is called…", options:["interpolation","extrapolation","deviation"], answer:0, why:"'Inter' = inside the data."}]}
+    ],
+    questions:[
+      { tag:"Scatter", ask:"A line of best fit is drawn on a…",
+        options:[{label:"scatter plot",key:"a"},{label:"pie chart",key:"b"},{label:"histogram",key:"c"}],
+        answer:"a", correctNote:"It models a scatter.", slips:[{ifTheyType:"c",say:"A line of best fit goes on a scatter plot."}], working:["Line of best fit → scatter plot."] },
+      { tag:"Scatter", ask:"As one variable increases and the other also increases, the correlation is…",
+        options:[{label:"positive",key:"a"},{label:"negative",key:"b"},{label:"none",key:"c"}],
+        answer:"a", correctNote:"Both rise together.", slips:[{ifTheyType:"b",say:"Negative is when one falls as the other rises. Both rising is positive."}], working:["Both increase → positive correlation."] },
+      { tag:"Scatter", ask:"Estimating a value within the range of the data is called…",
+        options:[{label:"interpolation",key:"a"},{label:"extrapolation",key:"b"},{label:"correlation",key:"c"}],
+        answer:"a", correctNote:"Inside the data.", slips:[{ifTheyType:"b",say:"Extrapolation is beyond the data. Within it is interpolation."}], working:["Within the data → interpolation."] },
+      { tag:"Scatter", ask:"Estimating a value beyond the range of the data is called…",
+        options:[{label:"extrapolation",key:"a"},{label:"interpolation",key:"b"},{label:"deviation",key:"c"}],
+        answer:"a", correctNote:"Beyond the data.", slips:[{ifTheyType:"b",say:"Interpolation is within the data. Beyond it is extrapolation."}], working:["Beyond the data → extrapolation."] },
+      { tag:"Scatter", ask:"Points scattered with no pattern show…",
+        options:[{label:"no correlation",key:"a"},{label:"strong positive",key:"b"},{label:"strong negative",key:"c"}],
+        answer:"a", correctNote:"No trend.", slips:[{ifTheyType:"b",say:"No pattern means no correlation."}], working:["No pattern → no correlation."] }
+    ]
+  }
+];
+
+const FINFURTHER = [
+  { id:"finsi", name:"Simple interest", icon:["percent","blue"], summary:"A flat rate each year", sessionSize:5,
+    learn:[
+      {m:["percent","blue"], term:"The simple interest formula",
+       def:"Simple interest is the same amount each period: a flat rate.",
+       plain:"$I = Prn ÷ 100$, where P is the principal, r the rate (%) and n the number of years.",
+       example:"$1000 at 5% for 2 years: $I = 1000 × 5 × 2 ÷ 100 = 100$.",
+       checksHead:"Your turn",
+       checks:[{q:"Simple interest on $1000 at 5% p.a. for 2 years is…", options:["$100","$50","$1100"], answer:0, why:"1000 × 5 × 2 ÷ 100 = 100."}]},
+      {m:["coins","teal"], term:"Reading the question",
+       def:"Pick out P, r and n, then substitute.",
+       plain:"Keep the rate as a percentage in this formula (the ÷ 100 handles it).",
+       example:"$500 at 4% for 1 year: $I = 20$.",
+       checksHead:"Your turn",
+       checks:[{q:"Simple interest on $500 at 4% for 1 year is…", options:["$20","$40","$504"], answer:0, why:"500 × 4 × 1 ÷ 100 = 20."}]}
+    ],
+    questions:[
+      { tag:"Simple interest", ask:"Find the simple interest on $1000 at 5% p.a. for 2 years. ($I = Prn ÷ 100$)", answer:"100", correctNote:"1000 × 5 × 2 ÷ 100.", slips:[{ifTheyType:"1100",say:"That's principal + interest. The interest alone is $100."}], working:["I = 1000 × 5 × 2 ÷ 100 = 100."] },
+      { tag:"Simple interest", ask:"Find the simple interest on $2000 at 10% p.a. for 3 years.", answer:"600", correctNote:"2000 × 10 × 3 ÷ 100.", slips:[{ifTheyType:"60",say:"2000 × 10 × 3 ÷ 100 = 600."}], working:["I = 2000 × 10 × 3 ÷ 100 = 600."] },
+      { tag:"Simple interest", ask:"Find the simple interest on $500 at 4% p.a. for 1 year.", answer:"20", correctNote:"500 × 4 × 1 ÷ 100.", slips:[{ifTheyType:"24",say:"The interest is $20 (not the total)."}], working:["I = 500 × 4 × 1 ÷ 100 = 20."] },
+      { tag:"Simple interest", ask:"Which is the simple interest formula?",
+        options:[{label:"I = Prn ÷ 100",key:"a"},{label:"I = P(1 + r)ⁿ",key:"b"},{label:"I = Pr ÷ n",key:"c"}],
+        answer:"a", correctNote:"Prn over 100.", slips:[{ifTheyType:"b",say:"That's compound interest. Simple interest is Prn ÷ 100."}], working:["I = Prn ÷ 100."] },
+      { tag:"Simple interest", ask:"How much simple interest does $800 earn at 6% p.a. for 2 years?", answer:"96", correctNote:"800 × 6 × 2 ÷ 100.", slips:[{ifTheyType:"48",say:"Two years: 800 × 6 × 2 ÷ 100 = 96."}], working:["I = 800 × 6 × 2 ÷ 100 = 96."] }
+    ]
+  },
+  { id:"finci", name:"Compound interest", icon:["grow","teal"], summary:"Interest on your interest", sessionSize:5,
+    learn:[
+      {m:["grow","teal"], term:"The compound interest formula",
+       def:"Each period's interest is added to the principal, so you earn interest on your interest.",
+       plain:"$A = P(1 + r ÷ 100)^n$ gives the final amount; interest is $A − P$.",
+       example:"$1000 at 10% for 2 years: $A = 1000 × 1.1^2 = 1210$.",
+       checksHead:"Your turn",
+       checks:[{q:"The compound interest formula for the final amount is…", options:["A = P(1 + r/100)ⁿ","A = Prn/100","A = P + rn"], answer:0, why:"The principal grows by (1 + r/100) each period."}]},
+      {m:["coins","blue"], term:"Finding the interest",
+       def:"Work out the final amount A, then subtract the principal.",
+       plain:"Interest earned = $A − P$.",
+       example:"$1000 → $1210, so interest is $210.",
+       checksHead:"Your turn",
+       checks:[{q:"Compound interest beats simple interest because…", options:["you earn interest on your interest","the rate is higher","the time is longer"], answer:0, why:"Interest is added to the principal each period."}]}
+    ],
+    questions:[
+      { tag:"Compound interest", ask:"Which is the compound interest formula for the final amount?",
+        options:[{label:"A = P(1 + r/100)ⁿ",key:"a"},{label:"A = Prn/100",key:"b"},{label:"A = P + rn",key:"c"}],
+        answer:"a", correctNote:"Grows each period.", slips:[{ifTheyType:"b",say:"That's simple interest. Compound is A = P(1 + r/100)ⁿ."}], working:["A = P(1 + r/100)ⁿ."] },
+      { tag:"Compound interest", ask:"$1000 at 10% compounded annually for 2 years. Find the final amount. ($1000 × 1.1^2$)", answer:"1210", correctNote:"1000 × 1.21.", slips:[{ifTheyType:"1200",say:"1.1² = 1.21, so 1000 × 1.21 = 1210."}], working:["A = 1000 × 1.1² = 1000 × 1.21 = 1210."] },
+      { tag:"Compound interest", ask:"From the previous question, how much interest was earned ($A − P$)?", answer:"210", correctNote:"1210 − 1000.", slips:[{ifTheyType:"1210",say:"Interest is A − P = 1210 − 1000 = 210."}], working:["Interest = 1210 − 1000 = 210."] },
+      { tag:"Compound interest", ask:"Compound interest earns more than simple interest because…",
+        options:[{label:"you earn interest on your interest",key:"a"},{label:"the rate is higher",key:"b"},{label:"the time is longer",key:"c"}],
+        answer:"a", correctNote:"Interest compounds.", slips:[{ifTheyType:"b",say:"Same rate and time; the difference is earning interest on interest."}], working:["Interest is added to the principal each period."] },
+      { tag:"Compound interest", ask:"$500 at 20% compounded annually for 2 years. Find the final amount. ($500 × 1.2^2$)", answer:"720", correctNote:"500 × 1.44.", slips:[{ifTheyType:"700",say:"1.2² = 1.44, so 500 × 1.44 = 720."}], working:["A = 500 × 1.2² = 500 × 1.44 = 720."] }
+    ]
+  },
+  { id:"findep", name:"Depreciation", icon:["decay","lilac"], summary:"Value falling over time", sessionSize:5,
+    learn:[
+      {m:["decay","lilac"], term:"The depreciation formula",
+       def:"Some items (cars, computers) lose value each year by a percentage.",
+       plain:"$value = P(1 − r ÷ 100)^n$: the same as compound interest but subtracting.",
+       example:"$10 000 car at 10% p.a. after 1 year: $10 000 × 0.9 = 9000$.",
+       checksHead:"Your turn",
+       checks:[{q:"Depreciation uses the formula…", options:["P(1 − r/100)ⁿ","P(1 + r/100)ⁿ","Prn/100"], answer:0, why:"Value falls, so subtract the rate."}]},
+      {m:["coins","teal"], term:"Repeated years",
+       def:"Raise the multiplier to the power of the number of years.",
+       plain:"Each year multiplies the value by $(1 − r ÷ 100)$.",
+       example:"$10 000 at 10% after 2 years: $10 000 × 0.9^2 = 8100$.",
+       checksHead:"Your turn",
+       checks:[{q:"Depreciation means the value…", options:["decreases over time","increases over time","stays the same"], answer:0, why:"Depreciation is a loss of value."}]}
+    ],
+    questions:[
+      { tag:"Depreciation", ask:"Which formula gives a depreciated value?",
+        options:[{label:"P(1 − r/100)ⁿ",key:"a"},{label:"P(1 + r/100)ⁿ",key:"b"},{label:"Prn/100",key:"c"}],
+        answer:"a", correctNote:"Subtract the rate.", slips:[{ifTheyType:"b",say:"That grows the value. Depreciation subtracts: P(1 − r/100)ⁿ."}], working:["value = P(1 − r/100)ⁿ."] },
+      { tag:"Depreciation", ask:"A $10 000 car depreciates 10% p.a. Find its value after 1 year. ($10 000 × 0.9$)", answer:"9000", correctNote:"10 000 × 0.9.", slips:[{ifTheyType:"1000",say:"That's the loss. The value is 10 000 × 0.9 = 9000."}], working:["10 000 × 0.9 = 9000."] },
+      { tag:"Depreciation", ask:"From the previous car, find its value after 2 years. ($10 000 × 0.9^2$)", answer:"8100", correctNote:"10 000 × 0.81.", slips:[{ifTheyType:"8000",say:"0.9² = 0.81, so 10 000 × 0.81 = 8100."}], working:["10 000 × 0.9² = 10 000 × 0.81 = 8100."] },
+      { tag:"Depreciation", ask:"Depreciation means the value…",
+        options:[{label:"decreases over time",key:"a"},{label:"increases over time",key:"b"},{label:"stays the same",key:"c"}],
+        answer:"a", correctNote:"A loss of value.", slips:[{ifTheyType:"b",say:"Depreciation is value going down, not up."}], working:["Depreciation = value decreasing."] },
+      { tag:"Depreciation", ask:"A $2000 laptop depreciates 50% p.a. Find its value after 1 year.", answer:"1000", correctNote:"2000 × 0.5.", slips:[{ifTheyType:"1500",say:"50% off leaves half: 2000 × 0.5 = 1000."}], working:["2000 × 0.5 = 1000."] }
+    ]
+  }
+];
+
+
 const TOPICS = [
   /* ---------- Year 9 & 10 topics (newest developed first) ---------- */
+  { id:"quadratics", group:"Year 9 & 10", name:"Quadratic equations & the parabola", icon:["parab","lilac"],
+    blurb:"Factorising, completing the square, the formula & the graph",
+    note:"tip: solving a quadratic finds where its parabola crosses the x-axis",
+    worksheet:{ file:"M3_Quadratics_Worksheet.pdf", pass:"m3m.au" },
+    parts: QUADRATICS },
+  { id:"trig", group:"Year 9 & 10", name:"Trigonometry", icon:["tri","blue"],
+    blurb:"Pythagoras, SOH CAH TOA, bearings & the sine/cosine rules",
+    note:"tip: this builds from Year 9 right-angled triangles up to Year 10 non-right triangles",
+    worksheet:{ file:"M3_Trigonometry_Worksheet.pdf", pass:"m3m.au" },
+    parts: TRIG },
+  { id:"savol", group:"Year 9 & 10", name:"Surface area & volume", icon:["cube","teal"],
+    blurb:"Prisms, cylinders, cones, spheres & unit conversions",
+    note:"tip: a cone or pyramid is one third of the prism or cylinder around it",
+    worksheet:{ file:"M3_Surface_Area_Volume_Worksheet.pdf", pass:"m3m.au" },
+    parts: SAVOL },
+  { id:"graphing", group:"Year 9 & 10", name:"Graphing", icon:["curves","blue"],
+    blurb:"Variation, sketching lines & the curve families",
+    note:"tip: find where a graph cuts the axes - that's the fastest sketch",
+    worksheet:{ file:"M3_Graphing_Worksheet.pdf", pass:"m3m.au" },
+    parts: GRAPHING },
+  { id:"probability", group:"Year 9 & 10", name:"Probability", icon:["dice","lilac"],
+    blurb:"Chance, two dice, tree diagrams & counting",
+    note:"tip: along a tree branch you multiply, across branches you add",
+    worksheet:{ file:"M3_Probability_Worksheet.pdf", pass:"m3m.au" },
+    parts: PROBABILITY },
+  { id:"statistics", group:"Year 9 & 10", name:"Statistics", icon:["bars","teal"],
+    blurb:"Averages, spread, standard deviation & scatter plots",
+    note:"tip: this builds from Year 9 averages up to Year 10 standard deviation",
+    worksheet:{ file:"M3_Statistics_Worksheet.pdf", pass:"m3m.au" },
+    parts: STATISTICS },
+  { id:"finance", group:"Year 9 & 10", name:"Financial maths", icon:["bank","blue"],
+    blurb:"Earning, spending, simple & compound interest, depreciation",
+    note:"tip: this builds from Year 9 consumer basics up to Year 10 interest and depreciation",
+    worksheet:{ file:"M3_Financial_Maths_Worksheet.pdf", pass:"m3m.au" },
+    parts: LESSONS.concat(FINFURTHER) },
+  { id:"simeq", group:"Year 9 & 10", name:"Simultaneous equations", icon:["cross2","blue"],
+    blurb:"Graphs, substitution, elimination, word problems & curves",
+    note:"tip: the solution is the point that makes BOTH equations true - it works up from Year 9 basics to Year 10 curves",
+    worksheet:{ file:"M3_Simultaneous_Equations_Worksheet.pdf", pass:"m3m.au" },
+    parts: SIMEQ },
   { id:"logs910", group:"Year 9 & 10", name:"Logarithms", icon:["expo","lilac"],
     blurb:"What logs are, the log laws & solving",
     note:"tip: a logarithm is just an exponent - it answers 'what power?'",
@@ -2860,11 +4121,8 @@ const TOPICS = [
   { id:"nonlinear", group:"Year 9 & 10", name:"Non-linear relationships", emoji:"📈", icon:["curves","lilac"],
     blurb:"Parabolas, circles, hyperbolas, exponentials & cubics",
     note:"tip: use the sliders in each Learn card to see the curves move",
+    worksheet:{ file:"M3_Nonlinear_Relationships_Worksheet.pdf", pass:"m3m.au" },
     parts: NONLINEAR },
-  { id:"consumer", group:"Year 9 & 10", name:"Consumer Arithmetic", emoji:"💵",
-    blurb:"Earning, spending, tax & best value",
-    note:"throughout: 1 year = 52 weeks = 26 fortnights = 12 months",
-    parts: LESSONS },
   /* ---------- Year 9 & 10 extras (practice & help, added as we go) ---------- */
   { id:"exam", group:"Year 9 & 10", extra:true, name:"Exam practice papers", emoji:"📝", icon:["doc","peach"], unit:"papers",
     blurb:"Mixed papers: indices, trig, area & volume, geometry",
@@ -2958,7 +4216,16 @@ const ICONS={
   expandbr:`<path d="M43 28 C34 40 34 56 43 68"/><path d="M53 28 C62 40 62 56 53 68"/>`,
   factorbr:`<path d="M37 28 C46 40 46 56 37 68"/><path d="M59 28 C50 40 50 56 59 68"/><circle cx="48" cy="48" r="3.4" fill="currentColor"/>`,
   equals:`<line x1="30" y1="42" x2="66" y2="42"/><line x1="30" y1="54" x2="66" y2="54"/>`,
-  subst:`<path d="M30 40 H60"/><path d="M54 34 L60 40 L54 46"/><path d="M66 56 H36"/><path d="M42 50 L36 56 L42 62"/>`
+  subst:`<path d="M30 40 H60"/><path d="M54 34 L60 40 L54 46"/><path d="M66 56 H36"/><path d="M42 50 L36 56 L42 62"/>`,
+  tri:`<path d="M30 68 H70 V30 Z"/><path d="M62 68 V60 H70"/>`,
+  cube:`<path d="M34 42 H60 V68 H34 Z"/><path d="M34 42 L46 30 H72 L60 42"/><path d="M60 68 L72 56 V30"/>`,
+  cylinder:`<ellipse cx="48" cy="34" rx="18" ry="7"/><path d="M30 34 V62"/><path d="M66 34 V62"/><path d="M30 62 A18 7 0 0 0 66 62"/>`,
+  sphere:`<circle cx="48" cy="48" r="20"/><ellipse cx="48" cy="48" rx="20" ry="7"/>`,
+  cone:`<path d="M48 28 L66 64 L30 64 Z"/><path d="M30 64 A18 6 0 0 0 66 64"/>`,
+  dice:`<rect x="30" y="30" width="36" height="36" rx="8"/><circle cx="40" cy="40" r="2.6" fill="currentColor"/><circle cx="56" cy="40" r="2.6" fill="currentColor"/><circle cx="48" cy="48" r="2.6" fill="currentColor"/><circle cx="40" cy="56" r="2.6" fill="currentColor"/><circle cx="56" cy="56" r="2.6" fill="currentColor"/>`,
+  tree:`<path d="M28 48 L46 32 M28 48 L46 64"/><path d="M46 32 L66 24 M46 32 L66 40 M46 64 L66 56 M46 64 L66 72"/><circle cx="27" cy="48" r="3.4" fill="currentColor"/>`,
+  bars:`<path d="M28 68 H68"/><rect x="32" y="52" width="8" height="16"/><rect x="44" y="42" width="8" height="26"/><rect x="56" y="34" width="8" height="34"/>`,
+  bell:`<path d="M26 66 H70"/><path d="M28 66 Q42 66 44 40 Q48 24 52 40 Q54 66 68 66"/>`
 };
 function icon(spec){
   const name=(spec&&spec[0])||"calendar", t=(spec&&spec[1])||"pink";
@@ -3031,6 +4298,9 @@ function fmt(s){
   const math=[];
   const stash=html=>{math.push(html);return "\u0001"+(math.length-1)+"\u0001";};
   s=String(s).replace(/\$([^$]+)\$/g,(m,g)=>stash('<span class="mi">'+eqHTML(g)+'</span>'));
+  /* trig ratios in words → a proper stacked fraction, kept upright for easy reading */
+  s=s.replace(/\b(hypotenuse|opposite|adjacent|hyp|opp|adj)\s*÷\s*(hypotenuse|opposite|adjacent|hyp|opp|adj)\b/gi,
+    (m,n,d)=>stash('<span class="frac"><span class="num">'+n+'</span><span class="den">'+d+'</span></span>'));
   const TERM="(?:[−-]?\\([^)]*\\)|[−-]?\\d+[a-zA-Z]?|[−-]?[a-zA-Z]\\d*|[−-]?[a-zA-Z])";
   s=s.replace(new RegExp("(?<![A-Za-z0-9])(?<!\\d )("+TERM+")\\s*÷\\s*("+TERM+")(?![A-Za-z0-9])","g"),(m,n,d)=>stash(fracBox(n,d)));
   s=s.replace(/(?<!\w)(\d+)\/(\d+)(?!\w)/g,(m,n,d)=>stash(fracBox(n,d)));
@@ -3596,8 +4866,9 @@ function buildHome(){
     else { o.disabled=true; o.textContent=t.name+"  ·  soon"; }
     parent.appendChild(o);
   };
-  inGroup.filter(t=>!t.extra).forEach(t=>addOpt(t,sel));
-  const extras=inGroup.filter(t=>t.extra);
+  const byName=(a,b)=>a.name.localeCompare(b.name,undefined,{sensitivity:"base"});
+  inGroup.filter(t=>!t.extra).slice().sort(byName).forEach(t=>addOpt(t,sel));
+  const extras=inGroup.filter(t=>t.extra).slice().sort(byName);
   if(extras.length){
     const og=document.createElement("optgroup"); og.label="Exam practice & extra help";
     extras.forEach(t=>addOpt(t,og)); sel.appendChild(og);
