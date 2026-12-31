@@ -3602,19 +3602,22 @@ const GRAPHING = [
     learn:[
       {m:["vertex","blue"], term:"Sliding up and down",
        def:"Adding a number to the whole equation slides the graph straight up or down.",
-       plain:"$y = f(x) + k$ moves the graph UP by k. A negative k moves it down. Every point keeps its x and just changes height.",
+       plain:"$y = f(x) + k$ moves the graph UP by k. A negative k moves it down. Every point keeps its x and just changes height. Slide the down/up control and watch the orange turning point move.",
+       graph:"transform",
        example:"$y = x^2 + 3$ is $y = x^2$ lifted up 3 units, so its lowest point moves from (0, 0) to (0, 3).",
        checksHead:"Your turn",
        checks:[{q:"$y = x^2 − 4$ compared with $y = x^2$ is moved…", options:["down 4","up 4","right 4"], answer:0, why:"Subtracting 4 lowers every point by 4."}]},
       {m:["parabaxes","teal"], term:"Sliding left and right",
        def:"Changing x INSIDE the brackets slides the graph sideways - and the sign feels back-to-front.",
-       plain:"$y = f(x − h)$ moves the graph RIGHT by h. So $(x − 3)$ goes right 3, while $(x + 3)$ goes LEFT 3. The sign is opposite to what it looks like.",
+       plain:"$y = f(x − h)$ moves the graph RIGHT by h. So $(x − 3)$ goes right 3, while $(x + 3)$ goes LEFT 3. The sign is opposite to what it looks like. Slide the left/right control to feel it.",
+       graph:"transform",
        example:"$y = (x − 2)^2$ is $y = x^2$ slid 2 to the right; its turning point is at (2, 0).",
        checksHead:"Your turn",
        checks:[{q:"$y = (x + 5)^2$ is $y = x^2$ moved…", options:["left 5","right 5","up 5"], answer:0, why:"A plus inside the brackets shifts LEFT - opposite to the sign."}]},
       {m:["curves","lilac"], term:"Flipping and stretching",
        def:"A minus out the front flips the graph over; a number out the front makes it steeper or flatter.",
-       plain:"$y = −f(x)$ reflects the graph in the x-axis (upside down). $y = a f(x)$ with $a > 1$ makes it steeper (narrower); with $0 < a < 1$ it makes it flatter (wider).",
+       plain:"$y = −f(x)$ reflects the graph in the x-axis (upside down). $y = a f(x)$ with $a > 1$ makes it steeper (narrower); with $0 < a < 1$ it makes it flatter (wider). Slide the flip & stretch control past zero to watch it turn over.",
+       graph:"transform",
        example:"$y = −x^2$ opens downward; $y = 3x^2$ is the same parabola but three times as steep.",
        checksHead:"Your turn",
        checks:[{q:"Compared with $y = x^2$, the graph of $y = 3x^2$ is…", options:["steeper (narrower)","wider","upside down"], answer:0, why:"a = 3 > 1 stretches it vertically, so it looks narrower."}]}
@@ -4653,6 +4656,21 @@ const EXPL={
     f:p=>(x=>p.m*x+p.b),
     eq:p=>{ const m=p.m,b=p.b; if(m===0) return `y = ${b}`; return `y = ${lead(m)}x${tail(b)}`; },
     extra:p=>{ const b=p.b; return (b>=GV.lo&&b<=GV.hi)?`<circle cx="${GX(0).toFixed(1)}" cy="${GY(b).toFixed(1)}" r="4" fill="#E8765A"/>`:""; }
+  },
+  transform:{
+    params:[
+      {k:"c",min:-5,max:5,step:1,v:0,label:"shift down  ↕  up  (+ k)"},
+      {k:"h",min:-4,max:4,step:1,v:0,label:"shift left  ↔  right  (inside the bracket)"},
+      {k:"a",min:-2,max:2,step:0.5,v:1,label:"flip & stretch  (−2 ↔ 2)"}
+    ],
+    f:p=>(x=>p.a*(x-p.h)*(x-p.h)+p.c),
+    eq:p=>{ const a=Math.round(p.a*10)/10;
+      if(a===0) return `y = ${p.c}`;
+      const base=p.h===0?"x^2":`(x ${p.h>0?"− "+p.h:"+ "+(-p.h)})^2`;
+      return `y = ${lead(a)}${base}${tail(p.c)}`; },
+    extra:p=>{ const h=p.h,k=p.c; let s=DV(h);
+      if(h>=GV.lo&&h<=GV.hi&&k>=GV.lo&&k<=GV.hi) s+=`<circle cx="${GX(h).toFixed(1)}" cy="${GY(k).toFixed(1)}" r="4" fill="#E8765A"/>`;
+      return s; }
   }
 };
 function buildExplorer(kind){
