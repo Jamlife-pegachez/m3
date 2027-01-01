@@ -2653,8 +2653,225 @@ const ALGEBRA = [
         slips:[{ifTheyType:"0.75", say:"Multiply both sides by 4: x = 12."}],
         working:["x ÷ 4 = 3.","x = 3 × 4 = 12."] }
     ]
+  },
+
+  /* ===== 7. SCIENTIFIC NOTATION ===== */
+  { id:"algscinot", name:"Scientific notation", icon:["sci","blue"], summary:"Big & small numbers with powers of 10", sessionSize:5,
+    learn:[
+      {m:["sci","blue"], term:"Large numbers",
+       def:"Write the number as a value between 1 and 10, times a power of 10.",
+       plain:"Count how many places the decimal point moves to sit after the first digit. $5000 = 5 × 10^3$.",
+       example:"$340000 = 3.4 × 10^5$ - the point moved 5 places.",
+       checksHead:"Your turn",
+       checks:[{q:"$60000$ in scientific notation is…", options:["6 × 10⁴","6 × 10³","6 × 10⁵"], answer:0, why:"The point moves 4 places: 6 × 10⁴."}]},
+      {m:["steps","lilac"], term:"Small numbers",
+       def:"For a number below 1, the power of 10 is negative.",
+       plain:"Move the point RIGHT until one non-zero digit sits in front; the number of moves is the negative power. $0.007 = 7 × 10^(−3)$.",
+       example:"$0.00025 = 2.5 × 10^(−4)$.",
+       checksHead:"Your turn",
+       checks:[{q:"$0.0004$ in scientific notation is…", options:["4 × 10⁻⁴","4 × 10⁴","4 × 10⁻³"], answer:0, why:"The point moves 4 places right, so the power is −4."}]},
+      {m:["equals","teal"], term:"Back to an ordinary numeral",
+       def:"A positive power shifts the point right; a negative power shifts it left.",
+       plain:"$3.4 × 10^5 = 340000$ (point right 5). $2 × 10^(−3) = 0.002$ (point left 3).",
+       example:"$5 × 10^3 = 5000$.",
+       checksHead:"Your turn",
+       checks:[{q:"$5 × 10³$ as an ordinary number is…", options:["5000","500","0.005"], answer:0, why:"Shift the point 3 places right: 5000."}]}
+    ],
+    questions:[
+      { tag:"Scientific notation", ask:"Write 5 000 000 000 in scientific notation.",
+        options:[{label:"5 × 10⁹",key:"a"},{label:"5 × 10⁸",key:"b"},{label:"5 × 10¹⁰",key:"c"}],
+        answer:"a", correctNote:"Nine places after the 5.", slips:[{ifTheyType:"b",say:"Count the zeros: 5 followed by 9 zeros is 5 × 10⁹."}], working:["5 000 000 000 = 5 × 10⁹."] },
+      { tag:"Scientific notation", ask:"Write $0.007$ in scientific notation.",
+        options:[{label:"7 × 10⁻³",key:"a"},{label:"7 × 10³",key:"b"},{label:"7 × 10⁻²",key:"c"}],
+        answer:"a", correctNote:"Below 1 → negative power.", slips:[{ifTheyType:"c",say:"The point moves 3 places right: 7 × 10⁻³."}], working:["0.007 = 7 × 10⁻³."] },
+      { tag:"Scientific notation", ask:"Write $3.4 × 10^5$ as an ordinary number.", answer:"340000", correctNote:"Shift the point 5 places right.", slips:[{ifTheyType:"34000",say:"That's only 4 places. 3.4 × 10⁵ = 340000."}], working:["3.4 × 10⁵ = 340000."] },
+      { tag:"Scientific notation", ask:"Write $2 × 10^(−3)$ as a decimal.", answer:"0.002", correctNote:"Shift the point 3 places left.", slips:[{ifTheyType:"0.02",say:"That's only 2 places. 2 × 10⁻³ = 0.002."}], working:["2 × 10⁻³ = 0.002."] },
+      { tag:"Scientific notation", ask:"Which is the largest: $3 × 10^4$, $9 × 10^3$ or $2.5 × 10^4$?",
+        options:[{label:"3 × 10⁴",key:"a"},{label:"9 × 10³",key:"b"},{label:"2.5 × 10⁴",key:"c"}],
+        answer:"a", correctNote:"30000 beats 25000 and 9000.", slips:[{ifTheyType:"b",say:"Compare the powers first: 10⁴ beats 10³. Among the 10⁴ values, 3 > 2.5."}], working:["3 × 10⁴ = 30000.","9 × 10³ = 9000, 2.5 × 10⁴ = 25000.","Largest = 3 × 10⁴."] }
+    ]
   }
 
+];
+
+
+const SURDS = [
+  /* ===== 1. SIMPLIFYING ===== */
+  { id:"surdsimp", name:"Simplifying surds", icon:["radical","teal"], summary:"Exact roots, in lowest form", sessionSize:5,
+    learn:[
+      {m:["radical","teal"], term:"What a surd is",
+       def:"A surd is a root that doesn't come out to a whole number, so we leave it exact instead of rounding.",
+       plain:"$√(4) = 2$ is not a surd, but $√(2)$ and $√(3)$ stay as surds. Exact beats a rounded decimal.",
+       example:"$√(9) = 3$ (not a surd), while $√(7)$ cannot be simplified - it stays as $√(7)$.",
+       checksHead:"Your turn",
+       checks:[{q:"Which of these is a surd?", options:["√7","√9","√16"], answer:0, why:"√9 = 3 and √16 = 4, but √7 has no whole-number value."}]},
+      {m:["steps","blue"], term:"Largest square factor",
+       def:"Pull out the biggest perfect-square factor, then take its root.",
+       plain:"$√(ab) = √(a) × √(b)$. Split off the largest square, then simplify.",
+       example:"$√(50) = √(25) × √(2) = 5√(2)$, because 25 is the largest square dividing 50.",
+       checksHead:"Your turn",
+       checks:[{q:"$√12$ simplifies to…", options:["2√3","3√2","6"], answer:0, why:"12 = 4 × 3, and √4 = 2, so √12 = 2√3."}]},
+      {m:["divide","lilac"], term:"Surds of fractions",
+       def:"The root of a fraction splits over the top and bottom.",
+       plain:"$√([a/b]) = [√(a)/√(b)]$. Take the root of the numerator and the denominator separately.",
+       example:"$√([9/16]) = [√(9)/√(16)] = [3/4]$.",
+       checksHead:"Your turn",
+       checks:[{q:"$√([4/9])$ equals…", options:["2⁄3","4⁄9","2⁄9"], answer:0, why:"√4 = 2 and √9 = 3, so it is 2⁄3."}]}
+    ],
+    questions:[
+      { tag:"Simplifying", ask:"Simplify $√(8)$.",
+        options:[{label:"2√2",key:"a"},{label:"4√2",key:"b"},{label:"2√4",key:"c"}],
+        answer:"a", correctNote:"√4 × √2 = 2√2.", slips:[{ifTheyType:"c",say:"√4 = 2, so write it out the front: 2√2."}], working:["√8 = √4 × √2.","= 2√2."] },
+      { tag:"Simplifying", ask:"Simplify $√(63)$.",
+        options:[{label:"3√7",key:"a"},{label:"7√3",key:"b"},{label:"9√7",key:"c"}],
+        answer:"a", correctNote:"63 = 9 × 7.", slips:[{ifTheyType:"b",say:"The square factor is 9: √63 = √9 × √7 = 3√7."}], working:["√63 = √9 × √7.","= 3√7."] },
+      { tag:"Simplifying", ask:"Simplify $√(75)$.",
+        options:[{label:"5√3",key:"a"},{label:"3√5",key:"b"},{label:"25√3",key:"c"}],
+        answer:"a", correctNote:"75 = 25 × 3.", slips:[{ifTheyType:"c",say:"Take the root of 25: √75 = 5√3."}], working:["√75 = √25 × √3.","= 5√3."] },
+      { tag:"Simplifying", ask:"Simplify $4√(96)$.",
+        options:[{label:"16√6",key:"a"},{label:"4√24",key:"b"},{label:"24√6",key:"c"}],
+        answer:"a", correctNote:"√96 = 4√6, then 4 × 4√6.", slips:[{ifTheyType:"b",say:"√96 = √16 × √6 = 4√6, so 4 × 4√6 = 16√6."}], working:["√96 = √16 × √6 = 4√6.","4 × 4√6 = 16√6."] },
+      { tag:"Simplifying", ask:"Simplify $√(x^3)$.",
+        options:[{label:"x√x",key:"a"},{label:"x²√x",key:"b"},{label:"3√x",key:"c"}],
+        answer:"a", correctNote:"x³ = x² × x, and √(x²) = x.", slips:[{ifTheyType:"b",say:"√(x²) = x, leaving one x under the root: x√x."}], working:["√(x³) = √(x²) × √x.","= x√x."] }
+    ]
+  },
+
+  /* ===== 2. LIKE SURDS ===== */
+  { id:"surdlike", name:"Collecting like surds", icon:["plusminus","blue"], summary:"Add and subtract matching roots", sessionSize:5,
+    learn:[
+      {m:["plusminus","blue"], term:"Only like surds add",
+       def:"You can add or subtract surds only when the root is the same.",
+       plain:"$3√(2) + 5√(2) = 8√(2)$, but $√(2) + √(3)$ cannot be combined - different roots.",
+       example:"$6√(5) − √(5) = 5√(5)$.",
+       checksHead:"Your turn",
+       checks:[{q:"$2√5 + 3√5$ equals…", options:["5√5","5√10","6√5"], answer:0, why:"Same root, so add 2 + 3 = 5."}]},
+      {m:["steps","lilac"], term:"Simplify first",
+       def:"Unlike surds often become like surds once you simplify them.",
+       plain:"$√(8) + √(2) = 2√(2) + √(2) = 3√(2)$. Always simplify each surd before deciding if they match.",
+       example:"$7√(2) − √(32) = 7√(2) − 4√(2) = 3√(2)$.",
+       checksHead:"Your turn",
+       checks:[{q:"$√12 + √3$ equals…", options:["3√3","√15","4√3"], answer:0, why:"√12 = 2√3, so 2√3 + √3 = 3√3."}]}
+    ],
+    questions:[
+      { tag:"Like surds", ask:"Simplify $3√(2) + 5√(2)$.",
+        options:[{label:"8√2",key:"a"},{label:"8√4",key:"b"},{label:"15√2",key:"c"}],
+        answer:"a", correctNote:"Same root: add 3 + 5.", slips:[{ifTheyType:"b",say:"The root doesn't change: 3√2 + 5√2 = 8√2."}], working:["3√2 + 5√2 = 8√2."] },
+      { tag:"Like surds", ask:"Simplify $7√(2) − √(32)$.",
+        options:[{label:"3√2",key:"a"},{label:"11√2",key:"b"},{label:"7",key:"c"}],
+        answer:"a", correctNote:"√32 = 4√2.", slips:[{ifTheyType:"b",say:"√32 = 4√2, so 7√2 − 4√2 = 3√2."}], working:["√32 = √16 × √2 = 4√2.","7√2 − 4√2 = 3√2."] },
+      { tag:"Like surds", ask:"Simplify $√(98) + √(32)$.",
+        options:[{label:"11√2",key:"a"},{label:"11√4",key:"b"},{label:"√130",key:"c"}],
+        answer:"a", correctNote:"7√2 + 4√2.", slips:[{ifTheyType:"c",say:"Simplify first: √98 = 7√2, √32 = 4√2, so 11√2."}], working:["√98 = 7√2, √32 = 4√2.","7√2 + 4√2 = 11√2."] },
+      { tag:"Like surds", ask:"Simplify $5√(80) + 5√(125)$.",
+        options:[{label:"45√5",key:"a"},{label:"100√5",key:"b"},{label:"10√205",key:"c"}],
+        answer:"a", correctNote:"20√5 + 25√5.", slips:[{ifTheyType:"b",say:"√80 = 4√5 and √125 = 5√5, so 20√5 + 25√5 = 45√5."}], working:["5√80 = 5 × 4√5 = 20√5.","5√125 = 5 × 5√5 = 25√5.","20√5 + 25√5 = 45√5."] },
+      { tag:"Like surds", ask:"Simplify $5√(20) − 2√(18) − √(45)$.",
+        options:[{label:"7√5 − 6√2",key:"a"},{label:"√5 − 6√2",key:"b"},{label:"7√5 + 6√2",key:"c"}],
+        answer:"a", correctNote:"Simplify each, then group matching roots.", slips:[{ifTheyType:"b",say:"5√20 = 10√5 and √45 = 3√5, so the √5 terms give 10√5 − 3√5 = 7√5."}], working:["5√20 = 10√5, 2√18 = 6√2, √45 = 3√5.","10√5 − 6√2 − 3√5.","= 7√5 − 6√2."] }
+    ]
+  },
+
+  /* ===== 3. EXPANDING ===== */
+  { id:"surdexpand", name:"Expanding brackets", icon:["expandbr","lilac"], summary:"Multiply surd brackets out", sessionSize:5,
+    learn:[
+      {m:["expandbr","lilac"], term:"Distribute over surds",
+       def:"Multiply each term inside the bracket, then simplify.",
+       plain:"$√(3)(√(2) + 7) = √(6) + 7√(3)$. Use $√(a) × √(b) = √(ab)$.",
+       example:"$√(2)(√(8) − 1) = √(16) − √(2) = 4 − √(2)$.",
+       checksHead:"Your turn",
+       checks:[{q:"$√5(√5 + 2)$ equals…", options:["5 + 2√5","√10 + 2","7√5"], answer:0, why:"√5 × √5 = 5, and √5 × 2 = 2√5."}]},
+      {m:["times","teal"], term:"Squares and difference of squares",
+       def:"Two patterns come up a lot - learn them.",
+       plain:"$(a + √(b))^2 = a^2 + 2a√(b) + b$ and $(a + √(b))(a − √(b)) = a^2 − b$ (no surd left).",
+       example:"$(4 + √(5))(4 − √(5)) = 16 − 5 = 11$.",
+       checksHead:"Your turn",
+       checks:[{q:"$(3 + √2)(3 − √2)$ equals…", options:["7","11","9"], answer:0, why:"3² − (√2)² = 9 − 2 = 7."}]}
+    ],
+    questions:[
+      { tag:"Expanding", ask:"Expand $√(3)(√(2) + 7)$.",
+        options:[{label:"√6 + 7√3",key:"a"},{label:"√6 + 7",key:"b"},{label:"√5 + 7√3",key:"c"}],
+        answer:"a", correctNote:"√3 × √2 = √6; √3 × 7 = 7√3.", slips:[{ifTheyType:"b",say:"The 7 multiplies √3: √3 × 7 = 7√3."}], working:["√3 × √2 = √6.","√3 × 7 = 7√3.","= √6 + 7√3."] },
+      { tag:"Expanding", ask:"Expand $√(2)(√(8) − 1)$.",
+        options:[{label:"4 − √2",key:"a"},{label:"16 − √2",key:"b"},{label:"4 − 2",key:"c"}],
+        answer:"a", correctNote:"√2 × √8 = √16 = 4.", slips:[{ifTheyType:"b",say:"√2 × √8 = √16 = 4, so 4 − √2."}], working:["√2 × √8 = √16 = 4.","√2 × 1 = √2.","= 4 − √2."] },
+      { tag:"Expanding", ask:"Expand $(4 + √(5))(4 − √(5))$.", answer:"11", correctNote:"Difference of squares: 16 − 5.", slips:[{ifTheyType:"21",say:"It's 16 − 5, not 16 + 5: the answer is 11."}], working:["(4 + √5)(4 − √5) = 4² − (√5)².","= 16 − 5 = 11."] },
+      { tag:"Expanding", ask:"Expand $(3 + √(2))^2$.",
+        options:[{label:"11 + 6√2",key:"a"},{label:"11 + 2√2",key:"b"},{label:"9 + 2",key:"c"}],
+        answer:"a", correctNote:"a² + 2a√b + b = 9 + 6√2 + 2.", slips:[{ifTheyType:"c",say:"Don't forget the middle term 2 × 3 × √2 = 6√2."}], working:["(3 + √2)² = 9 + 2(3)(√2) + 2.","= 11 + 6√2."] },
+      { tag:"Expanding", ask:"Expand $(√(5) − √(2))^2$.",
+        options:[{label:"7 − 2√10",key:"a"},{label:"7 − √10",key:"b"},{label:"3",key:"c"}],
+        answer:"a", correctNote:"5 − 2√10 + 2.", slips:[{ifTheyType:"c",say:"The middle term is −2√10, which doesn't cancel: 7 − 2√10."}], working:["(√5 − √2)² = 5 − 2√10 + 2.","= 7 − 2√10."] }
+    ]
+  },
+
+  /* ===== 4. RATIONALISING (one term) ===== */
+  { id:"surdrat1", name:"Rationalising: one term", icon:["divide","blue"], summary:"Clear a single surd from the bottom", sessionSize:5,
+    learn:[
+      {m:["divide","blue"], term:"Clear a single surd",
+       def:"We don't leave a surd on the bottom, so we multiply top and bottom by that surd.",
+       plain:"Multiply by $[√(a)/√(a)]$, which equals 1, so only the look changes, not the value.",
+       example:"$[6/√(3)] = [6/√(3)] × [√(3)/√(3)] = [6√(3)/3] = 2√(3)$.",
+       checksHead:"Your turn",
+       checks:[{q:"To rationalise $[1/√5]$, multiply top and bottom by…", options:["√5","5","√10"], answer:0, why:"√5 × √5 = 5 clears the surd."}]},
+      {m:["steps","teal"], term:"When the top has terms",
+       def:"Multiply every term on top by the surd, then simplify.",
+       plain:"$[(√(3) + 1)/√(7)] = [(√(3)+1)√(7)/7] = [√(21) + √(7)/7]$.",
+       example:"$[2√(3)/√(6)] = [2√(3)√(6)/6] = [2√(18)/6] = [6√(2)/6] = √(2)$.",
+       checksHead:"Your turn",
+       checks:[{q:"$[2√3/√6]$ simplifies to…", options:["√2","2√2","√18"], answer:0, why:"2√18 ÷ 6 = 6√2 ÷ 6 = √2."}]}
+    ],
+    questions:[
+      { tag:"Rationalising", ask:"To rationalise $[6/√(3)]$, multiply top and bottom by…",
+        options:[{label:"√3",key:"a"},{label:"3",key:"b"},{label:"6",key:"c"}],
+        answer:"a", correctNote:"√3 × √3 = 3.", slips:[{ifTheyType:"b",say:"Multiply by the surd itself, √3, not 3."}], working:["Multiply by √3 ÷ √3.","Bottom: √3 × √3 = 3."] },
+      { tag:"Rationalising", ask:"Rationalise $[6/√(3)]$.",
+        options:[{label:"2√3",key:"a"},{label:"6√3",key:"b"},{label:"√3",key:"c"}],
+        answer:"a", correctNote:"6√3 ÷ 3 = 2√3.", slips:[{ifTheyType:"b",say:"Divide by 3 as well: 6√3 ÷ 3 = 2√3."}], working:["6/√3 × √3/√3 = 6√3/3.","= 2√3."] },
+      { tag:"Rationalising", ask:"Rationalise $[10/√(5)]$.",
+        options:[{label:"2√5",key:"a"},{label:"10√5",key:"b"},{label:"√5",key:"c"}],
+        answer:"a", correctNote:"10√5 ÷ 5 = 2√5.", slips:[{ifTheyType:"b",say:"Divide by 5: 10√5 ÷ 5 = 2√5."}], working:["10/√5 × √5/√5 = 10√5/5.","= 2√5."] },
+      { tag:"Rationalising", ask:"Simplify $[2√(3)/√(6)]$.",
+        options:[{label:"√2",key:"a"},{label:"2√2",key:"b"},{label:"√18",key:"c"}],
+        answer:"a", correctNote:"2√18 ÷ 6 = √2.", slips:[{ifTheyType:"c",say:"Keep simplifying: 2√18 = 6√2, then ÷ 6 = √2."}], working:["2√3/√6 × √6/√6 = 2√18/6.","2√18 = 6√2.","6√2 ÷ 6 = √2."] },
+      { tag:"Rationalising", ask:"Rationalise $[√(5) + 4/2√(3)]$.",
+        options:[{label:"$[√(15) + 4√(3)/6]$",key:"a"},{label:"$[√(5) + 4/6]$",key:"b"},{label:"$[√(15) + 4√(3)/2√(3)]$",key:"c"}],
+        answer:"a", correctNote:"Multiply top and bottom by √3.", slips:[{ifTheyType:"b",say:"Each top term gains a √3: (√5+4)√3 = √15 + 4√3, over 2 × 3 = 6."}], working:["Multiply by √3/√3.","Top: (√5 + 4)√3 = √15 + 4√3.","Bottom: 2√3 × √3 = 6."] }
+    ]
+  },
+
+  /* ===== 5. RATIONALISING (binomials) ===== */
+  { id:"surdrat2", name:"Rationalising: two terms", icon:["conj","lilac"], summary:"Use the conjugate", sessionSize:5,
+    learn:[
+      {m:["conj","lilac"], term:"The conjugate",
+       def:"For a two-term bottom like 2 + √5, the conjugate is 2 − √5 - same terms, middle sign flipped.",
+       plain:"$(a + √(b))(a − √(b)) = a^2 − b$, which has no surd. That is why the conjugate clears it.",
+       example:"The conjugate of $3 + √(2)$ is $3 − √(2)$, and their product is $9 − 2 = 7$.",
+       checksHead:"Your turn",
+       checks:[{q:"The conjugate of $3 + √2$ is…", options:["3 − √2","3 + √2","√2 − 3"], answer:0, why:"Keep the terms, flip the middle sign."}]},
+      {m:["divide","teal"], term:"Rationalise with the conjugate",
+       def:"Multiply top and bottom by the conjugate of the denominator.",
+       plain:"$[1/2 + √(5)]$ × the conjugate: bottom becomes $4 − 5 = −1$, so the answer is $√(5) − 2$.",
+       example:"$[1/√(6) − 2]$: bottom $6 − 4 = 2$, giving $[√(6) + 2/2]$.",
+       checksHead:"Your turn",
+       checks:[{q:"$(2 + √5)(2 − √5)$ equals…", options:["−1","9","4 − √5"], answer:0, why:"2² − (√5)² = 4 − 5 = −1."}]}
+    ],
+    questions:[
+      { tag:"Conjugates", ask:"The conjugate of $2 + √(5)$ is…",
+        options:[{label:"2 − √5",key:"a"},{label:"2 + √5",key:"b"},{label:"√5 − 2",key:"c"}],
+        answer:"a", correctNote:"Flip the middle sign only.", slips:[{ifTheyType:"c",say:"Keep the order, just change + to −: 2 − √5."}], working:["Conjugate keeps the terms, flips the sign.","2 + √5 → 2 − √5."] },
+      { tag:"Conjugates", ask:"Work out $(2 + √(5))(2 − √(5))$.", answer:"-1", correctNote:"a² − b = 4 − 5.", slips:[{ifTheyType:"9",say:"It's 4 − 5, not 4 + 5: the answer is −1."},{ifTheyType:"1",say:"4 − 5 = −1 (watch the sign)."}], working:["(2 + √5)(2 − √5) = 2² − (√5)².","= 4 − 5 = −1."] },
+      { tag:"Conjugates", ask:"Rationalise $[1/2 + √(5)]$.",
+        options:[{label:"√5 − 2",key:"a"},{label:"2 − √5",key:"b"},{label:"2 + √5",key:"c"}],
+        answer:"a", correctNote:"Bottom = 4 − 5 = −1, so divide by −1.", slips:[{ifTheyType:"b",say:"The bottom is −1, so (2 − √5) ÷ (−1) = √5 − 2."}], working:["× (2 − √5)/(2 − √5).","Bottom: 4 − 5 = −1.","(2 − √5)/(−1) = √5 − 2."] },
+      { tag:"Conjugates", ask:"Rationalise $[1/√(6) − 2]$.",
+        options:[{label:"$[√(6) + 2/2]$",key:"a"},{label:"$[√(6) + 2/10]$",key:"b"},{label:"√6 + 2",key:"c"}],
+        answer:"a", correctNote:"Bottom = 6 − 4 = 2.", slips:[{ifTheyType:"c",say:"Don't forget to divide by the new bottom, 2."}], working:["× (√6 + 2)/(√6 + 2).","Bottom: (√6)² − 2² = 6 − 4 = 2.","= (√6 + 2)/2."] },
+      { tag:"Conjugates", ask:"Rationalise $[10/2√(3) + 2√(2)]$.",
+        options:[{label:"5√3 − 5√2",key:"a"},{label:"5√3 + 5√2",key:"b"},{label:"√3 − √2",key:"c"}],
+        answer:"a", correctNote:"Bottom = 12 − 8 = 4.", slips:[{ifTheyType:"b",say:"The conjugate uses a minus: multiply by (2√3 − 2√2)."}], working:["× (2√3 − 2√2)/(2√3 − 2√2).","Bottom: (2√3)² − (2√2)² = 12 − 8 = 4.","Top: 10(2√3 − 2√2) = 20√3 − 20√2.","÷ 4 = 5√3 − 5√2."] }
+    ]
+  }
 ];
 
 
@@ -4112,10 +4329,15 @@ const TOPICS = [
     worksheet:{ file:"M3_Logarithms_Worksheet.pdf", pass:"m3m.au" },
     parts: LOGS },
   { id:"algtech", group:"Year 9 & 10", name:"Algebraic techniques", icon:["power","lilac"],
-    blurb:"Like terms, indices, expanding, factorising & equations",
-    note:"tip: these six skills are the backbone of Year 10 algebra - do a quick five whenever you need a warm-up",
+    blurb:"Like terms, indices, expanding, factorising, equations & scientific notation",
+    note:"tip: these skills are the backbone of Year 10 algebra - do a quick five whenever you need a warm-up",
     worksheet:{ file:"M3_Algebra_Worksheet.pdf", pass:"m3m.au" },
     parts: ALGEBRA },
+  { id:"surds", group:"Year 9 & 10", name:"Surds", icon:["radical","teal"],
+    blurb:"Simplifying, like surds, expanding & rationalising",
+    note:"tip: always simplify each surd first - unlike surds often become like surds",
+    worksheet:{ file:"M3_Surds_Worksheet.pdf", pass:"m3m.au" },
+    parts: SURDS },
   { id:"coordgeo", group:"Year 9 & 10", name:"Coordinate geometry", icon:["slope","blue"],
     blurb:"Gradient, line equations, distance, midpoint & more",
     note:"tip: drag the gradient and intercept sliders in the Learn cards to watch the line move",
@@ -4219,6 +4441,8 @@ const ICONS={
   expandbr:`<path d="M43 28 C34 40 34 56 43 68"/><path d="M53 28 C62 40 62 56 53 68"/>`,
   factorbr:`<path d="M37 28 C46 40 46 56 37 68"/><path d="M59 28 C50 40 50 56 59 68"/><circle cx="48" cy="48" r="3.4" fill="currentColor"/>`,
   equals:`<line x1="30" y1="42" x2="66" y2="42"/><line x1="30" y1="54" x2="66" y2="54"/>`,
+  radical:`<path d="M24 52 L31 52 L40 66 L53 30 H72"/>`,
+  sci:`<circle cx="32" cy="62" r="3.6" fill="currentColor"/><path d="M39 58 L60 37"/><path d="M53 36 H61 V44"/>`,
   subst:`<path d="M30 40 H60"/><path d="M54 34 L60 40 L54 46"/><path d="M66 56 H36"/><path d="M42 50 L36 56 L42 62"/>`,
   tri:`<path d="M30 68 H70 V30 Z"/><path d="M62 68 V60 H70"/>`,
   cube:`<path d="M34 42 H60 V68 H34 Z"/><path d="M34 42 L46 30 H72 L60 42"/><path d="M60 68 L72 56 V30"/>`,
