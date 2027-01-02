@@ -7,7 +7,7 @@
 <meta name="description" content="Showing kids, and adults, that they really can do maths, in 5-minute bites, so confidence grows in small wins.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Nunito:wght@400;500;600;700;800&family=Inconsolata:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600;1,9..144,700&family=Nunito:wght@400;500;600;700;800&family=Inconsolata:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ============================================================================
    M³  -  styles (the look).
@@ -142,12 +142,12 @@ body{background:var(--paper);color:var(--ink);
 .exp-hint{font-size:13px;color:var(--ink-soft);margin:10px 2px 0;text-align:center}
 .q-plot{display:block;margin:2px auto;background:#fff;border:1px solid var(--line);border-radius:12px;max-width:100%;height:auto}
 .eqn{display:block;text-align:center;font-family:'Inconsolata',monospace;font-size:19px;font-weight:600;color:var(--plum);background:#F2F6FC;border:1px solid #DBE6F5;border-radius:12px;padding:11px 16px;margin:14px auto;width:max-content;max-width:100%;white-space:nowrap;overflow-x:auto}
-.eqn i,.mi i,.q-ask i,.lc-plain i,.exp-eq i,.match-opt i,.match-q i,.fb-body i,.fb-body .mono i{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:700}
+.eqn i,.mi i,.q-ask i,.lc-plain i,.exp-eq i,.match-opt i,.match-q i,.fb-body i,.fb-body .mono i{font-family:'Fraunces',serif;font-style:italic;font-weight:700}
 .mi{font-family:'Inconsolata',monospace;color:var(--plum);font-weight:600;white-space:nowrap}
 .nb{white-space:nowrap}
-.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;line-height:1.05}
-.frac .num{border-bottom:2px solid currentColor;padding:0 5px}
-.frac .den{padding:0 5px}
+.frac{display:inline-flex;flex-direction:column;align-items:stretch;text-align:center;vertical-align:middle;margin:0 2px;line-height:1.18}
+.frac .num{border-bottom:2px solid currentColor;padding:0 6px 1px}
+.frac .den{padding:1px 6px 0}
 .ovl{display:inline-block;border-top:1.6px solid currentColor;padding-top:1px;line-height:1}
 .pin-wrap{position:fixed;top:12px;right:13px;z-index:35}
 .pin-btn{width:38px;height:38px;border-radius:50%;background:var(--card);border:1px solid var(--line);box-shadow:0 2px 9px rgba(58,69,81,.14);cursor:pointer;display:grid;place-items:center;color:var(--plum);padding:0}
@@ -159,9 +159,10 @@ body{background:var(--paper);color:var(--ink);
 .pin-hint b{color:var(--ink);font-weight:800;white-space:nowrap}
 .pin-count{min-height:22px}
 .visit-num{display:inline-block;background:#EEF3FB;color:var(--blue);font-weight:800;font-size:12px;border-radius:6px;padding:3px 9px;letter-spacing:.02em}
-.sqrt{display:inline-flex;align-items:stretch;white-space:nowrap}
-.sqrt::before{content:"\221A";margin-right:-1px;transform:translateY(-1px)}
-.sqrt .sq-b{border-top:1.7px solid currentColor;padding:1px 3px 0 2px}
+.sqrt{white-space:nowrap}
+.sqrt .sq-b{position:relative;display:inline-block;border-top:1.7px solid currentColor;margin-left:.5em;padding:1px 2px 0 3px}
+.sqrt .sq-b::before{content:"";position:absolute;left:-.48em;top:-1.7px;bottom:0;width:.48em;background-color:currentColor;clip-path:polygon(100% 0, 44% 80%, 12% 50%, 6% 60%, 40% 100%, 100% 12%);-webkit-clip-path:polygon(100% 0, 44% 80%, 12% 50%, 6% 60%, 40% 100%, 100% 12%)}
+.sqrt-tall .sq-b{display:inline-flex;align-items:center}
 .brg-sent{font-size:16px;line-height:2;text-align:center;margin:8px 0 2px;color:var(--ink)}
 .brg-from{background:#FFE7A3;color:#8a5a00;font-weight:800;border-radius:6px;padding:1px 8px}
 .brg-stand{font-weight:800;color:var(--plum);border-bottom:2.5px solid var(--plum);white-space:nowrap}
@@ -205,10 +206,10 @@ body{background:var(--paper);color:var(--ink);
 .cm-pre,.cm-op{font-family:'Inconsolata',monospace;font-size:20px;font-weight:600;color:var(--ink);padding-top:2px}
 .cm-col{display:flex;flex-direction:column;align-items:center;gap:6px}
 .cm-t{font-family:'Inconsolata',monospace;font-size:20px;font-weight:700;color:var(--plum)}
-.cm-t i{font-family:Georgia,serif;font-style:italic}
-.cm-badge{width:24px;height:24px;border-radius:50%;background:var(--plum);color:#fff;font-size:14px;display:grid;place-items:center;font-family:Georgia,serif;font-style:italic;font-weight:700}
+.cm-t i{font-family:'Fraunces',serif;font-style:italic}
+.cm-badge{width:24px;height:24px;border-radius:50%;background:var(--plum);color:#fff;font-size:14px;display:grid;place-items:center;font-family:'Fraunces',serif;font-style:italic;font-weight:700}
 .cm-cap{font-family:'Nunito',sans-serif;font-size:11.5px;color:var(--ink-soft);text-align:center;max-width:10ch;line-height:1.25}
-.cm-cap i{font-family:Georgia,serif;font-style:italic}
+.cm-cap i{font-family:'Fraunces',serif;font-style:italic}
 /* combined working pad: scratchpad + calculator in one panel */
 .work-toggle{position:fixed;right:18px;bottom:18px;z-index:30;background:var(--plum);color:#fff;border:none;
   border-radius:999px;padding:13px 18px;font-weight:800;font-size:15px;cursor:pointer;font-family:'Nunito',sans-serif;
@@ -4502,7 +4503,9 @@ function radical(s){
         else if(s[j]===")"){ depth--; if(depth===0) break; }
       }
       if(j<s.length){
-        out+='<span class="sqrt"><span class="sq-b">'+s.slice(i+2,j)+'</span></span>';
+        const inner=s.slice(i+2,j);
+        const tall=inner.indexOf('class="frac"')>=0;
+        out+='<span class="sqrt'+(tall?' sqrt-tall':'')+'"><span class="sq-b">'+inner+'</span></span>';
         i=j+1; continue;
       }
     }
@@ -4567,7 +4570,7 @@ function superify(){
 /* ---- concept diagrams (small, static SVG) ---- */
 function CVp(f,col){return `<path d="${curveD(f)}" fill="none" stroke="${col||'#2F6FB5'}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;}
 function DOTd(x,y,col){return `<circle cx="${GX(x).toFixed(1)}" cy="${GY(y).toFixed(1)}" r="4.8" fill="${col||'#E8765A'}"/>`;}
-function TXi(x,y,s,col,dx,dy){return `<text x="${(GX(x)+(dx||0)).toFixed(1)}" y="${(GY(y)+(dy||0)).toFixed(1)}" font-size="16" font-family="Georgia,serif" font-style="italic" fill="${col||'#51607A'}" text-anchor="middle">${s}</text>`;}
+function TXi(x,y,s,col,dx,dy){return `<text x="${(GX(x)+(dx||0)).toFixed(1)}" y="${(GY(y)+(dy||0)).toFixed(1)}" font-size="16" font-family="'Fraunces',serif" font-style="italic" fill="${col||'#51607A'}" text-anchor="middle">${s}</text>`;}
 function TXp(x,y,s,col,dx,dy){return `<text x="${(GX(x)+(dx||0)).toFixed(1)}" y="${(GY(y)+(dy||0)).toFixed(1)}" font-size="13" font-family="Nunito,sans-serif" font-weight="700" fill="${col||'#51607A'}" text-anchor="middle">${s}</text>`;}
 function DV(x,col){return `<line x1="${GX(x).toFixed(1)}" y1="${GV.pad}" x2="${GX(x).toFixed(1)}" y2="${GV.S-GV.pad}" stroke="${col||'#E8765A'}" stroke-width="1.6" stroke-dasharray="5 4"/>`;}
 function seg(x1,y1,x2,y2,col){return `<line x1="${GX(x1).toFixed(1)}" y1="${GY(y1).toFixed(1)}" x2="${GX(x2).toFixed(1)}" y2="${GY(y2).toFixed(1)}" stroke="${col||'#8AA0BE'}" stroke-width="2"/>`;}
@@ -4584,7 +4587,7 @@ function dgm(name){
   switch(name){
     case "concaveUp":   return DG(CVp(x=>0.4*x*x-3.5)+face(246,62,21,true));
     case "concaveDown": return DG(CVp(x=>-0.4*x*x+3.5)+face(246,236,21,false));
-    case "axisSym":     return DG(DV(1)+CVp(x=>x*x-2*x-3)+`<text x="${GX(1).toFixed(1)}" y="${(GV.pad+16)}" font-size="16" font-family="Georgia,serif" fill="#B5542F" text-anchor="middle"><tspan font-style="italic">x</tspan> = 1</text>`);
+    case "axisSym":     return DG(DV(1)+CVp(x=>x*x-2*x-3)+`<text x="${GX(1).toFixed(1)}" y="${(GV.pad+16)}" font-size="16" font-family="'Fraunces',serif" fill="#B5542F" text-anchor="middle"><tspan font-style="italic">x</tspan> = 1</text>`);
     case "vertex":      return DG(DV(1)+CVp(x=>x*x-2*x-3)+DOTd(1,-4)+TXp(1,-4,"(1, −4)","#B5542F",8,24));
     case "circleOrigin":return DG(`<circle cx="${GX(0)}" cy="${GY(0)}" r="${(5*SC).toFixed(1)}" fill="none" stroke="#2F6FB5" stroke-width="3"/>`+
                             seg(0,0,3,0,"#8AA0BE")+seg(3,0,3,4,"#8AA0BE")+seg(0,0,3,4,"#E8765A")+
@@ -4600,7 +4603,7 @@ function dgm(name){
     case "expGrowthPlain": return DG(CVp(x=>Math.pow(2,x)));
     case "expDecayPlain":  return DG(CVp(x=>Math.pow(2,-x)));
     case "expSteeper":  return DG(CVp(x=>Math.pow(2,x),"#2F6FB5")+CVp(x=>Math.pow(5,x),"#5A9DAC")+
-                            `<text x="${GX(3).toFixed(1)}" y="${GY(2.4).toFixed(1)}" font-size="16" font-family="Georgia,serif" font-style="italic" fill="#2F6FB5" text-anchor="start">y = 2ˣ</text>`);
+                            `<text x="${GX(3).toFixed(1)}" y="${GY(2.4).toFixed(1)}" font-size="16" font-family="'Fraunces',serif" font-style="italic" fill="#2F6FB5" text-anchor="start">y = 2ˣ</text>`);
     case "hyperPos":    return DG(CVp(x=>3/x)+TXp(3.6,4.2,"k > 0","#2F6FB5"));
     case "hyperNeg":    return DG(CVp(x=>-3/x)+TXp(-3.6,4.2,"k < 0","#2F6FB5"));
     case "hyperPosPlain": return DG(CVp(x=>3/x));
@@ -4621,40 +4624,40 @@ function dgm(name){
       <path d="M150 72 A78 78 0 0 0 72 150" fill="none" stroke="#5B96CE" stroke-width="2.6" marker-end="url(#iarw)"/>
       <path d="M72 150 A78 78 0 0 0 150 228" fill="none" stroke="#5B96CE" stroke-width="2.6" marker-end="url(#iarw)"/>
       <path d="M150 228 A78 78 0 0 0 228 150" fill="none" stroke="#5B96CE" stroke-width="2.6" marker-end="url(#iarw)"/>
-      <text x="189" y="115" font-size="13" font-family="Georgia,serif" font-style="italic" fill="#5B96CE" text-anchor="middle">× i</text>
-      <text x="111" y="115" font-size="13" font-family="Georgia,serif" font-style="italic" fill="#5B96CE" text-anchor="middle">× i</text>
-      <text x="111" y="193" font-size="13" font-family="Georgia,serif" font-style="italic" fill="#5B96CE" text-anchor="middle">× i</text>
-      <text x="189" y="193" font-size="13" font-family="Georgia,serif" font-style="italic" fill="#5B96CE" text-anchor="middle">× i</text>
+      <text x="189" y="115" font-size="13" font-family="'Fraunces',serif" font-style="italic" fill="#5B96CE" text-anchor="middle">× i</text>
+      <text x="111" y="115" font-size="13" font-family="'Fraunces',serif" font-style="italic" fill="#5B96CE" text-anchor="middle">× i</text>
+      <text x="111" y="193" font-size="13" font-family="'Fraunces',serif" font-style="italic" fill="#5B96CE" text-anchor="middle">× i</text>
+      <text x="189" y="193" font-size="13" font-family="'Fraunces',serif" font-style="italic" fill="#5B96CE" text-anchor="middle">× i</text>
       <circle cx="245" cy="150" r="5.5" fill="#E8765A"/><circle cx="150" cy="55" r="5.5" fill="#5B96CE"/><circle cx="55" cy="150" r="5.5" fill="#5A9DAC"/><circle cx="150" cy="245" r="5.5" fill="#6D82CB"/>
-      <text x="273" y="155" font-size="21" font-family="Georgia,serif" font-style="italic" fill="#3A4551" text-anchor="middle">1</text>
+      <text x="273" y="155" font-size="21" font-family="'Fraunces',serif" font-style="italic" fill="#3A4551" text-anchor="middle">1</text>
       <text x="273" y="172" font-size="12" font-family="Nunito,sans-serif" fill="#8AA0BE" text-anchor="middle">i⁴</text>
-      <text x="150" y="41" font-size="21" font-family="Georgia,serif" font-style="italic" fill="#3A4551" text-anchor="middle">i</text>
+      <text x="150" y="41" font-size="21" font-family="'Fraunces',serif" font-style="italic" fill="#3A4551" text-anchor="middle">i</text>
       <text x="150" y="24" font-size="12" font-family="Nunito,sans-serif" fill="#8AA0BE" text-anchor="middle">i¹</text>
-      <text x="25" y="155" font-size="21" font-family="Georgia,serif" font-style="italic" fill="#3A4551" text-anchor="middle">−1</text>
+      <text x="25" y="155" font-size="21" font-family="'Fraunces',serif" font-style="italic" fill="#3A4551" text-anchor="middle">−1</text>
       <text x="25" y="172" font-size="12" font-family="Nunito,sans-serif" fill="#8AA0BE" text-anchor="middle">i²</text>
-      <text x="150" y="268" font-size="21" font-family="Georgia,serif" font-style="italic" fill="#3A4551" text-anchor="middle">−i</text>
+      <text x="150" y="268" font-size="21" font-family="'Fraunces',serif" font-style="italic" fill="#3A4551" text-anchor="middle">−i</text>
       <text x="150" y="285" font-size="12" font-family="Nunito,sans-serif" fill="#8AA0BE" text-anchor="middle">i³</text>
       </svg>`;
     case "triAngle1": return `<svg class="dgm" viewBox="0 0 300 300" aria-hidden="true">
       <polygon points="45,235 255,235 165,70" fill="#F2F8FD" stroke="#5B96CE" stroke-width="2.5" stroke-linejoin="round"/>
       <text x="74" y="223" font-size="16" font-family="Nunito,sans-serif" font-weight="700" fill="#3F7684">65°</text>
       <text x="212" y="223" font-size="16" font-family="Nunito,sans-serif" font-weight="700" fill="#3F7684">48°</text>
-      <text x="165" y="108" font-size="19" font-family="Georgia,serif" font-style="italic" fill="#B5542F" text-anchor="middle">x°</text>
+      <text x="165" y="108" font-size="19" font-family="'Fraunces',serif" font-style="italic" fill="#B5542F" text-anchor="middle">x°</text>
       </svg>`;
     case "quadAngle1": return `<svg class="dgm" viewBox="0 0 300 300" aria-hidden="true">
       <polygon points="55,80 245,62 260,228 62,238" fill="#F2F8FD" stroke="#5B96CE" stroke-width="2.5" stroke-linejoin="round"/>
       <text x="82" y="100" font-size="15" font-family="Nunito,sans-serif" font-weight="700" fill="#3F7684">95°</text>
       <text x="206" y="90" font-size="15" font-family="Nunito,sans-serif" font-weight="700" fill="#3F7684">110°</text>
       <text x="222" y="212" font-size="15" font-family="Nunito,sans-serif" font-weight="700" fill="#3F7684">85°</text>
-      <text x="86" y="220" font-size="19" font-family="Georgia,serif" font-style="italic" fill="#B5542F" text-anchor="middle">x°</text>
+      <text x="86" y="220" font-size="19" font-family="'Fraunces',serif" font-style="italic" fill="#B5542F" text-anchor="middle">x°</text>
       </svg>`;
     case "isosTri1": return `<svg class="dgm" viewBox="0 0 300 300" aria-hidden="true">
       <polygon points="150,65 60,235 240,235" fill="#F2F8FD" stroke="#5B96CE" stroke-width="2.5" stroke-linejoin="round"/>
       <line x1="99.7" y1="147.2" x2="110.3" y2="152.8" stroke="#5B96CE" stroke-width="2.4"/>
       <line x1="200.3" y1="147.2" x2="189.7" y2="152.8" stroke="#5B96CE" stroke-width="2.4"/>
       <text x="150" y="108" font-size="16" font-family="Nunito,sans-serif" font-weight="700" fill="#3F7684" text-anchor="middle">40°</text>
-      <text x="92" y="223" font-size="18" font-family="Georgia,serif" font-style="italic" fill="#B5542F" text-anchor="middle">x°</text>
-      <text x="208" y="223" font-size="18" font-family="Georgia,serif" font-style="italic" fill="#B5542F" text-anchor="middle">x°</text>
+      <text x="92" y="223" font-size="18" font-family="'Fraunces',serif" font-style="italic" fill="#B5542F" text-anchor="middle">x°</text>
+      <text x="208" y="223" font-size="18" font-family="'Fraunces',serif" font-style="italic" fill="#B5542F" text-anchor="middle">x°</text>
       </svg>`;
     case "pointAngles1": return `<svg class="dgm" viewBox="0 0 300 300" aria-hidden="true">
       <line x1="150" y1="160" x2="150" y2="60" stroke="#5B96CE" stroke-width="2.5"/>
@@ -4663,15 +4666,15 @@ function dgm(name){
       <circle cx="150" cy="160" r="4" fill="#3A4551"/>
       <text x="92" y="150" font-size="15" font-family="Nunito,sans-serif" font-weight="700" fill="#3F7684" text-anchor="middle">115°</text>
       <text x="150" y="238" font-size="15" font-family="Nunito,sans-serif" font-weight="700" fill="#3F7684" text-anchor="middle">95°</text>
-      <text x="214" y="152" font-size="19" font-family="Georgia,serif" font-style="italic" fill="#B5542F" text-anchor="middle">x°</text>
+      <text x="214" y="152" font-size="19" font-family="'Fraunces',serif" font-style="italic" fill="#B5542F" text-anchor="middle">x°</text>
       </svg>`;
     case "pointAngles2": return `<svg class="dgm" viewBox="0 0 300 300" aria-hidden="true">
       <line x1="150" y1="155" x2="150" y2="55" stroke="#5B96CE" stroke-width="2.5"/>
       <line x1="150" y1="155" x2="255" y2="135" stroke="#5B96CE" stroke-width="2.5"/>
       <line x1="150" y1="155" x2="60" y2="222" stroke="#5B96CE" stroke-width="2.5"/>
       <circle cx="150" cy="155" r="4" fill="#3A4551"/>
-      <text x="206" y="104" font-size="18" font-family="Georgia,serif" font-style="italic" fill="#B5542F" text-anchor="middle">x°</text>
-      <text x="178" y="222" font-size="18" font-family="Georgia,serif" font-style="italic" fill="#B5542F" text-anchor="middle">2x°</text>
+      <text x="206" y="104" font-size="18" font-family="'Fraunces',serif" font-style="italic" fill="#B5542F" text-anchor="middle">x°</text>
+      <text x="178" y="222" font-size="18" font-family="'Fraunces',serif" font-style="italic" fill="#B5542F" text-anchor="middle">2x°</text>
       <text x="92" y="142" font-size="15" font-family="Nunito,sans-serif" font-weight="700" fill="#3F7684" text-anchor="middle">150°</text>
       </svg>`;
     case "brgFrom": return `<svg class="dgm" viewBox="0 0 300 300" aria-hidden="true">
@@ -4697,14 +4700,14 @@ function dgm(name){
       <text x="202" y="44" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="#3F7684">N</text>
       <text x="196" y="96" text-anchor="end" font-family="Inconsolata,monospace" font-weight="700" font-size="13.5" fill="#3F7684">240°</text>
       <circle cx="85" cy="215" r="5" fill="#3A4551"/><circle cx="202" cy="148" r="5" fill="#3A4551"/>
-      <text x="70" y="221" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="16" fill="#3A4551">A</text>
-      <text x="217" y="150" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="16" fill="#3A4551">B</text>
+      <text x="70" y="221" text-anchor="middle" font-family="'Fraunces',serif" font-style="italic" font-size="16" fill="#3A4551">A</text>
+      <text x="217" y="150" text-anchor="middle" font-family="'Fraunces',serif" font-style="italic" font-size="16" fill="#3A4551">B</text>
       </svg>`;
     case "sohcahtoa": return `<svg class="dgm" viewBox="0 0 300 300" aria-hidden="true">
       <polygon points="56,215 210,215 210,82" fill="#F2F8FD" stroke="#5B96CE" stroke-width="2.5" stroke-linejoin="round"/>
       <rect x="190" y="195" width="20" height="20" fill="none" stroke="#5B96CE" stroke-width="1.6"/>
       <path d="M 92 215 A 36 36 0 0 0 83.3 191.4" fill="none" stroke="#E8765A" stroke-width="2.6"/>
-      <text x="99" y="206" font-family="Georgia,serif" font-style="italic" font-size="17" fill="#B5542F">θ</text>
+      <text x="99" y="206" font-family="'Fraunces',serif" font-style="italic" font-size="17" fill="#B5542F">θ</text>
       <text x="133" y="236" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="700" font-size="13" fill="#3F7684">Adjacent</text>
       <text x="218" y="152" font-family="Nunito,sans-serif" font-weight="700" font-size="13" fill="#3F7684">Opposite</text>
       <text x="126" y="139" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="700" font-size="13" fill="#3F7684" transform="rotate(-41 126 139)">Hypotenuse</text>
@@ -4749,9 +4752,9 @@ function dgm(name){
       <circle cx="${GX(-3).toFixed(1)}" cy="${GY(-1).toFixed(1)}" r="4.5" fill="#3A4551"/>
       <circle cx="${GX(3).toFixed(1)}" cy="${GY(3).toFixed(1)}" r="4.5" fill="#3A4551"/>
       <circle cx="${GX(0).toFixed(1)}" cy="${GY(1).toFixed(1)}" r="5.5" fill="#E8765A"/>
-      <text x="${(GX(0)+9).toFixed(1)}" y="${(GY(1)-6).toFixed(1)}" font-size="14" font-family="Georgia,serif" font-style="italic" fill="#B5542F">M</text>
-      <text x="${(GX(-3)-2).toFixed(1)}" y="${(GY(-1)+16).toFixed(1)}" text-anchor="middle" font-size="12.5" font-family="Georgia,serif" font-style="italic" fill="#51607A">A</text>
-      <text x="${(GX(3)+8).toFixed(1)}" y="${GY(3).toFixed(1)}" font-size="12.5" font-family="Georgia,serif" font-style="italic" fill="#51607A">B</text>`);
+      <text x="${(GX(0)+9).toFixed(1)}" y="${(GY(1)-6).toFixed(1)}" font-size="14" font-family="'Fraunces',serif" font-style="italic" fill="#B5542F">M</text>
+      <text x="${(GX(-3)-2).toFixed(1)}" y="${(GY(-1)+16).toFixed(1)}" text-anchor="middle" font-size="12.5" font-family="'Fraunces',serif" font-style="italic" fill="#51607A">A</text>
+      <text x="${(GX(3)+8).toFixed(1)}" y="${GY(3).toFixed(1)}" font-size="12.5" font-family="'Fraunces',serif" font-style="italic" fill="#51607A">B</text>`);
     case "parallelLines": return DG(`
       <path d="${curveD(x=>0.6*x+2.5)}" fill="none" stroke="#2F6FB5" stroke-width="3"/>
       <path d="${curveD(x=>0.6*x-2.5)}" fill="none" stroke="#5A9DAC" stroke-width="3"/>`);
